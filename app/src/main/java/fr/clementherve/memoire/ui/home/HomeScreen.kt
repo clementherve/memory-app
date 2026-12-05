@@ -34,7 +34,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import fr.clementherve.memoire.R
 import fr.clementherve.memoire.data.Repository
+import fr.clementherve.memoire.data.Settings
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.clementherve.memoire.session.SessionPlanner
 import fr.clementherve.memoire.stats.StatsCalculator
 import fr.clementherve.memoire.ui.rememberLoaded
@@ -43,7 +51,6 @@ import fr.clementherve.memoire.ui.theme.NumberStyle
 import fr.clementherve.memoire.ui.theme.Sage
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 private data class HomeData(
     val due: Int,
@@ -54,7 +61,7 @@ private data class HomeData(
     val enabledPacks: Int,
 )
 
-val durations = listOf(5 to "Court", 10 to "Normal", 20 to "Long")
+val durations = listOf(5 to R.string.dur_short, 10 to R.string.dur_normal, 20 to R.string.dur_long)
 
 @Composable
 fun HomeScreen(repository: Repository, onStart: (minutes: Int) -> Unit) {
@@ -73,6 +80,8 @@ fun HomeScreen(repository: Repository, onStart: (minutes: Int) -> Unit) {
         )
     }
     var minutes by rememberSaveable { mutableIntStateOf(repository.settings.sessionMinutes) }
+    val settings by repository.settingsStore.settings.collectAsStateWithLifecycle()
+    val locale = LocalConfiguration.current.locales[0]
     val tip = remember { Tips.ofTheDay(LocalDate.now()) }
 
     Column(
@@ -82,36 +91,36 @@ fun HomeScreen(repository: Repository, onStart: (minutes: Int) -> Unit) {
             .padding(horizontal = 20.dp, vertical = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        val date = LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.FRENCH))
-        Text(date.replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.labelLarge,
+        val date = LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE d MMMM", locale))
+        Text(date.replaceFirstChar { it.titlecase(locale) }, style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text("Entraînement du jour", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.home_title), style = MaterialTheme.typography.headlineMedium)
 
         val d = data
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatTile(
                 Modifier.weight(1f), Icons.Outlined.LocalFireDepartment, Coral,
                 value = "${d?.streak ?: 0}",
-                label = if ((d?.streak ?: 0) > 1) "jours d'affilée" else "jour d'affilée",
+                label = pluralStringResource(R.plurals.home_streak_label, d?.streak ?: 0),
             )
             StatTile(
                 Modifier.weight(1f), Icons.Outlined.CheckCircle, Sage,
                 value = "${d?.due ?: 0}",
-                label = "révisions dues",
+                label = pluralStringResource(R.plurals.home_due_label, d?.due ?: 0),
             )
         }
 
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 if (d?.doneToday == true) {
-                    Text("Séance du jour terminée. Bravo !", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.home_done_title), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Vous pouvez en refaire une : elle reprendra ce qui reste à réviser.",
+                        stringResource(R.string.home_done_text),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 } else {
-                    Text("Durée de la séance", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.home_duration), style = MaterialTheme.typography.titleMedium)
                 }
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     durations.forEachIndexed { index, (value, _) ->
@@ -119,23 +128,23 @@ fun HomeScreen(repository: Repository, onStart: (minutes: Int) -> Unit) {
                             selected = minutes == value,
                             onClick = { minutes = value },
                             shape = SegmentedButtonDefaults.itemShape(index, durations.size),
-                        ) { Text("$value min") }
+                        ) { Text(stringResource(R.string.minutes, value)) }
                     }
                 }
                 if (d != null) {
                     Text(
-                        planSummary(minutes, d, repository),
+                        planSummary(minutes, d, settings),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 if (d?.doneToday == true) {
                     OutlinedButton(onClick = { onStart(minutes) }, Modifier.fillMaxWidth().height(52.dp)) {
-                        Text("Séance supplémentaire")
+                        Text(stringResource(R.string.home_extra))
                     }
                 } else {
                     Button(onClick = { onStart(minutes) }, Modifier.fillMaxWidth().height(56.dp)) {
-                        Text("Commencer", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.start), style = MaterialTheme.typography.titleMedium)
                     }
                 }
             }
@@ -143,34 +152,48 @@ fun HomeScreen(repository: Repository, onStart: (minutes: Int) -> Unit) {
 
         if (d != null && d.enabledPacks == 0) {
             Text(
-                "Aucun paquet activé : choisissez quoi apprendre dans l'onglet Paquets.",
+                stringResource(R.string.home_no_packs),
                 color = MaterialTheme.colorScheme.error,
             )
         }
 
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
-            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary)
-                Column {
-                    Text(tip.title, style = MaterialTheme.typography.titleSmall)
-                    Spacer(Modifier.height(4.dp))
-                    Text(tip.text, style = MaterialTheme.typography.bodyMedium)
+        if (settings.showTips) {
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+                Row(Modifier.padding(start = 16.dp, top = 4.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Icon(
+                        Icons.Outlined.Lightbulb,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.padding(top = 12.dp),
+                    )
+                    Column(Modifier.weight(1f).padding(top = 12.dp)) {
+                        Text(stringResource(tip.title), style = MaterialTheme.typography.titleSmall)
+                        Spacer(Modifier.height(4.dp))
+                        Text(stringResource(tip.text), style = MaterialTheme.typography.bodyMedium)
+                    }
+                    // Hides tips for good; they can be turned back on in the settings.
+                    IconButton(onClick = { repository.settingsStore.update { it.copy(showTips = false) } }) {
+                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.tips_hide))
+                    }
                 }
             }
         }
     }
 }
 
-private fun planSummary(minutes: Int, d: HomeData, repository: Repository): String {
-    val s = repository.settings
+@Composable
+private fun planSummary(minutes: Int, d: HomeData, s: Settings): String {
     val parts = mutableListOf<String>()
-    if (s.wordRecallEnabled) parts += "${SessionPlanner.wordCount(minutes)} mots à retenir"
+    if (s.wordRecallEnabled) {
+        val words = SessionPlanner.wordCount(minutes)
+        parts += pluralStringResource(R.plurals.plan_words, words, words)
+    }
     val warmups = if (s.warmupEnabled) SessionPlanner.warmupCount(minutes) else 0
-    if (warmups > 0) parts += if (warmups == 1) "1 exercice de mémoire de travail" else "$warmups exercices de mémoire de travail"
-    if (d.due > 0) parts += "${d.due} révision${if (d.due > 1) "s" else ""}"
+    if (warmups > 0) parts += pluralStringResource(R.plurals.plan_warmups, warmups, warmups)
+    if (d.due > 0) parts += pluralStringResource(R.plurals.plan_reviews, d.due, d.due)
     val newCards = minOf(d.newAllowance, d.unseen)
-    if (newCards > 0) parts += "jusqu'à $newCards nouvelle${if (newCards > 1) "s" else ""} carte${if (newCards > 1) "s" else ""}"
-    return if (parts.isEmpty()) "Rien à réviser pour l'instant." else parts.joinToString(" · ")
+    if (newCards > 0) parts += pluralStringResource(R.plurals.plan_new, newCards, newCards)
+    return if (parts.isEmpty()) stringResource(R.string.plan_nothing) else parts.joinToString(" · ")
 }
 
 @Composable

@@ -123,19 +123,24 @@ object CardFactory {
     }
 
     /** Validation errors of a pack, empty when it is usable. */
-    fun validate(pack: Pack): List<String> {
-        val errors = mutableListOf<String>()
-        if (pack.id.isBlank() || !pack.id.matches(Regex("[a-z0-9_-]+"))) {
-            errors += "id « ${pack.id} » : lettres minuscules, chiffres, - et _ uniquement"
-        }
-        if (pack.templates.isEmpty()) errors += "aucun modèle de carte (templates)"
-        if (pack.items.isEmpty()) errors += "aucun élément (items)"
+    fun validate(pack: Pack): List<PackError> {
+        val errors = mutableListOf<PackError>()
+        if (pack.id.isBlank() || !pack.id.matches(Regex("[a-z0-9_-]+"))) errors += PackError(PackError.Kind.BAD_ID, pack.id)
+        if (pack.templates.isEmpty()) errors += PackError(PackError.Kind.NO_TEMPLATES)
+        if (pack.items.isEmpty()) errors += PackError(PackError.Kind.NO_ITEMS)
         val ids = pack.items.mapNotNull { it["id"] }
-        if (ids.size != pack.items.size) errors += "chaque élément doit avoir un champ \"id\""
-        if (ids.toSet().size != ids.size) errors += "des \"id\" d'éléments sont en double"
+        if (ids.size != pack.items.size) errors += PackError(PackError.Kind.ITEM_WITHOUT_ID)
+        if (ids.toSet().size != ids.size) errors += PackError(PackError.Kind.DUPLICATE_ITEM_IDS)
         val templateIds = pack.templates.map { it.id }
-        if (templateIds.toSet().size != templateIds.size) errors += "des \"id\" de modèles sont en double"
-        if (errors.isEmpty() && cards(pack).isEmpty()) errors += "aucune carte ne peut être générée"
+        if (templateIds.toSet().size != templateIds.size) errors += PackError(PackError.Kind.DUPLICATE_TEMPLATE_IDS)
+        if (errors.isEmpty() && cards(pack).isEmpty()) errors += PackError(PackError.Kind.NO_CARDS)
         return errors
     }
 }
+
+/** Why a pack cannot be used; turned into a localized message by the UI. */
+data class PackError(val kind: Kind, val detail: String = "") {
+    enum class Kind { UNREADABLE, BAD_ID, NO_TEMPLATES, NO_ITEMS, ITEM_WITHOUT_ID, DUPLICATE_ITEM_IDS, DUPLICATE_TEMPLATE_IDS, NO_CARDS, BUILT_IN_ID }
+}
+
+class PackException(val errors: List<PackError>) : Exception(errors.joinToString { it.kind.name + " " + it.detail })

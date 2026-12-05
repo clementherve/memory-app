@@ -8,10 +8,11 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,8 +21,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.FileOpen
-import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -44,16 +46,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import fr.clementherve.memoire.R
 import fr.clementherve.memoire.data.Repository
 import fr.clementherve.memoire.stats.PackProgress
 import fr.clementherve.memoire.stats.StatsCalculator
 import fr.clementherve.memoire.ui.rememberLoaded
 import fr.clementherve.memoire.ui.stats.ProgressLegend
 import fr.clementherve.memoire.ui.stats.StackedProgress
+import fr.clementherve.memoire.ui.userMessage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -68,6 +72,7 @@ private data class PackRow(
     val progress: PackProgress,
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PacksScreen(repository: Repository) {
     val context = LocalContext.current
@@ -85,6 +90,7 @@ fun PacksScreen(repository: Repository) {
         }
     }
     var showHelp by remember { mutableStateOf(false) }
+    var showGitHub by remember { mutableStateOf(false) }
     var confirm by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -94,8 +100,8 @@ fun PacksScreen(repository: Repository) {
                 runCatching {
                     val text = context.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
                     val pack = repository.importPack(text)
-                    "Paquet « ${pack.title} » importé et activé."
-                }.getOrElse { it.message ?: "Import impossible." }
+                    context.getString(R.string.import_done, pack.title)
+                }.getOrElse { it.userMessage(context.resources) }
             }
             Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         }
@@ -103,63 +109,64 @@ fun PacksScreen(repository: Repository) {
 
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(20.dp),
+        contentPadding = PaddingValues(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Paquets", style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.packs_title), style = MaterialTheme.typography.headlineMedium)
             Text(
-                "Activez ce que vous voulez apprendre. Les nouvelles cartes sont introduites peu à peu, " +
-                    "en alternant entre les paquets actifs.",
+                stringResource(R.string.packs_intro),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
         items(rows.orEmpty(), key = { it.id }) { row ->
+            val resetMessage = stringResource(R.string.reset_confirm, row.title)
+            val deleteMessage = stringResource(R.string.delete_confirm, row.title)
             PackCard(
                 row,
                 onToggle = { enabled -> scope.launch(Dispatchers.IO) { repository.setPackEnabled(row.id, enabled) } },
                 onReset = {
-                    confirm = "Remettre à zéro la progression de « ${row.title} » ?" to {
-                        scope.launch(Dispatchers.IO) { repository.resetPack(row.id) }
-                    }
+                    confirm = resetMessage to { scope.launch(Dispatchers.IO) { repository.resetPack(row.id) } }
                 },
                 onDelete = if (row.builtIn) {
                     null
                 } else {
-                    {
-                        confirm = "Supprimer le paquet « ${row.title} » et sa progression ?" to {
-                            scope.launch(Dispatchers.IO) { repository.deleteUserPack(row.id) }
-                        }
-                    }
+                    { confirm = deleteMessage to { scope.launch(Dispatchers.IO) { repository.deleteUserPack(row.id) } } }
                 },
             )
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(top = 8.dp),
+            ) {
                 OutlinedButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/*", "*/*")) }) {
                     Icon(Icons.Outlined.FileOpen, contentDescription = null)
-                    Text("  Importer un paquet")
+                    Text("  " + stringResource(R.string.import_file))
+                }
+                OutlinedButton(onClick = { showGitHub = true }) {
+                    Icon(Icons.Outlined.Cloud, contentDescription = null)
+                    Text("  " + stringResource(R.string.import_github))
                 }
                 TextButton(onClick = { showHelp = true }) {
-                    Icon(Icons.Outlined.HelpOutline, contentDescription = null)
-                    Text("  Format")
+                    Icon(Icons.AutoMirrored.Outlined.HelpOutline, contentDescription = null)
+                    Text("  " + stringResource(R.string.format))
                 }
             }
         }
     }
 
+    if (showGitHub) GitHubImportDialog(repository, onDismiss = { showGitHub = false })
+
     if (showHelp) {
         AlertDialog(
             onDismissRequest = { showHelp = false },
-            title = { Text("Créer un paquet") },
+            title = { Text(stringResource(R.string.help_title)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text(
-                        "Un paquet est un fichier JSON : une liste d'éléments (les lignes d'un tableau) et des " +
-                            "modèles de questions où {champ} est remplacé par la valeur de chaque élément. " +
-                            "Séparez les réponses acceptées par « | ».",
-                    )
+                    Text(stringResource(R.string.help_intro))
                     SelectionContainer {
                         Text(
                             EXAMPLE,
@@ -173,14 +180,10 @@ fun PacksScreen(repository: Repository) {
                                 .padding(12.dp),
                         )
                     }
-                    Text(
-                        "\"mode\" : auto (QCM puis saisie), choice (toujours QCM) ou input (toujours saisie). " +
-                            "\"keyboard\" : text ou number. Voir docs/PACKS.md dans le dépôt pour le détail.",
-                        modifier = Modifier.padding(top = 12.dp),
-                    )
+                    Text(stringResource(R.string.help_modes), modifier = Modifier.padding(top = 12.dp))
                 }
             },
-            confirmButton = { TextButton(onClick = { showHelp = false }) { Text("OK") } },
+            confirmButton = { TextButton(onClick = { showHelp = false }) { Text(stringResource(R.string.ok)) } },
         )
     }
 
@@ -192,9 +195,9 @@ fun PacksScreen(repository: Repository) {
                 TextButton(onClick = {
                     action()
                     confirm = null
-                }) { Text("Confirmer") }
+                }) { Text(stringResource(R.string.confirm)) }
             },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text("Annuler") } },
+            dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -206,25 +209,27 @@ private fun PackCard(row: PackRow, onToggle: (Boolean) -> Unit, onReset: () -> U
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    if (row.category.isNotBlank()) {
-                        Text(
-                            row.category.uppercase() + if (row.builtIn) "" else " · PERSONNEL",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    val label = listOfNotNull(
+                        row.category.uppercase().takeIf { it.isNotBlank() },
+                        if (row.builtIn) null else stringResource(R.string.pack_personal),
+                    ).joinToString(" · ")
+                    if (label.isNotEmpty()) {
+                        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(row.title, style = MaterialTheme.typography.titleMedium)
                 }
                 Switch(checked = row.enabled, onCheckedChange = onToggle)
                 Box {
-                    IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = "Options") }
+                    IconButton(onClick = { menu = true }) {
+                        Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.pack_options))
+                    }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                        DropdownMenuItem(text = { Text("Remettre à zéro") }, onClick = {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.pack_reset)) }, onClick = {
                             menu = false
                             onReset()
                         })
                         if (onDelete != null) {
-                            DropdownMenuItem(text = { Text("Supprimer") }, onClick = {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.pack_delete)) }, onClick = {
                                 menu = false
                                 onDelete()
                             })
@@ -243,18 +248,18 @@ private fun PackCard(row: PackRow, onToggle: (Boolean) -> Unit, onReset: () -> U
 }
 
 private const val EXAMPLE = """{
-  "id": "capitales",
-  "title": "Capitales d'Europe",
-  "category": "Géographie",
+  "id": "capitals",
+  "title": "European capitals",
+  "category": "Geography",
   "templates": [
-    { "id": "capitale",
-      "prompt": "Capitale de {pays} ?",
-      "answer": "{capitale}" }
+    { "id": "capital",
+      "prompt": "Capital of {country}?",
+      "answer": "{capital}" }
   ],
   "items": [
-    { "id": "it", "pays": "l'Italie",
-      "capitale": "Rome" },
-    { "id": "pt", "pays": "le Portugal",
-      "capitale": "Lisbonne" }
+    { "id": "it", "country": "Italy",
+      "capital": "Rome" },
+    { "id": "pt", "country": "Portugal",
+      "capital": "Lisbon" }
   ]
 }"""

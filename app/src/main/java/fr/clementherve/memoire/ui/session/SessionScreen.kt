@@ -1,5 +1,7 @@
 package fr.clementherve.memoire.ui.session
 
+import fr.clementherve.memoire.R
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,7 +49,7 @@ import fr.clementherve.memoire.ui.theme.NumberStyle
 
 @Composable
 fun SessionScreen(app: MemoireApp, minutes: Int, onExit: () -> Unit) {
-    val vm: SessionViewModel = viewModel { SessionViewModel(app.repository, minutes, app.words) }
+    val vm: SessionViewModel = viewModel { SessionViewModel(app.repository, minutes, app.words()) }
     val ui by vm.ui.collectAsStateWithLifecycle()
     var confirmExit by remember { mutableStateOf(false) }
 
@@ -65,7 +67,7 @@ fun SessionScreen(app: MemoireApp, minutes: Int, onExit: () -> Unit) {
             Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = leave) { Icon(Icons.Default.Close, contentDescription = "Quitter") }
+            IconButton(onClick = leave) { Icon(Icons.Default.Close, contentDescription = stringResource(R.string.session_quit)) }
             Text(stepTitle(ui), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
         }
         val review = ui as? SessionUi.Review
@@ -84,12 +86,12 @@ fun SessionScreen(app: MemoireApp, minutes: Int, onExit: () -> Unit) {
                     Warmup.DIGITS_FORWARD, Warmup.DIGITS_BACKWARD -> DigitSpanExercise(
                         backward = s.warmup == Warmup.DIGITS_BACKWARD,
                         startLength = s.startLevel,
-                        description = s.warmup.description,
+                        description = stringResource(s.warmup.description),
                         onDone = { span, trials -> vm.warmupDone(s.warmup, span, trials) },
                     )
                     Warmup.CORSI -> CorsiExercise(
                         startLength = s.startLevel,
-                        description = s.warmup.description,
+                        description = stringResource(s.warmup.description),
                         onDone = { span, trials -> vm.warmupDone(s.warmup, span, trials) },
                     )
                 }
@@ -110,27 +112,28 @@ fun SessionScreen(app: MemoireApp, minutes: Int, onExit: () -> Unit) {
     if (confirmExit) {
         AlertDialog(
             onDismissRequest = { confirmExit = false },
-            title = { Text("Arrêter la séance ?") },
-            text = { Text("Les réponses déjà données sont enregistrées.") },
+            title = { Text(stringResource(R.string.quit_title)) },
+            text = { Text(stringResource(R.string.quit_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmExit = false
                     vm.abandon()
                     onExit()
-                }) { Text("Arrêter") }
+                }) { Text(stringResource(R.string.quit_confirm)) }
             },
-            dismissButton = { TextButton(onClick = { confirmExit = false }) { Text("Continuer") } },
+            dismissButton = { TextButton(onClick = { confirmExit = false }) { Text(stringResource(R.string.continue_)) } },
         )
     }
 }
 
+@Composable
 private fun stepTitle(ui: SessionUi) = when (ui) {
     SessionUi.Loading, SessionUi.Empty -> ""
-    is SessionUi.Encode -> "Mots à retenir"
-    is SessionUi.DoWarmup -> ui.warmup.title
-    is SessionUi.Review -> "Révisions · ${ui.progress.done + 1} / ${ui.progress.total}"
-    is SessionUi.Recall -> "Rappel des mots"
-    is SessionUi.Done -> "Séance terminée"
+    is SessionUi.Encode -> stringResource(R.string.step_words)
+    is SessionUi.DoWarmup -> stringResource(ui.warmup.title)
+    is SessionUi.Review -> stringResource(R.string.step_reviews, ui.progress.done + 1, ui.progress.total)
+    is SessionUi.Recall -> stringResource(R.string.step_recall)
+    is SessionUi.Done -> stringResource(R.string.step_done)
 }
 
 @Composable
@@ -140,15 +143,14 @@ private fun EmptySession(onExit: () -> Unit) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Rien à faire pour l'instant", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.empty_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Spacer(Modifier.height(12.dp))
         Text(
-            "Toutes les révisions sont à jour et la limite de nouvelles cartes du jour est atteinte. " +
-                "Activez un paquet ou augmentez la limite dans les réglages pour aller plus loin.",
+            stringResource(R.string.empty_text),
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(24.dp))
-        Button(onClick = onExit) { Text("Retour") }
+        Button(onClick = onExit) { Text(stringResource(R.string.back)) }
     }
 }
 
@@ -158,35 +160,42 @@ private fun Summary(summary: SessionSummary, onExit: () -> Unit) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Bien joué !", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.summary_title), style = MaterialTheme.typography.headlineMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Figure(Modifier.weight(1f), "${summary.minutes} min", "de séance")
-            Figure(Modifier.weight(1f), "${summary.reviewed}", "cartes vues")
+            Figure(Modifier.weight(1f), stringResource(R.string.minutes, summary.minutes.toInt()), stringResource(R.string.summary_minutes_label))
+            Figure(Modifier.weight(1f), "${summary.reviewed}", stringResource(R.string.summary_cards_label))
         }
         if (summary.reviewed > 0) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Figure(Modifier.weight(1f), "${summary.correct * 100 / summary.reviewed} %", "de bonnes réponses")
-                Figure(Modifier.weight(1f), "${summary.newCards}", "nouvelles")
+                Figure(Modifier.weight(1f), stringResource(R.string.summary_percent, summary.correct * 100 / summary.reviewed), stringResource(R.string.summary_correct_label))
+                Figure(Modifier.weight(1f), "${summary.newCards}", stringResource(R.string.summary_new_label))
             }
         }
         if (summary.exercises.isNotEmpty()) {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    summary.exercises.forEachIndexed { i, (name, result) ->
+                    summary.exercises.forEachIndexed { i, outcome ->
                         if (i > 0) HorizontalDivider()
                         Row {
-                            Text(name, Modifier.weight(1f))
-                            Text(result, style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(outcome.warmup?.title ?: R.string.recall_title), Modifier.weight(1f))
+                            Text(
+                                if (outcome.warmup != null) {
+                                    stringResource(R.string.summary_span, outcome.score)
+                                } else {
+                                    stringResource(R.string.summary_recall, outcome.score, outcome.total)
+                                },
+                                style = MaterialTheme.typography.titleSmall,
+                            )
                         }
                     }
                 }
             }
         }
         Text(
-            "Les cartes ratées reviendront dès demain ; les autres, juste avant que vous ne les oubliiez.",
+            stringResource(R.string.summary_note),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Button(onClick = onExit, Modifier.fillMaxWidth().height(52.dp)) { Text("Terminer") }
+        Button(onClick = onExit, Modifier.fillMaxWidth().height(52.dp)) { Text(stringResource(R.string.summary_finish)) }
     }
 }
 

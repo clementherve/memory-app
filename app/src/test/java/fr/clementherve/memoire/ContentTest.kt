@@ -79,3 +79,45 @@ class ContentTest {
         }
     }
 }
+
+class GitHubPacksTest {
+    @Test
+    fun parsesAddressForms() {
+        val p = fr.clementherve.memoire.content.GitHubPacks.Companion
+        assertEquals(fr.clementherve.memoire.content.RepoRef("me", "packs", null, ""), p.parse("me/packs"))
+        assertEquals(fr.clementherve.memoire.content.RepoRef("me", "packs", null, ""), p.parse("https://github.com/me/packs.git/"))
+        assertEquals(
+            fr.clementherve.memoire.content.RepoRef("me", "packs", "main", "fr/histoire"),
+            p.parse("https://github.com/me/packs/tree/main/fr/histoire"),
+        )
+        assertEquals(
+            fr.clementherve.memoire.content.RepoRef("me", "packs", "main", "a/b.json"),
+            p.parse("github.com/me/packs/blob/main/a/b.json"),
+        )
+        assertEquals(
+            fr.clementherve.memoire.content.RepoRef("me", "packs", "dev", "b.json"),
+            p.parse("https://raw.githubusercontent.com/me/packs/dev/b.json"),
+        )
+        assertEquals(null, p.parse("me"))
+        assertEquals(null, p.parse("https://github.com/me/packs/issues/3"))
+        assertEquals(null, p.parse("../../etc/passwd"))
+    }
+
+    @Test
+    fun findsJsonFilesAndFallsBackToPacksFolder() {
+        val good = """{"id":"x","title":"X","templates":[{"id":"t","prompt":"{a}","answer":"{b}"}],"items":[{"id":"1","a":"q","b":"r"}]}"""
+        val responses = mapOf(
+            "https://api.github.com/repos/me/repo/contents/" to
+                """[{"type":"file","name":"README.md","download_url":"u0"},{"type":"dir","name":"packs","path":"packs"}]""",
+            "https://api.github.com/repos/me/repo/contents/packs" to
+                """[{"type":"file","name":"b.json","download_url":"u2"},{"type":"file","name":"a.json","download_url":"u1"}]""",
+            "u1" to good,
+            "u2" to "{ not json",
+        )
+        val source = fr.clementherve.memoire.content.GitHubPacks { url -> responses.getValue(url) }
+        val found = source.find("me/repo") { text -> PackRepository.parse(text) }
+        assertEquals(listOf("a.json", "b.json"), found.map { it.fileName })
+        assertTrue(found[0].valid)
+        assertFalse(found[1].valid)
+    }
+}

@@ -11,9 +11,11 @@ class MemoireApp : Application() {
     lateinit var repository: Repository
         private set
 
-    /** Concrete nouns used by the delayed-recall exercise. */
-    val words: List<String> by lazy {
-        assets.open("words_fr.txt").bufferedReader().readLines().map { it.trim() }.filter { it.isNotEmpty() }
+    /** Concrete nouns used by the delayed-recall exercise, in the app language (English if unsupported). */
+    fun words(): List<String> {
+        val language = resources.configuration.locales[0].language
+        val file = if (language in setOf("fr", "en", "es")) "words_$language.txt" else "words_en.txt"
+        return assets.open(file).bufferedReader().readLines().map { it.trim() }.filter { it.isNotEmpty() }
     }
 
     override fun onCreate() {

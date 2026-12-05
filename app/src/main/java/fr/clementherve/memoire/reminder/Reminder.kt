@@ -29,7 +29,7 @@ object Reminder {
     private const val WORK = "daily-reminder"
 
     fun createChannel(context: Context) {
-        val channel = NotificationChannel(CHANNEL, "Rappel quotidien", NotificationManager.IMPORTANCE_DEFAULT)
+        val channel = NotificationChannel(CHANNEL, context.getString(R.string.channel_name), NotificationManager.IMPORTANCE_DEFAULT)
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
@@ -59,8 +59,8 @@ object Reminder {
         )
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("Votre séance de mémoire vous attend")
-            .setContentText("Quelques minutes suffisent pour garder vos révisions à jour.")
+            .setContentTitle(context.getString(R.string.notif_title))
+            .setContentText(context.getString(R.string.notif_text))
             .setContentIntent(intent)
             .setAutoCancel(true)
             .build()

@@ -1,5 +1,8 @@
 package fr.clementherve.memoire.ui.stats
 
+import fr.clementherve.memoire.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -70,7 +73,7 @@ fun ColumnChart(points: List<Point>, label: (Point) -> String, modifier: Modifie
 
     Column(modifier) {
         Text(
-            selected?.let { label(points[it]) } ?: "Touchez une barre pour voir sa valeur",
+            selected?.let { label(points[it]) } ?: stringResource(R.string.chart_tap_bar),
             style = MaterialTheme.typography.bodySmall,
             color = textColor,
         )
@@ -129,8 +132,8 @@ fun LineChart(points: List<Point>, unit: String, modifier: Modifier = Modifier, 
 
     Column(modifier) {
         Text(
-            selected?.let { "Séance ${it + 1} : ${format(points[it].value)} $unit" }
-                ?: "${points.size} séance${if (points.size > 1) "s" else ""} · touchez un point",
+            selected?.let { stringResource(R.string.chart_point, it + 1, format(points[it].value), unit) }
+                ?: pluralStringResource(R.plurals.chart_sessions, points.size, points.size),
             style = MaterialTheme.typography.bodySmall,
             color = textColor,
         )
@@ -228,9 +231,9 @@ fun ProgressLegend(mastered: Int, learning: Int, unseen: Int) {
     androidx.compose.foundation.layout.FlowRow(
         horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
     ) {
-        LegendItem(SeriesColors.first(), "$mastered maîtrisées", textColor)
-        LegendItem(SeriesColors.second(), "$learning en cours", textColor)
-        LegendItem(MaterialTheme.colorScheme.surfaceVariant, "$unseen à découvrir", textColor)
+        LegendItem(SeriesColors.first(), pluralStringResource(R.plurals.legend_mastered, mastered, mastered), textColor)
+        LegendItem(SeriesColors.second(), pluralStringResource(R.plurals.legend_learning, learning, learning), textColor)
+        LegendItem(MaterialTheme.colorScheme.surfaceVariant, pluralStringResource(R.plurals.legend_unseen, unseen, unseen), textColor)
     }
 }
 

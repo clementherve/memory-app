@@ -46,6 +46,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import android.app.LocaleManager
+import android.os.LocaleList
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import fr.clementherve.memoire.R
+import fr.clementherve.memoire.ui.userMessage
 import kotlin.math.roundToInt
 
 @Composable
@@ -57,6 +69,8 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
     var pickTime by remember { mutableStateOf(false) }
 
     fun toast(message: String) = Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+    val res = context.resources
+    val locale = LocalConfiguration.current.locales[0]
 
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
@@ -66,7 +80,13 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
                     context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(repository.exportJson().toByteArray()) }
                 }
             }
-            toast(if (result.isSuccess) "Sauvegarde exportée." else "Échec de l'export : ${result.exceptionOrNull()?.message}")
+            toast(
+                if (result.isSuccess) {
+                    res.getString(R.string.export_done)
+                } else {
+                    res.getString(R.string.export_failed, result.exceptionOrNull()?.message.orEmpty())
+                },
+            )
         }
     }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -77,11 +97,11 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
                     context.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
                 }.getOrNull()
             }
-            if (pendingImport == null) toast("Fichier illisible.")
+            if (pendingImport == null) toast(res.getString(R.string.file_unreadable))
         }
     }
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (!granted) toast("Sans autorisation, le rappel ne pourra pas s'afficher.")
+        if (!granted) toast(res.getString(R.string.notif_denied))
     }
 
     fun setReminder(enabled: Boolean, hour: Int = settings.reminderHour, minute: Int = settings.reminderMinute) {
@@ -101,10 +121,10 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Réglages", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
 
-        Group("Séance") {
-            Text("Durée par défaut", style = MaterialTheme.typography.titleSmall)
+        Group(stringResource(R.string.group_session)) {
+            Text(stringResource(R.string.default_duration), style = MaterialTheme.typography.titleSmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 durations.forEach { (minutes, label) ->
                     val selected = settings.sessionMinutes == minutes
@@ -118,11 +138,11 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
                         } else {
                             androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
                         },
-                    ) { Text("$label\n$minutes min", textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+                    ) { Text(stringResource(label) + "\n" + stringResource(R.string.minutes, minutes), textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
                 }
             }
             HorizontalDivider()
-            Text("Nouvelles cartes par jour : ${settings.newCardsPerDay}", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.new_per_day, settings.newCardsPerDay), style = MaterialTheme.typography.titleSmall)
             Slider(
                 value = settings.newCardsPerDay.toFloat(),
                 onValueChange = { v -> repository.settingsStore.update { it.copy(newCardsPerDay = v.roundToInt()) } },
@@ -130,39 +150,48 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
                 steps = 29,
             )
             Text(
-                "Chaque nouvelle carte demande ensuite des révisions pendant des semaines : " +
-                    "plus ce nombre est élevé, plus les séances suivantes seront chargées.",
+                stringResource(R.string.new_per_day_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             HorizontalDivider()
             ToggleRow(
-                "Échauffement mémoire de travail",
-                "Empan de chiffres ou blocs de Corsi, pour les séances de 10 minutes et plus.",
+                stringResource(R.string.warmup_toggle),
+                stringResource(R.string.warmup_toggle_desc),
                 settings.warmupEnabled,
             ) { v -> repository.settingsStore.update { it.copy(warmupEnabled = v) } }
             ToggleRow(
-                "Liste de mots à rappeler",
-                "Mémoriser des mots en début de séance et les retrouver à la fin.",
+                stringResource(R.string.words_toggle),
+                stringResource(R.string.words_toggle_desc),
                 settings.wordRecallEnabled,
             ) { v -> repository.settingsStore.update { it.copy(wordRecallEnabled = v) } }
+            ToggleRow(
+                stringResource(R.string.tips_toggle),
+                stringResource(R.string.tips_toggle_desc),
+                settings.showTips,
+            ) { v -> repository.settingsStore.update { it.copy(showTips = v) } }
         }
 
-        Group("Rappel") {
+        Group(stringResource(R.string.group_reminder)) {
+            val time = LocalTime.of(settings.reminderHour, settings.reminderMinute)
+                .format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale))
             ToggleRow(
-                "Rappel quotidien",
-                "Une notification à %02dh%02d si la séance n'est pas faite.".format(settings.reminderHour, settings.reminderMinute),
+                stringResource(R.string.reminder_toggle),
+                stringResource(R.string.reminder_desc, time),
                 settings.reminderEnabled,
             ) { v -> setReminder(v) }
             if (settings.reminderEnabled) {
-                TextButton(onClick = { pickTime = true }) { Text("Changer l'heure") }
+                TextButton(onClick = { pickTime = true }) { Text(stringResource(R.string.reminder_change)) }
             }
         }
 
-        Group("Données") {
+        if (Build.VERSION.SDK_INT >= 33) {
+            Group(stringResource(R.string.group_language)) { LanguagePicker() }
+        }
+
+        Group(stringResource(R.string.group_data)) {
             Text(
-                "Tout reste sur ce téléphone. Exportez régulièrement une sauvegarde pour ne rien perdre : " +
-                    "progression, historique, réglages et paquets personnels.",
+                stringResource(R.string.data_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -170,16 +199,16 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
                 OutlinedButton(
                     onClick = { exportLauncher.launch("memoire-${LocalDate.now()}.json") },
                     modifier = Modifier.weight(1f),
-                ) { Text("Exporter") }
+                ) { Text(stringResource(R.string.export_)) }
                 OutlinedButton(
                     onClick = { importLauncher.launch(arrayOf("application/json", "text/*", "*/*")) },
                     modifier = Modifier.weight(1f),
-                ) { Text("Importer") }
+                ) { Text(stringResource(R.string.import_)) }
             }
         }
 
         Text(
-            "À propos et références scientifiques",
+            stringResource(R.string.about_link),
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.clickable(onClick = onAbout).padding(vertical = 8.dp),
         )
@@ -188,8 +217,8 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
     pendingImport?.let { text ->
         AlertDialog(
             onDismissRequest = { pendingImport = null },
-            title = { Text("Restaurer cette sauvegarde ?") },
-            text = { Text("Toutes les données actuelles seront remplacées par celles du fichier.") },
+            title = { Text(stringResource(R.string.restore_title)) },
+            text = { Text(stringResource(R.string.restore_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     pendingImport = null
@@ -198,12 +227,12 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
                         result.onSuccess { backup ->
                             val s = backup.settings
                             if (s.reminderEnabled) Reminder.schedule(context, s.reminderHour, s.reminderMinute) else Reminder.cancel(context)
-                            toast("Sauvegarde restaurée : ${backup.reviews.size} réponses, ${backup.cardStates.size} cartes.")
-                        }.onFailure { toast(it.message ?: "Import impossible.") }
+                            toast(res.getString(R.string.restore_done, backup.reviews.size, backup.cardStates.size))
+                        }.onFailure { toast(it.userMessage(res)) }
                     }
-                }) { Text("Restaurer") }
+                }) { Text(stringResource(R.string.restore)) }
             },
-            dismissButton = { TextButton(onClick = { pendingImport = null }) { Text("Annuler") } },
+            dismissButton = { TextButton(onClick = { pendingImport = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 
@@ -216,9 +245,9 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
                 TextButton(onClick = {
                     pickTime = false
                     setReminder(true, state.hour, state.minute)
-                }) { Text("OK") }
+                }) { Text(stringResource(R.string.ok)) }
             },
-            dismissButton = { TextButton(onClick = { pickTime = false }) { Text("Annuler") } },
+            dismissButton = { TextButton(onClick = { pickTime = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -241,5 +270,30 @@ private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChang
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
+/** Per-app language (Android 13+): the system remembers it and restarts the activity. */
+@RequiresApi(33)
+@Composable
+private fun LanguagePicker() {
+    val context = LocalContext.current
+    val manager = remember { context.getSystemService(LocaleManager::class.java) }
+    var current by remember { mutableStateOf(manager.applicationLocales.get(0)?.language.orEmpty()) }
+    val options = listOf("" to stringResource(R.string.lang_system), "en" to "English", "fr" to "Français", "es" to "Español")
+    Column {
+        options.forEach { (tag, name) ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectable(selected = current == tag) {
+                        current = tag
+                        manager.applicationLocales = if (tag.isEmpty()) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag)
+                    },
+            ) {
+                RadioButton(selected = current == tag, onClick = null)
+                Text(name, modifier = Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp))
+            }
+        }
     }
 }

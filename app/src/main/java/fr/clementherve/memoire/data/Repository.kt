@@ -31,6 +31,10 @@ data class Backup(
     }
 }
 
+class BackupException(val reason: Reason) : Exception(reason.name) {
+    enum class Reason { INVALID, WRONG_APP }
+}
+
 class Repository(
     private val db: Database,
     val packs: PackRepository,
@@ -164,9 +168,9 @@ class Repository(
         val backup = try {
             backupJson.decodeFromString(Backup.serializer(), text)
         } catch (e: Exception) {
-            throw IllegalArgumentException("Ce fichier n'est pas une sauvegarde valide.")
+            throw BackupException(BackupException.Reason.INVALID)
         }
-        require(backup.format == Backup.FORMAT) { "Ce fichier n'est pas une sauvegarde de Mémoire." }
+        if (backup.format != Backup.FORMAT) throw BackupException(BackupException.Reason.WRONG_APP)
         packs.replaceUserPacks(backup.userPacks)
         db.replaceAll(backup.cardStates, backup.reviews, backup.exercises, backup.sessions)
         settingsStore.update { backup.settings }

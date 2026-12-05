@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mémoire</string>
+
+    <string name="nav_today">Aujourd’hui</string>
+    <string name="nav_packs">Paquets</string>
+    <string name="nav_progress">Progrès</string>
+    <string name="nav_settings">Réglages</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="confirm">Confirmer</string>
+    <string name="back">Retour</string>
+    <string name="continue_">Continuer</string>
+    <string name="start">Commencer</string>
+    <string name="minutes">%d min</string>
+
+    <string name="home_title">Entraînement du jour</string>
+    <plurals name="home_streak_label">
+        <item quantity="one">jour d’affilée</item>
+        <item quantity="other">jours d’affilée</item>
+    </plurals>
+    <plurals name="home_due_label">
+        <item quantity="one">révision due</item>
+        <item quantity="other">révisions dues</item>
+    </plurals>
+    <string name="home_done_title">Séance du jour terminée. Bravo !</string>
+    <string name="home_done_text">Vous pouvez en refaire une : elle reprendra ce qui reste à réviser.</string>
+    <string name="home_duration">Durée de la séance</string>
+    <string name="home_extra">Séance supplémentaire</string>
+    <string name="home_no_packs">Aucun paquet activé : choisissez quoi apprendre dans l’onglet Paquets.</string>
+    <plurals name="plan_words">
+        <item quantity="one">%d mot à retenir</item>
+        <item quantity="other">%d mots à retenir</item>
+    </plurals>
+    <plurals name="plan_warmups">
+        <item quantity="one">%d exercice de mémoire de travail</item>
+        <item quantity="other">%d exercices de mémoire de travail</item>
+    </plurals>
+    <plurals name="plan_reviews">
+        <item quantity="one">%d révision</item>
+        <item quantity="other">%d révisions</item>
+    </plurals>
+    <plurals name="plan_new">
+        <item quantity="one">jusqu’à %d nouvelle carte</item>
+        <item quantity="other">jusqu’à %d nouvelles cartes</item>
+    </plurals>
+    <string name="plan_nothing">Rien à réviser pour l’instant.</string>
+    <string name="tips_hide">Masquer les conseils</string>
+
+    <string name="tip_1_title">Se tester plutôt que relire</string>
+    <string name="tip_1_text">Chercher une réponse dans sa mémoire la renforce bien plus que relire la fiche : c’est l’effet de test (Roediger &amp; Karpicke, 2006).</string>
+    <string name="tip_2_title">Espacer les révisions</string>
+    <string name="tip_2_text">Revoir une information juste avant de l’oublier, à intervalles croissants, est la méthode la plus efficace connue pour retenir à long terme (Cepeda et al., 2006).</string>
+    <string name="tip_3_title">Bouger pour son hippocampe</string>
+    <string name="tip_3_text">Un an de marche rapide, 40 minutes trois fois par semaine, a augmenté le volume de l’hippocampe d’environ 2 % chez des adultes âgés (Erickson et al., 2011).</string>
+    <string name="tip_4_title">Dormir pour consolider</string>
+    <string name="tip_4_text">Pendant le sommeil, le cerveau rejoue et consolide ce qui a été appris dans la journée. Une séance le soir, suivie d’une bonne nuit, retient mieux.</string>
+    <string name="tip_5_title">Créer des images</string>
+    <string name="tip_5_text">Pour la liste de mots, inventez une histoire absurde et visuelle qui les relie : les images bizarres se retiennent mieux que les mots abstraits.</string>
+    <string name="tip_6_title">Le palais de mémoire</string>
+    <string name="tip_6_text">Placez mentalement chaque élément le long d’un trajet que vous connaissez bien. Six semaines d’entraînement suffisent à doubler ses performances (Dresler et al., 2017).</string>
+    <string name="tip_7_title">Apprendre quelque chose de neuf</string>
+    <string name="tip_7_text">Apprendre une compétence exigeante (langue, instrument, photo) améliore davantage la mémoire que des activités familières (Park et al., 2014).</string>
+    <string name="tip_8_title">Entendre bien, retenir mieux</string>
+    <string name="tip_8_text">La perte d’audition non traitée est l’un des principaux facteurs de risque modifiables de déclin cognitif (Commission Lancet, 2024).</string>
+    <string name="tip_9_title">La régularité avant la durée</string>
+    <string name="tip_9_text">Dix minutes chaque jour valent mieux qu’une heure le dimanche : l’espacement fait le travail entre les séances.</string>
+    <string name="tip_10_title">Les liens sociaux comptent</string>
+    <string name="tip_10_text">Les conversations sont un exercice cognitif complet : attention, mémoire, langage. L’isolement social est un facteur de risque de déclin cognitif.</string>
+
+    <string name="session_quit">Quitter</string>
+    <string name="step_words">Mots à retenir</string>
+    <string name="step_reviews">Révisions · %1$d / %2$d</string>
+    <string name="step_recall">Rappel des mots</string>
+    <string name="step_done">Séance terminée</string>
+    <string name="quit_title">Arrêter la séance ?</string>
+    <string name="quit_text">Les réponses déjà données sont enregistrées.</string>
+    <string name="quit_confirm">Arrêter</string>
+    <string name="empty_title">Rien à faire pour l’instant</string>
+    <string name="empty_text">Toutes les révisions sont à jour et la limite de nouvelles cartes du jour est atteinte. Activez un paquet ou augmentez la limite dans les réglages pour aller plus loin.</string>
+    <string name="summary_title">Bien joué !</string>
+    <string name="summary_minutes_label">de séance</string>
+    <string name="summary_cards_label">cartes vues</string>
+    <string name="summary_percent">%d %%</string>
+    <string name="summary_correct_label">de bonnes réponses</string>
+    <string name="summary_new_label">nouvelles</string>
+    <string name="summary_note">Les cartes ratées reviendront dès demain ; les autres, juste avant que vous ne les oubliiez.</string>
+    <string name="summary_finish">Terminer</string>
+    <string name="summary_span">empan de %d</string>
+    <string name="summary_recall">%1$d / %2$d mots</string>
+    <string name="recall_title">Rappel différé</string>
+
+    <string name="warmup_digits_forward_title">Empan de chiffres</string>
+    <string name="warmup_digits_forward_desc">Des chiffres s’affichent un par un : retapez-les dans le même ordre.</string>
+    <string name="warmup_digits_backward_title">Empan de chiffres à l’envers</string>
+    <string name="warmup_digits_backward_desc">Des chiffres s’affichent un par un : retapez-les en partant du dernier.</string>
+    <string name="warmup_corsi_title">Blocs de Corsi</string>
+    <string name="warmup_corsi_desc">Des cases s’allument l’une après l’autre : touchez-les dans le même ordre.</string>
+    <string name="span_rule">La longueur augmente à chaque réussite ; deux erreurs de suite terminent l’exercice.</string>
+    <string name="trial_correct">Correct</string>
+    <string name="trial_wrong">Raté</string>
+    <string name="trial_expected">C’était : %s</string>
+    <string name="span_result_title">Votre empan</string>
+    <string name="span_unit_digits">chiffres</string>
+    <string name="span_unit_blocks">blocs</string>
+    <string name="span_norms">Chez l’adulte, l’empan moyen est d’environ 7 chiffres à l’endroit, 5 à l’envers et 5 à 6 blocs.</string>
+    <string name="digits_type">Tapez les %d chiffres</string>
+    <string name="digits_type_backward">Tapez les %d chiffres à l’envers</string>
+    <string name="corsi_watch">Regardez…</string>
+    <string name="corsi_tap">Touchez les blocs dans l’ordre (%1$d / %2$d)</string>
+
+    <string name="words_intro_title">%d mots vont s’afficher</string>
+    <string name="words_intro_text">Retenez-les : vous devrez les retrouver à la fin de la séance, après les autres exercices.\n\nAstuce : imaginez une histoire visuelle et absurde qui les enchaîne, ou placez-les le long d’un trajet familier (votre appartement, le chemin du travail).</string>
+    <string name="words_go">C’est parti</string>
+    <string name="recall_prompt">Retrouvez les %d mots du début de séance, dans n’importe quel ordre.</string>
+    <string name="recall_field">Un mot</string>
+    <string name="recall_add">Ajouter</string>
+    <string name="recall_done">J’ai fini</string>
+    <string name="recall_found">%1$d / %2$d retrouvés</string>
+    <string name="recall_result_label">mots retrouvés après plusieurs minutes</string>
+    <string name="recall_missed_tip">En gris, les mots oubliés. Pour progresser, créez une image mentale pour chacun dès l’affichage et reliez-la à la précédente.</string>
+
+    <string name="new_card">Nouvelle carte</string>
+    <string name="dont_know">Je ne sais pas</string>
+    <string name="next">Suivant</string>
+    <string name="your_answer">Votre réponse</string>
+    <string name="check">Valider</string>
+    <string name="fb_correct">Exact !</string>
+    <string name="fb_almost">Presque : attention à l’orthographe</string>
+    <string name="fb_answer_was">La réponse était</string>
+    <string name="fb_wrong">Pas tout à fait</string>
+    <string name="fb_also">Aussi accepté : %s</string>
+    <string name="fb_override">J’avais bon</string>
+
+    <string name="packs_title">Paquets</string>
+    <string name="packs_intro">Activez ce que vous voulez apprendre. Les nouvelles cartes sont introduites peu à peu, en alternant entre les paquets actifs.</string>
+    <string name="pack_personal">PERSONNEL</string>
+    <string name="pack_options">Options</string>
+    <string name="pack_reset">Remettre à zéro</string>
+    <string name="pack_delete">Supprimer</string>
+    <string name="reset_confirm">Remettre à zéro la progression de « %s » ?</string>
+    <string name="delete_confirm">Supprimer le paquet « %s » et sa progression ?</string>
+    <string name="import_file">Importer un fichier</string>
+    <string name="import_github">Depuis GitHub</string>
+    <string name="format">Format</string>
+    <string name="import_done">Paquet « %s » importé et activé.</string>
+    <string name="import_failed">Import impossible.</string>
+    <plurals name="legend_mastered">
+        <item quantity="one">%d maîtrisée</item>
+        <item quantity="other">%d maîtrisées</item>
+    </plurals>
+    <plurals name="legend_learning">
+        <item quantity="one">%d en cours</item>
+        <item quantity="other">%d en cours</item>
+    </plurals>
+    <plurals name="legend_unseen">
+        <item quantity="one">%d à découvrir</item>
+        <item quantity="other">%d à découvrir</item>
+    </plurals>
+    <string name="help_title">Créer un paquet</string>
+    <string name="help_intro">Un paquet est un fichier JSON : une liste d’éléments (les lignes d’un tableau) et des modèles de questions où {champ} est remplacé par la valeur de chaque élément. Séparez les réponses acceptées par « | ».</string>
+    <string name="help_modes">« mode » : auto (QCM puis saisie), choice (toujours QCM) ou input (toujours saisie). « keyboard » : text ou number. Voir docs/PACKS.md dans le dépôt pour le détail.</string>
+
+    <string name="error_unreadable">Fichier illisible : %s</string>
+    <string name="error_bad_id">id « %s » : lettres minuscules, chiffres, - et _ uniquement</string>
+    <string name="error_no_templates">aucun modèle de carte (templates)</string>
+    <string name="error_no_items">aucun élément (items)</string>
+    <string name="error_item_without_id">chaque élément doit avoir un champ « id »</string>
+    <string name="error_duplicate_item_ids">des id d’éléments sont en double</string>
+    <string name="error_duplicate_template_ids">des id de modèles sont en double</string>
+    <string name="error_no_cards">aucune carte ne peut être générée</string>
+    <string name="error_built_in_id">l’id « %s » est celui d’un paquet intégré</string>
+
+    <string name="gh_title">Importer depuis GitHub</string>
+    <string name="gh_hint">Dépôt public, dossier ou fichier : propriétaire/dépôt, ou un lien github.com. Les paquets sont cherchés dans le dossier, ou dans son sous-dossier « packs ».</string>
+    <string name="gh_field">Dépôt</string>
+    <string name="gh_search">Chercher</string>
+    <string name="gh_none">Aucun paquet trouvé à cette adresse.</string>
+    <plurals name="gh_import">
+        <item quantity="one">Importer %d paquet</item>
+        <item quantity="other">Importer %d paquets</item>
+    </plurals>
+    <plurals name="gh_cards">
+        <item quantity="one">%d carte</item>
+        <item quantity="other">%d cartes</item>
+    </plurals>
+    <string name="gh_update">déjà installé : sera mis à jour</string>
+    <string name="gh_error_address">Adresse non reconnue. Exemples : proprietaire/depot, https://github.com/proprietaire/depot/tree/main/packs</string>
+    <string name="gh_error_not_found">Dépôt ou dossier introuvable (ou privé).</string>
+    <string name="gh_error_rate">Limite de GitHub atteinte : réessayez dans une heure.</string>
+    <string name="gh_error_network">Impossible de joindre GitHub (%s).</string>
+    <plurals name="gh_imported">
+        <item quantity="one">%d paquet importé.</item>
+        <item quantity="other">%d paquets importés.</item>
+    </plurals>
+
+    <string name="stats_title">Progrès</string>
+    <string name="stats_streak_label">jours d’affilée (record %d)</string>
+    <string name="stats_retention_label">de rétention sur 30 jours</string>
+    <string name="stats_days_label">jours d’entraînement</string>
+    <string name="stats_total_label">au total</string>
+    <string name="stats_retention_note">La rétention est la part des cartes déjà connues retrouvées du premier coup. L’algorithme vise 90 % : bien plus haut, vous révisez trop ; bien plus bas, trop peu.</string>
+    <string name="stats_per_day_title">Réponses par jour</string>
+    <string name="stats_per_day_sub">30 derniers jours</string>
+    <string name="stats_per_day_value">%1$s : %2$d réponses</string>
+    <string name="stats_forecast_title">Révisions à venir</string>
+    <string name="stats_forecast_sub">7 prochains jours, retards inclus aujourd’hui</string>
+    <string name="stats_forecast_value">%1$s : %2$d cartes</string>
+    <string name="stats_long_title">Mémoire à long terme</string>
+    <string name="stats_long_sub">Une carte est maîtrisée quand vous avez encore 90 %% de chances de la retrouver après %d jours.</string>
+    <string name="stats_no_pack">Aucun paquet activé.</string>
+    <string name="stats_wm_title">Mémoire de travail</string>
+    <string name="stats_wm_sub">Empan atteint à chaque séance</string>
+    <string name="stats_no_result">Pas encore de résultat.</string>
+    <string name="stats_recall_title">Rappel différé</string>
+    <string name="stats_recall_sub">Part des mots retrouvés en fin de séance</string>
+    <string name="chart_tap_bar">Touchez une barre pour voir sa valeur</string>
+    <string name="chart_point">Séance %1$d : %2$s %3$s</string>
+    <plurals name="chart_sessions">
+        <item quantity="one">%d séance · touchez un point</item>
+        <item quantity="other">%d séances · touchez un point</item>
+    </plurals>
+
+    <string name="settings_title">Réglages</string>
+    <string name="group_session">Séance</string>
+    <string name="default_duration">Durée par défaut</string>
+    <string name="dur_short">Court</string>
+    <string name="dur_normal">Normal</string>
+    <string name="dur_long">Long</string>
+    <string name="new_per_day">Nouvelles cartes par jour : %d</string>
+    <string name="new_per_day_note">Chaque nouvelle carte demande ensuite des révisions pendant des semaines : plus ce nombre est élevé, plus les séances suivantes seront chargées.</string>
+    <string name="warmup_toggle">Échauffement mémoire de travail</string>
+    <string name="warmup_toggle_desc">Empan de chiffres ou blocs de Corsi, pour les séances de 10 minutes et plus.</string>
+    <string name="words_toggle">Liste de mots à rappeler</string>
+    <string name="words_toggle_desc">Mémoriser des mots en début de séance et les retrouver à la fin.</string>
+    <string name="tips_toggle">Conseils sur l’accueil</string>
+    <string name="tips_toggle_desc">Un conseil fondé sur la recherche, chaque jour.</string>
+    <string name="group_reminder">Rappel</string>
+    <string name="reminder_toggle">Rappel quotidien</string>
+    <string name="reminder_desc">Une notification à %s si la séance n’est pas faite.</string>
+    <string name="reminder_change">Changer l’heure</string>
+    <string name="notif_denied">Sans autorisation, le rappel ne pourra pas s’afficher.</string>
+    <string name="group_language">Langue</string>
+    <string name="lang_system">Langue du système</string>
+    <string name="group_data">Données</string>
+    <string name="data_note">Tout reste sur ce téléphone. Exportez régulièrement une sauvegarde pour ne rien perdre : progression, historique, réglages et paquets personnels.</string>
+    <string name="export_">Exporter</string>
+    <string name="import_">Importer</string>
+    <string name="export_done">Sauvegarde exportée.</string>
+    <string name="export_failed">Échec de l’export : %s</string>
+    <string name="file_unreadable">Fichier illisible.</string>
+    <string name="restore_title">Restaurer cette sauvegarde ?</string>
+    <string name="restore_text">Toutes les données actuelles seront remplacées par celles du fichier.</string>
+    <string name="restore">Restaurer</string>
+    <string name="restore_done">Sauvegarde restaurée : %1$d réponses, %2$d cartes.</string>
+    <string name="backup_invalid">Ce fichier n’est pas une sauvegarde valide.</string>
+    <string name="backup_wrong_app">Ce fichier n’est pas une sauvegarde de Mémoire.</string>
+    <string name="about_link">À propos et références scientifiques</string>
+
+    <string name="about_title">À propos</string>
+    <string name="about_what_title">Ce que fait cette application</string>
+    <string name="about_what_text">Chaque séance combine trois choses. La répétition espacée (algorithme FSRS) fait revenir chaque carte juste avant que vous ne l’oubliiez, et vous oblige à chercher la réponse plutôt qu’à la relire. Une liste de mots, apprise au début et rappelée à la fin, exerce la mémoire épisodique et permet de pratiquer les techniques d’images mentales. Un exercice de mémoire de travail (empans) sert d’échauffement et de mesure.</string>
+    <string name="about_expect_title">Ce qu’il faut en attendre</string>
+    <string name="about_expect_text">La répétition espacée et le rappel actif sont les deux techniques d’apprentissage les mieux établies (Dunlosky et al., 2013) : vous retiendrez durablement ce que vous apprenez ici. Les exercices de mémoire de travail, eux, améliorent surtout… les exercices eux-mêmes : les méta-analyses ne trouvent pas de transfert solide vers la mémoire de tous les jours (Melby-Lervåg, Redick &amp; Hulme, 2016 ; Simons et al., 2016). Ils sont donc courts et désactivables.</string>
+    <string name="about_protect_title">Ce qui protège le plus la mémoire</string>
+    <string name="about_protect_text">L’activité physique régulière, le sommeil, une vie sociale active, apprendre des choses nouvelles et exigeantes, et traiter les facteurs de risque (audition, tension, diabète). Selon la Commission Lancet (2024), environ 45 % des démences seraient liées à 14 facteurs modifiables.</string>
+    <string name="about_refs_title">Références</string>
+
+    <string name="channel_name">Rappel quotidien</string>
+    <string name="notif_title">Votre séance de mémoire vous attend</string>
+    <string name="notif_text">Quelques minutes suffisent pour garder vos révisions à jour.</string>
+</resources>

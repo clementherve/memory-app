@@ -28,6 +28,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import fr.clementherve.memoire.MemoireApp
+import fr.clementherve.memoire.R
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
 import fr.clementherve.memoire.data.Repository
 import fr.clementherve.memoire.ui.home.HomeScreen
 import fr.clementherve.memoire.ui.packs.PacksScreen
@@ -38,13 +41,13 @@ import fr.clementherve.memoire.ui.stats.StatsScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private data class Tab(val route: String, val label: String, val icon: ImageVector)
+private data class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector)
 
 private val tabs = listOf(
-    Tab("home", "Aujourd'hui", Icons.Outlined.Home),
-    Tab("packs", "Paquets", Icons.Outlined.Style),
-    Tab("stats", "Progrès", Icons.Outlined.Insights),
-    Tab("settings", "Réglages", Icons.Outlined.Settings),
+    Tab("home", R.string.nav_today, Icons.Outlined.Home),
+    Tab("packs", R.string.nav_packs, Icons.Outlined.Style),
+    Tab("stats", R.string.nav_progress, Icons.Outlined.Insights),
+    Tab("settings", R.string.nav_settings, Icons.Outlined.Settings),
 )
 
 @Composable
@@ -69,7 +72,7 @@ fun AppNav(app: MemoireApp) {
                                 }
                             },
                             icon = { Icon(tab.icon, contentDescription = null) },
-                            label = { Text(tab.label) },
+                            label = { Text(stringResource(tab.label)) },
                         )
                     }
                 }

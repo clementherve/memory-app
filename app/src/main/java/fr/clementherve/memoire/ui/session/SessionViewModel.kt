@@ -37,13 +37,15 @@ data class Question(
 
 data class ReviewProgress(val done: Int, val total: Int)
 
+/** Result of one exercise of the session: a span, or words recalled out of [total]. */
+data class ExerciseOutcome(val warmup: Warmup?, val score: Int, val total: Int = 0)
+
 data class SessionSummary(
     val minutes: Long,
     val reviewed: Int,
     val correct: Int,
     val newCards: Int,
-    /** Exercise title to its displayed result. */
-    val exercises: List<Pair<String, String>>,
+    val exercises: List<ExerciseOutcome>,
 )
 
 sealed interface SessionUi {
@@ -83,7 +85,7 @@ class SessionViewModel(
     private var firstAnswers = 0
     private var firstCorrect = 0
     private var newCards = 0
-    private val exerciseResults = mutableListOf<Pair<String, String>>()
+    private val exerciseResults = mutableListOf<ExerciseOutcome>()
     private var finished = false
 
     init {
@@ -244,7 +246,7 @@ class SessionViewModel(
 
     fun warmupDone(warmup: Warmup, span: Int, trials: Int) {
         if ((state.value as? SessionUi.DoWarmup)?.warmup != warmup) return
-        exerciseResults += warmup.title to "empan de $span"
+        exerciseResults += ExerciseOutcome(warmup, span)
         viewModelScope.launch(Dispatchers.IO) {
             repository.recordExercise(warmup.id, span.toDouble(), "essais=$trials")
         }
@@ -253,7 +255,7 @@ class SessionViewModel(
 
     fun recallDone(words: List<String>, found: Int) {
         if (state.value !is SessionUi.Recall) return
-        exerciseResults += "Rappel différé" to "$found / ${words.size} mots"
+        exerciseResults += ExerciseOutcome(null, found, words.size)
         viewModelScope.launch(Dispatchers.IO) {
             repository.recordExercise(WORD_RECALL, found.toDouble() / words.size, "$found/${words.size}")
         }

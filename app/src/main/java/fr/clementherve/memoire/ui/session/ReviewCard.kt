@@ -1,5 +1,7 @@
 package fr.clementherve.memoire.ui.session
 
+import fr.clementherve.memoire.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -78,7 +80,7 @@ fun ReviewCard(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         if (question.isNew) {
-            SuggestionChip(onClick = {}, label = { Text("Nouvelle carte") })
+            SuggestionChip(onClick = {}, label = { Text(stringResource(R.string.new_card)) })
         }
         Card(
             Modifier.fillMaxWidth().heightIn(min = 140.dp),
@@ -117,7 +119,7 @@ fun ReviewCard(
                 }
             }
             if (!answered) {
-                TextButton(onClick = onGiveUp, modifier = Modifier.fillMaxWidth()) { Text("Je ne sais pas") }
+                TextButton(onClick = onGiveUp, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.dont_know)) }
             }
         } else {
             TypedAnswer(question, onSubmit, onGiveUp)
@@ -129,7 +131,7 @@ fun ReviewCard(
                 onClick = onNext,
                 enabled = !question.locked,
                 modifier = Modifier.fillMaxWidth().height(52.dp),
-            ) { Text("Suivant") }
+            ) { Text(stringResource(R.string.next)) }
         }
     }
 }
@@ -147,7 +149,7 @@ private fun TypedAnswer(question: Question, onSubmit: (String) -> Unit, onGiveUp
         onValueChange = { text = it },
         enabled = !answered,
         singleLine = true,
-        label = { Text("Votre réponse") },
+        label = { Text(stringResource(R.string.your_answer)) },
         keyboardOptions = KeyboardOptions(
             keyboardType = if (question.card.keyboard == Keyboard.NUMBER) KeyboardType.Number else KeyboardType.Text,
             capitalization = KeyboardCapitalization.Sentences,
@@ -159,12 +161,12 @@ private fun TypedAnswer(question: Question, onSubmit: (String) -> Unit, onGiveUp
     )
     if (!answered) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = onGiveUp, modifier = Modifier.weight(1f).height(52.dp)) { Text("Je ne sais pas") }
+            OutlinedButton(onClick = onGiveUp, modifier = Modifier.weight(1f).height(52.dp)) { Text(stringResource(R.string.dont_know)) }
             Button(
                 onClick = { onSubmit(text) },
                 enabled = text.isNotBlank(),
                 modifier = Modifier.weight(1f).height(52.dp),
-            ) { Text("Valider") }
+            ) { Text(stringResource(R.string.check)) }
         }
     }
 }
@@ -173,9 +175,9 @@ private fun TypedAnswer(question: Question, onSubmit: (String) -> Unit, onGiveUp
 private fun Feedback(question: Question, onOverride: () -> Unit) {
     val card = question.card
     val (title, color) = when (question.verdict) {
-        Verdict.CORRECT -> "Exact !" to Sage
-        Verdict.ALMOST -> "Presque : attention à l'orthographe" to Color(0xFFB7791F)
-        else -> (if (question.given.isNullOrBlank()) "La réponse était" else "Pas tout à fait") to Brick
+        Verdict.CORRECT -> stringResource(R.string.fb_correct) to Sage
+        Verdict.ALMOST -> stringResource(R.string.fb_almost) to Color(0xFFB7791F)
+        else -> stringResource(if (question.given.isNullOrBlank()) R.string.fb_answer_was else R.string.fb_wrong) to Brick
     }
     Card(colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.12f))) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -185,7 +187,7 @@ private fun Feedback(question: Question, onOverride: () -> Unit) {
             }
             if (card.answers.size > 1 && question.options == null) {
                 Text(
-                    "Aussi accepté : " + card.answers.drop(1).joinToString(", "),
+                    stringResource(R.string.fb_also, card.answers.drop(1).joinToString(", ")),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -195,7 +197,7 @@ private fun Feedback(question: Question, onOverride: () -> Unit) {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (question.verdict == Verdict.WRONG && question.options == null && !question.given.isNullOrBlank()) {
-                TextButton(onClick = onOverride) { Text("J'avais bon") }
+                TextButton(onClick = onOverride) { Text(stringResource(R.string.fb_override)) }
             }
         }
     }

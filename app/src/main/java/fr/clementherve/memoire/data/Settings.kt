@@ -18,6 +18,10 @@ data class Settings(
     val wordRecallEnabled: Boolean = true,
     /** Enabled pack ids; null until the user changes them, meaning each pack's default. */
     val enabledPacks: Set<String>? = null,
+    /** Evidence-based tip card on the home screen. */
+    val showTips: Boolean = true,
+    /** Last GitHub address packs were imported from, offered again next time. */
+    val githubSource: String = "",
     val reminderEnabled: Boolean = false,
     val reminderHour: Int = 19,
     val reminderMinute: Int = 0,

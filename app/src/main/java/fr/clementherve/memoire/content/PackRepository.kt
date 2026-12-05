@@ -40,18 +40,24 @@ class PackRepository(private val context: Context) {
             user.map { LoadedPack(it, CardFactory.cards(it), builtIn = false) }
     }
 
-    /** Parses and stores a user pack. Returns the pack, or throws with a readable message. */
-    fun importPack(json: String): Pack {
+    /** Parses and checks a pack without storing it. Throws [PackException]. */
+    fun check(json: String): Pack {
         val pack = try {
             parse(json)
         } catch (e: Exception) {
-            throw IllegalArgumentException("Fichier illisible : ${e.message?.take(200)}")
+            throw PackException(listOf(PackError(PackError.Kind.UNREADABLE, shortMessage(e))))
         }
-        val errors = CardFactory.validate(pack)
-        require(errors.isEmpty()) { errors.joinToString("\n") }
-        require(all().none { it.builtIn && it.pack.id == pack.id }) {
-            "L'id « ${pack.id} » est celui d'un paquet intégré : choisissez-en un autre."
-        }
+        val errors = CardFactory.validate(pack).toMutableList()
+        if (all().any { it.builtIn && it.pack.id == pack.id }) errors += PackError(PackError.Kind.BUILT_IN_ID, pack.id)
+        if (errors.isNotEmpty()) throw PackException(errors)
+        return pack
+    }
+
+    fun isInstalled(packId: String): Boolean = all().any { !it.builtIn && it.pack.id == packId }
+
+    /** Parses, checks and stores a user pack, replacing one with the same id. Throws [PackException]. */
+    fun importPack(json: String): Pack {
+        val pack = check(json)
         File(userDir, "${pack.id}.json").writeText(json)
         cache = null
         return pack
@@ -81,5 +87,9 @@ class PackRepository(private val context: Context) {
         }
 
         fun parse(text: String): Pack = json.decodeFromString(Pack.serializer(), text)
+
+        /** First line of a parser error, without the JSON excerpt kotlinx.serialization appends. */
+        fun shortMessage(e: Throwable): String =
+            e.message.orEmpty().lineSequence().firstOrNull().orEmpty().take(160)
     }
 }

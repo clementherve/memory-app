@@ -1,3 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mémoire</string>
+    <string name="app_name">Memory</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_packs">Packs</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="back">Back</string>
+    <string name="continue_">Continue</string>
+    <string name="start">Start</string>
+    <string name="minutes">%d min</string>
+
+    <!-- Home -->
+    <string name="home_title">Today’s training</string>
+    <plurals name="home_streak_label">
+        <item quantity="one">day in a row</item>
+        <item quantity="other">days in a row</item>
+    </plurals>
+    <plurals name="home_due_label">
+        <item quantity="one">review due</item>
+        <item quantity="other">reviews due</item>
+    </plurals>
+    <string name="home_done_title">Today’s session is done. Well done!</string>
+    <string name="home_done_text">You can do another one: it will pick up whatever is left to review.</string>
+    <string name="home_duration">Session length</string>
+    <string name="home_extra">Extra session</string>
+    <string name="home_no_packs">No pack enabled: choose what to learn in the Packs tab.</string>
+    <plurals name="plan_words">
+        <item quantity="one">%d word to remember</item>
+        <item quantity="other">%d words to remember</item>
+    </plurals>
+    <plurals name="plan_warmups">
+        <item quantity="one">%d working-memory exercise</item>
+        <item quantity="other">%d working-memory exercises</item>
+    </plurals>
+    <plurals name="plan_reviews">
+        <item quantity="one">%d review</item>
+        <item quantity="other">%d reviews</item>
+    </plurals>
+    <plurals name="plan_new">
+        <item quantity="one">up to %d new card</item>
+        <item quantity="other">up to %d new cards</item>
+    </plurals>
+    <string name="plan_nothing">Nothing to review for now.</string>
+    <string name="tips_hide">Hide tips</string>
+
+    <!-- Tips -->
+    <string name="tip_1_title">Test yourself rather than reread</string>
+    <string name="tip_1_text">Searching your memory for an answer strengthens it far more than rereading the card: this is the testing effect (Roediger &amp; Karpicke, 2006).</string>
+    <string name="tip_2_title">Space out your reviews</string>
+    <string name="tip_2_text">Reviewing information just before you forget it, at growing intervals, is the most effective known way to remember in the long term (Cepeda et al., 2006).</string>
+    <string name="tip_3_title">Move for your hippocampus</string>
+    <string name="tip_3_text">A year of brisk walking, 40 minutes three times a week, increased the volume of the hippocampus by about 2% in older adults (Erickson et al., 2011).</string>
+    <string name="tip_4_title">Sleep to consolidate</string>
+    <string name="tip_4_text">During sleep, the brain replays and consolidates what it learned during the day. An evening session followed by a good night is remembered better.</string>
+    <string name="tip_5_title">Create images</string>
+    <string name="tip_5_text">For the word list, make up an absurd, visual story linking the words: strange images are remembered better than abstract words.</string>
+    <string name="tip_6_title">The memory palace</string>
+    <string name="tip_6_text">Place each item mentally along a route you know well. Six weeks of training are enough to double your performance (Dresler et al., 2017).</string>
+    <string name="tip_7_title">Learn something new</string>
+    <string name="tip_7_text">Learning a demanding skill (a language, an instrument, photography) improves memory more than familiar activities (Park et al., 2014).</string>
+    <string name="tip_8_title">Hear well, remember better</string>
+    <string name="tip_8_text">Untreated hearing loss is one of the main modifiable risk factors for cognitive decline (Lancet Commission, 2024).</string>
+    <string name="tip_9_title">Regularity over duration</string>
+    <string name="tip_9_text">Ten minutes every day beat an hour on Sunday: spacing does the work between sessions.</string>
+    <string name="tip_10_title">Social ties matter</string>
+    <string name="tip_10_text">Conversations are a complete cognitive workout: attention, memory, language. Social isolation is a risk factor for cognitive decline.</string>
+
+    <!-- Session -->
+    <string name="session_quit">Quit</string>
+    <string name="step_words">Words to remember</string>
+    <string name="step_reviews">Reviews · %1$d / %2$d</string>
+    <string name="step_recall">Word recall</string>
+    <string name="step_done">Session complete</string>
+    <string name="quit_title">Stop the session?</string>
+    <string name="quit_text">Answers already given are saved.</string>
+    <string name="quit_confirm">Stop</string>
+    <string name="empty_title">Nothing to do for now</string>
+    <string name="empty_text">All reviews are up to date and today’s new-card limit is reached. Enable a pack or raise the limit in the settings to go further.</string>
+    <string name="summary_title">Well done!</string>
+    <string name="summary_minutes_label">of practice</string>
+    <string name="summary_cards_label">cards seen</string>
+    <string name="summary_percent">%d%%</string>
+    <string name="summary_correct_label">correct answers</string>
+    <string name="summary_new_label">new</string>
+    <string name="summary_note">Missed cards will come back tomorrow; the others, just before you forget them.</string>
+    <string name="summary_finish">Finish</string>
+    <string name="summary_span">span of %d</string>
+    <string name="summary_recall">%1$d / %2$d words</string>
+    <string name="recall_title">Delayed recall</string>
+
+    <!-- Working-memory exercises -->
+    <string name="warmup_digits_forward_title">Digit span</string>
+    <string name="warmup_digits_forward_desc">Digits appear one at a time: type them back in the same order.</string>
+    <string name="warmup_digits_backward_title">Backward digit span</string>
+    <string name="warmup_digits_backward_desc">Digits appear one at a time: type them back starting from the last one.</string>
+    <string name="warmup_corsi_title">Corsi blocks</string>
+    <string name="warmup_corsi_desc">Blocks light up one after the other: tap them in the same order.</string>
+    <string name="span_rule">The length grows with each success; two mistakes in a row end the exercise.</string>
+    <string name="trial_correct">Correct</string>
+    <string name="trial_wrong">Missed</string>
+    <string name="trial_expected">It was: %s</string>
+    <string name="span_result_title">Your span</string>
+    <string name="span_unit_digits">digits</string>
+    <string name="span_unit_blocks">blocks</string>
+    <string name="span_norms">In adults, the average span is about 7 digits forward, 5 backward and 5 to 6 blocks.</string>
+    <string name="digits_type">Type the %d digits</string>
+    <string name="digits_type_backward">Type the %d digits in reverse</string>
+    <string name="corsi_watch">Watch…</string>
+    <string name="corsi_tap">Tap the blocks in order (%1$d / %2$d)</string>
+
+    <!-- Words -->
+    <string name="words_intro_title">%d words will appear</string>
+    <string name="words_intro_text">Remember them: you will have to recall them at the end of the session, after the other exercises.\n\nTip: imagine an absurd, visual story linking them, or place them along a familiar route (your home, the way to work).</string>
+    <string name="words_go">Let’s go</string>
+    <string name="recall_prompt">Recall the %d words from the start of the session, in any order.</string>
+    <string name="recall_field">A word</string>
+    <string name="recall_add">Add</string>
+    <string name="recall_done">I’m done</string>
+    <string name="recall_found">%1$d / %2$d found</string>
+    <string name="recall_result_label">words recalled after several minutes</string>
+    <string name="recall_missed_tip">Greyed out: the forgotten words. To improve, create a mental image for each word as it appears and link it to the previous one.</string>
+
+    <!-- Review card -->
+    <string name="new_card">New card</string>
+    <string name="dont_know">I don’t know</string>
+    <string name="next">Next</string>
+    <string name="your_answer">Your answer</string>
+    <string name="check">Check</string>
+    <string name="fb_correct">Correct!</string>
+    <string name="fb_almost">Almost: watch the spelling</string>
+    <string name="fb_answer_was">The answer was</string>
+    <string name="fb_wrong">Not quite</string>
+    <string name="fb_also">Also accepted: %s</string>
+    <string name="fb_override">I was right</string>
+
+    <!-- Packs -->
+    <string name="packs_title">Packs</string>
+    <string name="packs_intro">Enable what you want to learn. New cards are introduced gradually, alternating between enabled packs.</string>
+    <string name="pack_personal">PERSONAL</string>
+    <string name="pack_options">Options</string>
+    <string name="pack_reset">Reset</string>
+    <string name="pack_delete">Delete</string>
+    <string name="reset_confirm">Reset progress for “%s”?</string>
+    <string name="delete_confirm">Delete the pack “%s” and its progress?</string>
+    <string name="import_file">Import a file</string>
+    <string name="import_github">From GitHub</string>
+    <string name="format">Format</string>
+    <string name="import_done">Pack “%s” imported and enabled.</string>
+    <string name="import_failed">Import failed.</string>
+    <plurals name="legend_mastered">
+        <item quantity="one">%d mastered</item>
+        <item quantity="other">%d mastered</item>
+    </plurals>
+    <plurals name="legend_learning">
+        <item quantity="one">%d learning</item>
+        <item quantity="other">%d learning</item>
+    </plurals>
+    <plurals name="legend_unseen">
+        <item quantity="one">%d to discover</item>
+        <item quantity="other">%d to discover</item>
+    </plurals>
+    <string name="help_title">Create a pack</string>
+    <string name="help_intro">A pack is a JSON file: a list of items (the rows of a table) and question templates where {field} is replaced by each item’s value. Separate accepted answers with “|”.</string>
+    <string name="help_modes">“mode”: auto (multiple choice, then typing), choice (always multiple choice) or input (always typing). “keyboard”: text or number. See docs/PACKS.md in the repository for details.</string>
+
+    <!-- Pack errors -->
+    <string name="error_unreadable">Unreadable file: %s</string>
+    <string name="error_bad_id">id “%s”: lowercase letters, digits, - and _ only</string>
+    <string name="error_no_templates">no card template (templates)</string>
+    <string name="error_no_items">no item (items)</string>
+    <string name="error_item_without_id">every item needs an “id” field</string>
+    <string name="error_duplicate_item_ids">some item ids are duplicated</string>
+    <string name="error_duplicate_template_ids">some template ids are duplicated</string>
+    <string name="error_no_cards">no card can be generated</string>
+    <string name="error_built_in_id">the id “%s” belongs to a built-in pack</string>
+
+    <!-- GitHub import -->
+    <string name="gh_title">Import from GitHub</string>
+    <string name="gh_hint">Public repository, folder or file: owner/repo, or a github.com link. Packs are looked for in the folder, or in its “packs” subfolder.</string>
+    <string name="gh_field">Repository</string>
+    <string name="gh_search">Search</string>
+    <string name="gh_none">No pack found at this address.</string>
+    <plurals name="gh_import">
+        <item quantity="one">Import %d pack</item>
+        <item quantity="other">Import %d packs</item>
+    </plurals>
+    <plurals name="gh_cards">
+        <item quantity="one">%d card</item>
+        <item quantity="other">%d cards</item>
+    </plurals>
+    <string name="gh_update">already installed: will be updated</string>
+    <string name="gh_error_address">Unrecognized address. Examples: owner/repo, https://github.com/owner/repo/tree/main/packs</string>
+    <string name="gh_error_not_found">Repository or folder not found (or private).</string>
+    <string name="gh_error_rate">GitHub limit reached: try again in an hour.</string>
+    <string name="gh_error_network">Could not reach GitHub (%s).</string>
+    <plurals name="gh_imported">
+        <item quantity="one">%d pack imported.</item>
+        <item quantity="other">%d packs imported.</item>
+    </plurals>
+
+    <!-- Progress -->
+    <string name="stats_title">Progress</string>
+    <string name="stats_streak_label">days in a row (best %d)</string>
+    <string name="stats_retention_label">retention over 30 days</string>
+    <string name="stats_days_label">training days</string>
+    <string name="stats_total_label">in total</string>
+    <string name="stats_retention_note">Retention is the share of known cards recalled on the first try. The algorithm aims for 90%: much higher, you review too much; much lower, too little.</string>
+    <string name="stats_per_day_title">Answers per day</string>
+    <string name="stats_per_day_sub">Last 30 days</string>
+    <string name="stats_per_day_value">%1$s: %2$d answers</string>
+    <string name="stats_forecast_title">Upcoming reviews</string>
+    <string name="stats_forecast_sub">Next 7 days, overdue cards counted today</string>
+    <string name="stats_forecast_value">%1$s: %2$d cards</string>
+    <string name="stats_long_title">Long-term memory</string>
+    <string name="stats_long_sub">A card is mastered when you still have a 90%% chance of recalling it after %d days.</string>
+    <string name="stats_no_pack">No pack enabled.</string>
+    <string name="stats_wm_title">Working memory</string>
+    <string name="stats_wm_sub">Span reached at each session</string>
+    <string name="stats_no_result">No result yet.</string>
+    <string name="stats_recall_title">Delayed recall</string>
+    <string name="stats_recall_sub">Share of words recalled at the end of the session</string>
+    <string name="chart_tap_bar">Tap a bar to see its value</string>
+    <string name="chart_point">Session %1$d: %2$s %3$s</string>
+    <plurals name="chart_sessions">
+        <item quantity="one">%d session · tap a point</item>
+        <item quantity="other">%d sessions · tap a point</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="group_session">Session</string>
+    <string name="default_duration">Default length</string>
+    <string name="dur_short">Short</string>
+    <string name="dur_normal">Normal</string>
+    <string name="dur_long">Long</string>
+    <string name="new_per_day">New cards per day: %d</string>
+    <string name="new_per_day_note">Each new card then needs reviews for weeks: the higher this number, the heavier the following sessions.</string>
+    <string name="warmup_toggle">Working-memory warm-up</string>
+    <string name="warmup_toggle_desc">Digit span or Corsi blocks, for sessions of 10 minutes or more.</string>
+    <string name="words_toggle">Word list to recall</string>
+    <string name="words_toggle_desc">Memorize words at the start of the session and recall them at the end.</string>
+    <string name="tips_toggle">Tips on the home screen</string>
+    <string name="tips_toggle_desc">One evidence-based tip a day.</string>
+    <string name="group_reminder">Reminder</string>
+    <string name="reminder_toggle">Daily reminder</string>
+    <string name="reminder_desc">A notification at %s if the session isn’t done.</string>
+    <string name="reminder_change">Change time</string>
+    <string name="notif_denied">Without permission, the reminder cannot be shown.</string>
+    <string name="group_language">Language</string>
+    <string name="lang_system">System default</string>
+    <string name="group_data">Data</string>
+    <string name="data_note">Everything stays on this phone. Export a backup regularly so you lose nothing: progress, history, settings and personal packs.</string>
+    <string name="export_">Export</string>
+    <string name="import_">Import</string>
+    <string name="export_done">Backup exported.</string>
+    <string name="export_failed">Export failed: %s</string>
+    <string name="file_unreadable">Unreadable file.</string>
+    <string name="restore_title">Restore this backup?</string>
+    <string name="restore_text">All current data will be replaced by the file’s.</string>
+    <string name="restore">Restore</string>
+    <string name="restore_done">Backup restored: %1$d answers, %2$d cards.</string>
+    <string name="backup_invalid">This file is not a valid backup.</string>
+    <string name="backup_wrong_app">This file is not a Memory backup.</string>
+    <string name="about_link">About and scientific references</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_what_title">What this app does</string>
+    <string name="about_what_text">Each session combines three things. Spaced repetition (FSRS algorithm) brings each card back just before you forget it, and makes you search for the answer rather than reread it. A word list, learned at the start and recalled at the end, trains episodic memory and lets you practise mental imagery techniques. A working-memory exercise (spans) serves as a warm-up and a measure.</string>
+    <string name="about_expect_title">What to expect</string>
+    <string name="about_expect_text">Spaced repetition and active recall are the two best-established learning techniques (Dunlosky et al., 2013): you will durably remember what you learn here. Working-memory exercises mostly improve… the exercises themselves: meta-analyses find no solid transfer to everyday memory (Melby-Lervåg, Redick &amp; Hulme, 2016; Simons et al., 2016). That is why they are short and can be turned off.</string>
+    <string name="about_protect_title">What protects memory most</string>
+    <string name="about_protect_text">Regular physical activity, sleep, an active social life, learning new and demanding things, and treating risk factors (hearing, blood pressure, diabetes). According to the Lancet Commission (2024), about 45% of dementia cases are linked to 14 modifiable factors.</string>
+    <string name="about_refs_title">References</string>
+
+    <!-- Reminder -->
+    <string name="channel_name">Daily reminder</string>
+    <string name="notif_title">Your memory session is waiting</string>
+    <string name="notif_text">A few minutes are enough to keep your reviews up to date.</string>
 </resources>

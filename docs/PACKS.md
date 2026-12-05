@@ -68,3 +68,16 @@ sont des nombres (des années par exemple), les plus proches sont choisis. Prév
 
 Déposez le fichier dans `app/src/main/assets/packs/`. Le test `bundledPacksAreValid` vérifie
 chaque paquet intégré à chaque `./gradlew testDebugUnitTest`.
+
+## Partager des paquets sur GitHub
+
+Déposez vos fichiers `.json` dans un dépôt **public**, à la racine ou dans un dossier `packs/`.
+Dans l'appli, Paquets → Depuis GitHub, puis saisissez l'une de ces adresses :
+
+- `propriétaire/dépôt` : fichiers JSON à la racine, sinon ceux du dossier `packs/` ;
+- `https://github.com/propriétaire/dépôt/tree/main/un/dossier` : un dossier précis ;
+- `https://github.com/propriétaire/dépôt/blob/main/paquet.json` : un seul fichier.
+
+L'appli liste les paquets trouvés, signale ceux qui sont invalides et ceux qui sont déjà installés
+(ils seront mis à jour : la progression est conservée tant que les `id` des éléments et des modèles
+ne changent pas). L'API GitHub limite les requêtes anonymes à 60 par heure.

@@ -1,24 +1,17 @@
 package fr.clementherve.memoire.session
 
+import androidx.annotation.StringRes
+import fr.clementherve.memoire.R
 import fr.clementherve.memoire.content.Card
 import fr.clementherve.memoire.data.CardState
 import fr.clementherve.memoire.srs.Fsrs
 import kotlin.random.Random
 
 /** Working-memory exercises. To add one: a value here, a screen in ui/exercises, a branch in SessionScreen. */
-enum class Warmup(val id: String, val title: String, val description: String) {
-    DIGITS_FORWARD(
-        "digits_forward", "Empan de chiffres",
-        "Des chiffres s'affichent un par un : retapez-les dans le même ordre.",
-    ),
-    DIGITS_BACKWARD(
-        "digits_backward", "Empan de chiffres à l'envers",
-        "Des chiffres s'affichent un par un : retapez-les en partant du dernier.",
-    ),
-    CORSI(
-        "corsi", "Blocs de Corsi",
-        "Des cases s'allument l'une après l'autre : touchez-les dans le même ordre.",
-    ),
+enum class Warmup(val id: String, @StringRes val title: Int, @StringRes val description: Int) {
+    DIGITS_FORWARD("digits_forward", R.string.warmup_digits_forward_title, R.string.warmup_digits_forward_desc),
+    DIGITS_BACKWARD("digits_backward", R.string.warmup_digits_backward_title, R.string.warmup_digits_backward_desc),
+    CORSI("corsi", R.string.warmup_corsi_title, R.string.warmup_corsi_desc),
 }
 
 sealed interface Step {

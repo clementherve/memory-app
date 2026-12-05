@@ -1,5 +1,7 @@
 package fr.clementherve.memoire.ui.exercises
 
+import fr.clementherve.memoire.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -61,17 +63,15 @@ fun WordEncoding(words: List<String>, onDone: () -> Unit) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("${words.size} mots vont s'afficher", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.words_intro_title, words.size), style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(12.dp))
             Text(
-                "Retenez-les : vous devrez les retrouver à la fin de la séance, après les autres exercices.\n\n" +
-                    "Astuce : imaginez une histoire visuelle et absurde qui les enchaîne, ou placez-les " +
-                    "le long d'un trajet familier (votre appartement, le chemin du travail).",
+                stringResource(R.string.words_intro_text),
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(28.dp))
-            Button(onClick = { started = true }, Modifier.height(52.dp)) { Text("C'est parti") }
+            Button(onClick = { started = true }, Modifier.height(52.dp)) { Text(stringResource(R.string.words_go)) }
         }
         return
     }
@@ -138,14 +138,14 @@ fun WordRecall(words: List<String>, onDone: (found: Int) -> Unit) {
     ) {
         if (!finished) {
             Text(
-                "Retrouvez les ${words.size} mots du début de séance, dans n'importe quel ordre.",
+                stringResource(R.string.recall_prompt, words.size),
                 style = MaterialTheme.typography.titleMedium,
             )
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
                 singleLine = true,
-                label = { Text("Un mot") },
+                label = { Text(stringResource(R.string.recall_field)) },
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.None,
                     autoCorrectEnabled = false,
@@ -156,29 +156,28 @@ fun WordRecall(words: List<String>, onDone: (found: Int) -> Unit) {
             )
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton(onClick = { add() }, enabled = text.isNotBlank(), modifier = Modifier.weight(1f)) {
-                    Text("Ajouter")
+                    Text(stringResource(R.string.recall_add))
                 }
-                Button(onClick = { finished = true }, modifier = Modifier.weight(1f)) { Text("J'ai fini") }
+                Button(onClick = { finished = true }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.recall_done)) }
             }
-            Text("${found.size} / ${words.size} retrouvés", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.recall_found, found.size, words.size), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 found.forEach { WordChip(it, Sage) }
                 wrong.forEach { WordChip(it, Brick) }
             }
         } else {
             Text("${found.size} / ${words.size}", fontSize = 48.sp, fontFamily = FontFamily.Serif)
-            Text("mots retrouvés après plusieurs minutes", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.recall_result_label), color = MaterialTheme.colorScheme.onSurfaceVariant)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 words.forEach { WordChip(it, if (it in found) Sage else MaterialTheme.colorScheme.outline) }
             }
             if (found.size < words.size) {
                 Text(
-                    "En gris, les mots oubliés. Pour progresser, créez une image mentale pour chacun dès " +
-                        "l'affichage et reliez-la à la précédente.",
+                    stringResource(R.string.recall_missed_tip),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Button(onClick = { onDone(found.size) }, Modifier.fillMaxWidth().height(52.dp)) { Text("Continuer") }
+            Button(onClick = { onDone(found.size) }, Modifier.fillMaxWidth().height(52.dp)) { Text(stringResource(R.string.continue_)) }
         }
     }
 }

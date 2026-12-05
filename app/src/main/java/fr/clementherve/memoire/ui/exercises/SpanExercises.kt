@@ -1,5 +1,7 @@
 package fr.clementherve.memoire.ui.exercises
 
+import fr.clementherve.memoire.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -56,12 +58,12 @@ private fun Intro(description: String, onStart: () -> Unit) {
         Text(description, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         Spacer(Modifier.height(12.dp))
         Text(
-            "La longueur augmente à chaque réussite ; deux erreurs de suite terminent l'exercice.",
+            stringResource(R.string.span_rule),
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(28.dp))
-        Button(onClick = onStart, Modifier.height(52.dp)) { Text("Commencer") }
+        Button(onClick = onStart, Modifier.height(52.dp)) { Text(stringResource(R.string.start)) }
     }
 }
 
@@ -77,13 +79,13 @@ private fun TrialFeedback(correct: Boolean, expected: String?, onNext: () -> Uni
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            if (correct) "Correct" else "Raté",
+            stringResource(if (correct) R.string.trial_correct else R.string.trial_wrong),
             style = MaterialTheme.typography.headlineMedium,
             color = if (correct) Sage else Brick,
         )
         if (!correct && expected != null) {
             Spacer(Modifier.height(8.dp))
-            Text("C'était : $expected", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.trial_expected, expected), style = MaterialTheme.typography.titleMedium)
         }
     }
 }
@@ -95,18 +97,18 @@ private fun SpanResult(span: Int, unit: String, onDone: () -> Unit) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Votre empan", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.span_result_title), style = MaterialTheme.typography.titleMedium)
         Text("$span", style = MaterialTheme.typography.displayLarge.copy(fontFamily = FontFamily.Serif))
         Text(unit, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(12.dp))
         Text(
-            "Chez l'adulte, l'empan moyen est d'environ 7 chiffres à l'endroit, 5 à l'envers et 5 à 6 blocs.",
+            stringResource(R.string.span_norms),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(28.dp))
-        Button(onClick = onDone, Modifier.height(52.dp)) { Text("Continuer") }
+        Button(onClick = onDone, Modifier.height(52.dp)) { Text(stringResource(R.string.continue_)) }
     }
 }
 
@@ -155,7 +157,7 @@ fun DigitSpanExercise(backward: Boolean, startLength: Int, description: String, 
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                if (backward) "Tapez les ${sequence.size} chiffres à l'envers" else "Tapez les ${sequence.size} chiffres",
+                stringResource(if (backward) R.string.digits_type_backward else R.string.digits_type, sequence.size),
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
@@ -182,7 +184,7 @@ fun DigitSpanExercise(backward: Boolean, startLength: Int, description: String, 
             expected = (if (backward) sequence.reversed() else sequence).joinToString(" "),
             onNext = { if (staircase.finished) phase = Phase.DONE else newTrial() },
         )
-        Phase.DONE -> SpanResult(staircase.span, "chiffres", onDone = { onDone(staircase.span, staircase.trials) })
+        Phase.DONE -> SpanResult(staircase.span, stringResource(R.string.span_unit_digits), onDone = { onDone(staircase.span, staircase.trials) })
     }
 }
 
@@ -263,7 +265,7 @@ fun CorsiExercise(startLength: Int, description: String, onDone: (span: Int, tri
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    if (phase == Phase.SHOWING) "Regardez…" else "Touchez les blocs dans l'ordre (${taps.size} / ${sequence.size})",
+                    if (phase == Phase.SHOWING) stringResource(R.string.corsi_watch) else stringResource(R.string.corsi_tap, taps.size, sequence.size),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Spacer(Modifier.height(24.dp))
@@ -287,7 +289,7 @@ fun CorsiExercise(startLength: Int, description: String, onDone: (span: Int, tri
             expected = null,
             onNext = { if (staircase.finished) phase = Phase.DONE else newTrial() },
         )
-        Phase.DONE -> SpanResult(staircase.span, "blocs", onDone = { onDone(staircase.span, staircase.trials) })
+        Phase.DONE -> SpanResult(staircase.span, stringResource(R.string.span_unit_blocks), onDone = { onDone(staircase.span, staircase.trials) })
     }
 }
 

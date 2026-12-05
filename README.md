@@ -21,8 +21,20 @@ La durée varie selon le nombre de cartes à réviser : elle ne dépasse pas le 
 Paquets intégrés (`app/src/main/assets/packs/`) : départements, dates de l'histoire de France,
 présidents de la Ve République, tables de multiplication, 100 mots d'espagnol.
 On en ajoute un en écrivant un fichier JSON : voir [docs/PACKS.md](docs/PACKS.md). Un paquet peut
-être intégré à l'appli (déposé dans `assets/packs/`) ou importé depuis le téléphone
-(onglet Paquets → Importer).
+être :
+
+- intégré à l'appli (déposé dans `assets/packs/`) ;
+- importé depuis un fichier du téléphone (onglet Paquets → Importer un fichier) ;
+- importé depuis un dépôt GitHub public (onglet Paquets → Depuis GitHub) : adresse `propriétaire/dépôt`,
+  lien vers un dossier ou un fichier. Réimporter un paquet du même `id` le met à jour sans perdre la
+  progression.
+
+## Langues
+
+Interface en anglais (par défaut), français et espagnol (`res/values*/strings.xml`), choisie selon la
+langue du téléphone, ou dans Réglages → Langue (Android 13 et plus). Les listes de mots du rappel
+différé existent dans les trois langues (`assets/words_*.txt`). Le contenu des paquets, lui, reste
+dans la langue où il a été écrit.
 
 ## Données
 
