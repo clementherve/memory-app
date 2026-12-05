@@ -61,6 +61,15 @@ Pour la CI GitHub (`.github/workflows/build.yml`), ajoutez les secrets `ANDROID_
 (`base64 -i memoire-release.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` et
 `ANDROID_KEY_PASSWORD`. Sans clé, l'APK est signé avec la clé de debug.
 
+### Publier une version
+
+```sh
+git tag v0.0.2 && git push origin v0.0.2
+```
+
+Le workflow `release.yml` construit l'APK signé et le publie dans les Releases GitHub
+(il refuse de publier sans les secrets de signature).
+
 Passer d'un APK signé avec la clé de debug à un APK signé avec votre clé impose de désinstaller
 l'appli : **exportez d'abord vos données** (Réglages → Exporter), puis réimportez-les.
 

@@ -44,7 +44,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = versionCodeOverride ?: 1
-        versionName = versionNameOverride ?: "0.1"
+        versionName = versionNameOverride ?: "0.0.1"
     }
 
     signingConfigs {
