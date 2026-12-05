@@ -66,3 +66,25 @@ class PlannerTest {
         assertEquals(0 to 4, StatsCalculator.streaks(setOf(1, 2, 3, 4, 8, 9, 10), 12))
     }
 }
+
+class StaircaseTest {
+    @Test
+    fun spanIsLongestCorrectLength() {
+        val s = fr.clementherve.memoire.session.Staircase(4)
+        s.record(true)   // 4 ok
+        s.record(true)   // 5 ok
+        s.record(false)  // 6 ko
+        s.record(true)   // 6 ok
+        s.record(false)  // 7 ko
+        s.record(false)  // 7 ko
+        assertTrue(s.finished)
+        assertEquals(6, s.span)
+    }
+
+    @Test
+    fun failingFromTheStartGivesOneBelow() {
+        val s = fr.clementherve.memoire.session.Staircase(5)
+        s.record(false); s.record(false)
+        assertEquals(4, s.span)
+    }
+}
