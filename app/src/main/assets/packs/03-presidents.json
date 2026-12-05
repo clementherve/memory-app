@@ -1,0 +1,82 @@
+{
+ "id": "presidents",
+ "title": "Présidents de la Ve République",
+ "category": "Histoire",
+ "description": "Qui, et depuis quand.",
+ "enabledByDefault": false,
+ "templates": [
+  {
+   "id": "qui",
+   "label": "Année → président",
+   "prompt": "Qui devient président de la République en {debut} ?",
+   "answer": "{nom_rep}",
+   "info": "{mandat}"
+  },
+  {
+   "id": "quand",
+   "label": "Président → année",
+   "prompt": "En quelle année {nom} devient-il président de la République ?",
+   "answer": "{debut}",
+   "keyboard": "number",
+   "info": "{mandat}"
+  }
+ ],
+ "items": [
+  {
+   "id": "de-gaulle",
+   "nom": "Charles de Gaulle",
+   "nom_rep": "Charles de Gaulle|de Gaulle",
+   "debut": "1959",
+   "mandat": "Charles de Gaulle : 1959–1969"
+  },
+  {
+   "id": "pompidou",
+   "nom": "Georges Pompidou",
+   "nom_rep": "Georges Pompidou|Pompidou",
+   "debut": "1969",
+   "mandat": "Georges Pompidou : 1969–1974"
+  },
+  {
+   "id": "giscard",
+   "nom": "Valéry Giscard d'Estaing",
+   "nom_rep": "Valéry Giscard d'Estaing|Giscard d'Estaing",
+   "debut": "1974",
+   "mandat": "Valéry Giscard d'Estaing : 1974–1981"
+  },
+  {
+   "id": "mitterrand",
+   "nom": "François Mitterrand",
+   "nom_rep": "François Mitterrand|Mitterrand",
+   "debut": "1981",
+   "mandat": "François Mitterrand : 1981–1995"
+  },
+  {
+   "id": "chirac",
+   "nom": "Jacques Chirac",
+   "nom_rep": "Jacques Chirac|Chirac",
+   "debut": "1995",
+   "mandat": "Jacques Chirac : 1995–2007"
+  },
+  {
+   "id": "sarkozy",
+   "nom": "Nicolas Sarkozy",
+   "nom_rep": "Nicolas Sarkozy|Sarkozy",
+   "debut": "2007",
+   "mandat": "Nicolas Sarkozy : 2007–2012"
+  },
+  {
+   "id": "hollande",
+   "nom": "François Hollande",
+   "nom_rep": "François Hollande|Hollande",
+   "debut": "2012",
+   "mandat": "François Hollande : 2012–2017"
+  },
+  {
+   "id": "macron",
+   "nom": "Emmanuel Macron",
+   "nom_rep": "Emmanuel Macron|Macron",
+   "debut": "2017",
+   "mandat": "Emmanuel Macron : depuis 2017"
+  }
+ ]
+}

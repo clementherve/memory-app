@@ -1,0 +1,632 @@
+{
+ "id": "espagnol-base",
+ "title": "Espagnol : 100 mots de base",
+ "category": "Langues",
+ "description": "Verbes, noms et adjectifs parmi les plus fréquents.",
+ "enabledByDefault": false,
+ "ignorePrefixes": [
+  "el ",
+  "la ",
+  "los ",
+  "las ",
+  "le ",
+  "les ",
+  "l'"
+ ],
+ "templates": [
+  {
+   "id": "fr-es",
+   "label": "Français → espagnol",
+   "prompt": "En espagnol : {fr}",
+   "answer": "{es}"
+  },
+  {
+   "id": "es-fr",
+   "label": "Espagnol → français",
+   "prompt": "En français : {es_txt}",
+   "answer": "{fr}"
+  }
+ ],
+ "items": [
+  {
+   "id": "etre",
+   "fr": "être",
+   "es": "ser|estar",
+   "es_txt": "ser"
+  },
+  {
+   "id": "avoir",
+   "fr": "avoir",
+   "es": "tener|haber",
+   "es_txt": "tener"
+  },
+  {
+   "id": "faire",
+   "fr": "faire",
+   "es": "hacer",
+   "es_txt": "hacer"
+  },
+  {
+   "id": "aller",
+   "fr": "aller",
+   "es": "ir",
+   "es_txt": "ir"
+  },
+  {
+   "id": "pouvoir",
+   "fr": "pouvoir",
+   "es": "poder",
+   "es_txt": "poder"
+  },
+  {
+   "id": "dire",
+   "fr": "dire",
+   "es": "decir",
+   "es_txt": "decir"
+  },
+  {
+   "id": "voir",
+   "fr": "voir",
+   "es": "ver",
+   "es_txt": "ver"
+  },
+  {
+   "id": "donner",
+   "fr": "donner",
+   "es": "dar",
+   "es_txt": "dar"
+  },
+  {
+   "id": "savoir",
+   "fr": "savoir",
+   "es": "saber|conocer",
+   "es_txt": "saber"
+  },
+  {
+   "id": "vouloir",
+   "fr": "vouloir",
+   "es": "querer",
+   "es_txt": "querer"
+  },
+  {
+   "id": "venir",
+   "fr": "venir",
+   "es": "venir",
+   "es_txt": "venir"
+  },
+  {
+   "id": "parler",
+   "fr": "parler",
+   "es": "hablar",
+   "es_txt": "hablar"
+  },
+  {
+   "id": "manger",
+   "fr": "manger",
+   "es": "comer",
+   "es_txt": "comer"
+  },
+  {
+   "id": "boire",
+   "fr": "boire",
+   "es": "beber",
+   "es_txt": "beber"
+  },
+  {
+   "id": "vivre",
+   "fr": "vivre",
+   "es": "vivir",
+   "es_txt": "vivir"
+  },
+  {
+   "id": "travailler",
+   "fr": "travailler",
+   "es": "trabajar",
+   "es_txt": "trabajar"
+  },
+  {
+   "id": "dormir",
+   "fr": "dormir",
+   "es": "dormir",
+   "es_txt": "dormir"
+  },
+  {
+   "id": "ecrire",
+   "fr": "écrire",
+   "es": "escribir",
+   "es_txt": "escribir"
+  },
+  {
+   "id": "lire",
+   "fr": "lire",
+   "es": "leer",
+   "es_txt": "leer"
+  },
+  {
+   "id": "acheter",
+   "fr": "acheter",
+   "es": "comprar",
+   "es_txt": "comprar"
+  },
+  {
+   "id": "la-maison",
+   "fr": "la maison",
+   "es": "la casa",
+   "es_txt": "la casa"
+  },
+  {
+   "id": "l-eau",
+   "fr": "l'eau",
+   "es": "el agua",
+   "es_txt": "el agua"
+  },
+  {
+   "id": "le-pain",
+   "fr": "le pain",
+   "es": "el pan",
+   "es_txt": "el pan"
+  },
+  {
+   "id": "le-chien",
+   "fr": "le chien",
+   "es": "el perro",
+   "es_txt": "el perro"
+  },
+  {
+   "id": "le-chat",
+   "fr": "le chat",
+   "es": "el gato",
+   "es_txt": "el gato"
+  },
+  {
+   "id": "la-ville",
+   "fr": "la ville",
+   "es": "la ciudad",
+   "es_txt": "la ciudad"
+  },
+  {
+   "id": "la-rue",
+   "fr": "la rue",
+   "es": "la calle",
+   "es_txt": "la calle"
+  },
+  {
+   "id": "la-voiture",
+   "fr": "la voiture",
+   "es": "el coche|el carro",
+   "es_txt": "el coche"
+  },
+  {
+   "id": "le-livre",
+   "fr": "le livre",
+   "es": "el libro",
+   "es_txt": "el libro"
+  },
+  {
+   "id": "l-ami",
+   "fr": "l'ami",
+   "es": "el amigo",
+   "es_txt": "el amigo"
+  },
+  {
+   "id": "la-femme",
+   "fr": "la femme",
+   "es": "la mujer",
+   "es_txt": "la mujer"
+  },
+  {
+   "id": "l-homme",
+   "fr": "l'homme",
+   "es": "el hombre",
+   "es_txt": "el hombre"
+  },
+  {
+   "id": "l-enfant",
+   "fr": "l'enfant",
+   "es": "el niño",
+   "es_txt": "el niño"
+  },
+  {
+   "id": "le-pere",
+   "fr": "le père",
+   "es": "el padre",
+   "es_txt": "el padre"
+  },
+  {
+   "id": "la-mere",
+   "fr": "la mère",
+   "es": "la madre",
+   "es_txt": "la madre"
+  },
+  {
+   "id": "le-frere",
+   "fr": "le frère",
+   "es": "el hermano",
+   "es_txt": "el hermano"
+  },
+  {
+   "id": "la-s-ur",
+   "fr": "la sœur",
+   "es": "la hermana",
+   "es_txt": "la hermana"
+  },
+  {
+   "id": "le-jour",
+   "fr": "le jour",
+   "es": "el día",
+   "es_txt": "el día"
+  },
+  {
+   "id": "la-nuit",
+   "fr": "la nuit",
+   "es": "la noche",
+   "es_txt": "la noche"
+  },
+  {
+   "id": "la-semaine",
+   "fr": "la semaine",
+   "es": "la semana",
+   "es_txt": "la semana"
+  },
+  {
+   "id": "le-mois",
+   "fr": "le mois",
+   "es": "el mes",
+   "es_txt": "el mes"
+  },
+  {
+   "id": "l-annee",
+   "fr": "l'année",
+   "es": "el año",
+   "es_txt": "el año"
+  },
+  {
+   "id": "aujourd-hui",
+   "fr": "aujourd'hui",
+   "es": "hoy",
+   "es_txt": "hoy"
+  },
+  {
+   "id": "demain",
+   "fr": "demain",
+   "es": "mañana",
+   "es_txt": "mañana"
+  },
+  {
+   "id": "hier",
+   "fr": "hier",
+   "es": "ayer",
+   "es_txt": "ayer"
+  },
+  {
+   "id": "toujours",
+   "fr": "toujours",
+   "es": "siempre",
+   "es_txt": "siempre"
+  },
+  {
+   "id": "jamais",
+   "fr": "jamais",
+   "es": "nunca",
+   "es_txt": "nunca"
+  },
+  {
+   "id": "beaucoup",
+   "fr": "beaucoup",
+   "es": "mucho",
+   "es_txt": "mucho"
+  },
+  {
+   "id": "peu",
+   "fr": "peu",
+   "es": "poco",
+   "es_txt": "poco"
+  },
+  {
+   "id": "ici",
+   "fr": "ici",
+   "es": "aquí",
+   "es_txt": "aquí"
+  },
+  {
+   "id": "maintenant",
+   "fr": "maintenant",
+   "es": "ahora",
+   "es_txt": "ahora"
+  },
+  {
+   "id": "bonjour",
+   "fr": "bonjour",
+   "es": "hola|buenos días",
+   "es_txt": "hola"
+  },
+  {
+   "id": "merci",
+   "fr": "merci",
+   "es": "gracias",
+   "es_txt": "gracias"
+  },
+  {
+   "id": "s-il-vous-plait",
+   "fr": "s'il vous plaît",
+   "es": "por favor",
+   "es_txt": "por favor"
+  },
+  {
+   "id": "au-revoir",
+   "fr": "au revoir",
+   "es": "adiós",
+   "es_txt": "adiós"
+  },
+  {
+   "id": "grand",
+   "fr": "grand",
+   "es": "grande",
+   "es_txt": "grande"
+  },
+  {
+   "id": "petit",
+   "fr": "petit",
+   "es": "pequeño",
+   "es_txt": "pequeño"
+  },
+  {
+   "id": "bon",
+   "fr": "bon",
+   "es": "bueno",
+   "es_txt": "bueno"
+  },
+  {
+   "id": "mauvais",
+   "fr": "mauvais",
+   "es": "malo",
+   "es_txt": "malo"
+  },
+  {
+   "id": "nouveau",
+   "fr": "nouveau",
+   "es": "nuevo",
+   "es_txt": "nuevo"
+  },
+  {
+   "id": "vieux",
+   "fr": "vieux",
+   "es": "viejo",
+   "es_txt": "viejo"
+  },
+  {
+   "id": "beau",
+   "fr": "beau",
+   "es": "bonito|hermoso",
+   "es_txt": "bonito"
+  },
+  {
+   "id": "chaud",
+   "fr": "chaud",
+   "es": "caliente",
+   "es_txt": "caliente"
+  },
+  {
+   "id": "froid",
+   "fr": "froid",
+   "es": "frío",
+   "es_txt": "frío"
+  },
+  {
+   "id": "heureux",
+   "fr": "heureux",
+   "es": "feliz|contento",
+   "es_txt": "feliz"
+  },
+  {
+   "id": "la-mer",
+   "fr": "la mer",
+   "es": "el mar",
+   "es_txt": "el mar"
+  },
+  {
+   "id": "le-soleil",
+   "fr": "le soleil",
+   "es": "el sol",
+   "es_txt": "el sol"
+  },
+  {
+   "id": "la-lune",
+   "fr": "la lune",
+   "es": "la luna",
+   "es_txt": "la luna"
+  },
+  {
+   "id": "le-temps",
+   "fr": "le temps",
+   "es": "el tiempo",
+   "es_txt": "el tiempo"
+  },
+  {
+   "id": "le-travail",
+   "fr": "le travail",
+   "es": "el trabajo",
+   "es_txt": "el trabajo"
+  },
+  {
+   "id": "l-argent",
+   "fr": "l'argent",
+   "es": "el dinero",
+   "es_txt": "el dinero"
+  },
+  {
+   "id": "le-monde",
+   "fr": "le monde",
+   "es": "el mundo",
+   "es_txt": "el mundo"
+  },
+  {
+   "id": "la-vie",
+   "fr": "la vie",
+   "es": "la vida",
+   "es_txt": "la vida"
+  },
+  {
+   "id": "le-pays",
+   "fr": "le pays",
+   "es": "el país",
+   "es_txt": "el país"
+  },
+  {
+   "id": "la-main",
+   "fr": "la main",
+   "es": "la mano",
+   "es_txt": "la mano"
+  },
+  {
+   "id": "la-tete",
+   "fr": "la tête",
+   "es": "la cabeza",
+   "es_txt": "la cabeza"
+  },
+  {
+   "id": "le-c-ur",
+   "fr": "le cœur",
+   "es": "el corazón",
+   "es_txt": "el corazón"
+  },
+  {
+   "id": "les-yeux",
+   "fr": "les yeux",
+   "es": "los ojos",
+   "es_txt": "los ojos"
+  },
+  {
+   "id": "la-bouche",
+   "fr": "la bouche",
+   "es": "la boca",
+   "es_txt": "la boca"
+  },
+  {
+   "id": "le-pied",
+   "fr": "le pied",
+   "es": "el pie",
+   "es_txt": "el pie"
+  },
+  {
+   "id": "le-lait",
+   "fr": "le lait",
+   "es": "la leche",
+   "es_txt": "la leche"
+  },
+  {
+   "id": "la-viande",
+   "fr": "la viande",
+   "es": "la carne",
+   "es_txt": "la carne"
+  },
+  {
+   "id": "le-poisson",
+   "fr": "le poisson",
+   "es": "el pescado",
+   "es_txt": "el pescado"
+  },
+  {
+   "id": "la-pomme",
+   "fr": "la pomme",
+   "es": "la manzana",
+   "es_txt": "la manzana"
+  },
+  {
+   "id": "le-fromage",
+   "fr": "le fromage",
+   "es": "el queso",
+   "es_txt": "el queso"
+  },
+  {
+   "id": "rouge",
+   "fr": "rouge",
+   "es": "rojo",
+   "es_txt": "rojo"
+  },
+  {
+   "id": "bleu",
+   "fr": "bleu",
+   "es": "azul",
+   "es_txt": "azul"
+  },
+  {
+   "id": "vert",
+   "fr": "vert",
+   "es": "verde",
+   "es_txt": "verde"
+  },
+  {
+   "id": "blanc",
+   "fr": "blanc",
+   "es": "blanco",
+   "es_txt": "blanco"
+  },
+  {
+   "id": "noir",
+   "fr": "noir",
+   "es": "negro",
+   "es_txt": "negro"
+  },
+  {
+   "id": "un",
+   "fr": "un",
+   "es": "uno",
+   "es_txt": "uno"
+  },
+  {
+   "id": "deux",
+   "fr": "deux",
+   "es": "dos",
+   "es_txt": "dos"
+  },
+  {
+   "id": "trois",
+   "fr": "trois",
+   "es": "tres",
+   "es_txt": "tres"
+  },
+  {
+   "id": "quatre",
+   "fr": "quatre",
+   "es": "cuatro",
+   "es_txt": "cuatro"
+  },
+  {
+   "id": "cinq",
+   "fr": "cinq",
+   "es": "cinco",
+   "es_txt": "cinco"
+  },
+  {
+   "id": "six",
+   "fr": "six",
+   "es": "seis",
+   "es_txt": "seis"
+  },
+  {
+   "id": "sept",
+   "fr": "sept",
+   "es": "siete",
+   "es_txt": "siete"
+  },
+  {
+   "id": "huit",
+   "fr": "huit",
+   "es": "ocho",
+   "es_txt": "ocho"
+  },
+  {
+   "id": "neuf",
+   "fr": "neuf",
+   "es": "nueve",
+   "es_txt": "nueve"
+  },
+  {
+   "id": "dix",
+   "fr": "dix",
+   "es": "diez",
+   "es_txt": "diez"
+  }
+ ]
+}

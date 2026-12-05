@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Memoire" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+    <color name="background">#FFFBF7F0</color>
+    <color name="ic_bg">#FF2F4858</color>
+</resources>

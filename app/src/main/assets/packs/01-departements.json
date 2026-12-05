@@ -1,0 +1,854 @@
+{
+ "id": "departements",
+ "title": "Départements français",
+ "category": "Géographie",
+ "description": "Les 101 départements : numéro, nom, préfecture et région.",
+ "enabledByDefault": true,
+ "ignorePrefixes": [
+  "le ",
+  "la ",
+  "les ",
+  "l'"
+ ],
+ "templates": [
+  {
+   "id": "numero",
+   "label": "Numéro → nom",
+   "prompt": "Quel département porte le numéro {numero} ?",
+   "answer": "{nom}",
+   "info": "{fiche}"
+  },
+  {
+   "id": "nom",
+   "label": "Nom → numéro",
+   "prompt": "Quel est le numéro du département : {nom} ?",
+   "answer": "{numero}",
+   "info": "{fiche}"
+  },
+  {
+   "id": "prefecture",
+   "label": "Préfecture",
+   "prompt": "Quelle est la préfecture de : {nom} ({numero}) ?",
+   "answer": "{prefecture}",
+   "info": "{fiche}"
+  },
+  {
+   "id": "region",
+   "label": "Région",
+   "prompt": "Dans quelle région se trouve : {nom} ({numero}) ?",
+   "answer": "{region}",
+   "mode": "choice",
+   "info": "{fiche}"
+  }
+ ],
+ "items": [
+  {
+   "id": "01",
+   "numero": "01",
+   "nom": "Ain",
+   "prefecture": "Bourg-en-Bresse",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Ain (01) · préfecture : Bourg-en-Bresse · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "02",
+   "numero": "02",
+   "nom": "Aisne",
+   "prefecture": "Laon",
+   "region": "Hauts-de-France",
+   "fiche": "Aisne (02) · préfecture : Laon · Hauts-de-France"
+  },
+  {
+   "id": "03",
+   "numero": "03",
+   "nom": "Allier",
+   "prefecture": "Moulins",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Allier (03) · préfecture : Moulins · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "04",
+   "numero": "04",
+   "nom": "Alpes-de-Haute-Provence",
+   "prefecture": "Digne-les-Bains|Digne",
+   "region": "Provence-Alpes-Côte d'Azur|PACA",
+   "fiche": "Alpes-de-Haute-Provence (04) · préfecture : Digne-les-Bains · Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "id": "05",
+   "numero": "05",
+   "nom": "Hautes-Alpes",
+   "prefecture": "Gap",
+   "region": "Provence-Alpes-Côte d'Azur|PACA",
+   "fiche": "Hautes-Alpes (05) · préfecture : Gap · Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "id": "06",
+   "numero": "06",
+   "nom": "Alpes-Maritimes",
+   "prefecture": "Nice",
+   "region": "Provence-Alpes-Côte d'Azur|PACA",
+   "fiche": "Alpes-Maritimes (06) · préfecture : Nice · Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "id": "07",
+   "numero": "07",
+   "nom": "Ardèche",
+   "prefecture": "Privas",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Ardèche (07) · préfecture : Privas · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "08",
+   "numero": "08",
+   "nom": "Ardennes",
+   "prefecture": "Charleville-Mézières",
+   "region": "Grand Est",
+   "fiche": "Ardennes (08) · préfecture : Charleville-Mézières · Grand Est"
+  },
+  {
+   "id": "09",
+   "numero": "09",
+   "nom": "Ariège",
+   "prefecture": "Foix",
+   "region": "Occitanie",
+   "fiche": "Ariège (09) · préfecture : Foix · Occitanie"
+  },
+  {
+   "id": "10",
+   "numero": "10",
+   "nom": "Aube",
+   "prefecture": "Troyes",
+   "region": "Grand Est",
+   "fiche": "Aube (10) · préfecture : Troyes · Grand Est"
+  },
+  {
+   "id": "11",
+   "numero": "11",
+   "nom": "Aude",
+   "prefecture": "Carcassonne",
+   "region": "Occitanie",
+   "fiche": "Aude (11) · préfecture : Carcassonne · Occitanie"
+  },
+  {
+   "id": "12",
+   "numero": "12",
+   "nom": "Aveyron",
+   "prefecture": "Rodez",
+   "region": "Occitanie",
+   "fiche": "Aveyron (12) · préfecture : Rodez · Occitanie"
+  },
+  {
+   "id": "13",
+   "numero": "13",
+   "nom": "Bouches-du-Rhône",
+   "prefecture": "Marseille",
+   "region": "Provence-Alpes-Côte d'Azur|PACA",
+   "fiche": "Bouches-du-Rhône (13) · préfecture : Marseille · Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "id": "14",
+   "numero": "14",
+   "nom": "Calvados",
+   "prefecture": "Caen",
+   "region": "Normandie",
+   "fiche": "Calvados (14) · préfecture : Caen · Normandie"
+  },
+  {
+   "id": "15",
+   "numero": "15",
+   "nom": "Cantal",
+   "prefecture": "Aurillac",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Cantal (15) · préfecture : Aurillac · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "16",
+   "numero": "16",
+   "nom": "Charente",
+   "prefecture": "Angoulême",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Charente (16) · préfecture : Angoulême · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "17",
+   "numero": "17",
+   "nom": "Charente-Maritime",
+   "prefecture": "La Rochelle",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Charente-Maritime (17) · préfecture : La Rochelle · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "18",
+   "numero": "18",
+   "nom": "Cher",
+   "prefecture": "Bourges",
+   "region": "Centre-Val de Loire",
+   "fiche": "Cher (18) · préfecture : Bourges · Centre-Val de Loire"
+  },
+  {
+   "id": "19",
+   "numero": "19",
+   "nom": "Corrèze",
+   "prefecture": "Tulle",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Corrèze (19) · préfecture : Tulle · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "2A",
+   "numero": "2A",
+   "nom": "Corse-du-Sud",
+   "prefecture": "Ajaccio",
+   "region": "Corse",
+   "fiche": "Corse-du-Sud (2A) · préfecture : Ajaccio · Corse"
+  },
+  {
+   "id": "2B",
+   "numero": "2B",
+   "nom": "Haute-Corse",
+   "prefecture": "Bastia",
+   "region": "Corse",
+   "fiche": "Haute-Corse (2B) · préfecture : Bastia · Corse"
+  },
+  {
+   "id": "21",
+   "numero": "21",
+   "nom": "Côte-d'Or",
+   "prefecture": "Dijon",
+   "region": "Bourgogne-Franche-Comté",
+   "fiche": "Côte-d'Or (21) · préfecture : Dijon · Bourgogne-Franche-Comté"
+  },
+  {
+   "id": "22",
+   "numero": "22",
+   "nom": "Côtes-d'Armor",
+   "prefecture": "Saint-Brieuc",
+   "region": "Bretagne",
+   "fiche": "Côtes-d'Armor (22) · préfecture : Saint-Brieuc · Bretagne"
+  },
+  {
+   "id": "23",
+   "numero": "23",
+   "nom": "Creuse",
+   "prefecture": "Guéret",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Creuse (23) · préfecture : Guéret · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "24",
+   "numero": "24",
+   "nom": "Dordogne",
+   "prefecture": "Périgueux",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Dordogne (24) · préfecture : Périgueux · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "25",
+   "numero": "25",
+   "nom": "Doubs",
+   "prefecture": "Besançon",
+   "region": "Bourgogne-Franche-Comté",
+   "fiche": "Doubs (25) · préfecture : Besançon · Bourgogne-Franche-Comté"
+  },
+  {
+   "id": "26",
+   "numero": "26",
+   "nom": "Drôme",
+   "prefecture": "Valence",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Drôme (26) · préfecture : Valence · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "27",
+   "numero": "27",
+   "nom": "Eure",
+   "prefecture": "Évreux",
+   "region": "Normandie",
+   "fiche": "Eure (27) · préfecture : Évreux · Normandie"
+  },
+  {
+   "id": "28",
+   "numero": "28",
+   "nom": "Eure-et-Loir",
+   "prefecture": "Chartres",
+   "region": "Centre-Val de Loire",
+   "fiche": "Eure-et-Loir (28) · préfecture : Chartres · Centre-Val de Loire"
+  },
+  {
+   "id": "29",
+   "numero": "29",
+   "nom": "Finistère",
+   "prefecture": "Quimper",
+   "region": "Bretagne",
+   "fiche": "Finistère (29) · préfecture : Quimper · Bretagne"
+  },
+  {
+   "id": "30",
+   "numero": "30",
+   "nom": "Gard",
+   "prefecture": "Nîmes",
+   "region": "Occitanie",
+   "fiche": "Gard (30) · préfecture : Nîmes · Occitanie"
+  },
+  {
+   "id": "31",
+   "numero": "31",
+   "nom": "Haute-Garonne",
+   "prefecture": "Toulouse",
+   "region": "Occitanie",
+   "fiche": "Haute-Garonne (31) · préfecture : Toulouse · Occitanie"
+  },
+  {
+   "id": "32",
+   "numero": "32",
+   "nom": "Gers",
+   "prefecture": "Auch",
+   "region": "Occitanie",
+   "fiche": "Gers (32) · préfecture : Auch · Occitanie"
+  },
+  {
+   "id": "33",
+   "numero": "33",
+   "nom": "Gironde",
+   "prefecture": "Bordeaux",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Gironde (33) · préfecture : Bordeaux · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "34",
+   "numero": "34",
+   "nom": "Hérault",
+   "prefecture": "Montpellier",
+   "region": "Occitanie",
+   "fiche": "Hérault (34) · préfecture : Montpellier · Occitanie"
+  },
+  {
+   "id": "35",
+   "numero": "35",
+   "nom": "Ille-et-Vilaine",
+   "prefecture": "Rennes",
+   "region": "Bretagne",
+   "fiche": "Ille-et-Vilaine (35) · préfecture : Rennes · Bretagne"
+  },
+  {
+   "id": "36",
+   "numero": "36",
+   "nom": "Indre",
+   "prefecture": "Châteauroux",
+   "region": "Centre-Val de Loire",
+   "fiche": "Indre (36) · préfecture : Châteauroux · Centre-Val de Loire"
+  },
+  {
+   "id": "37",
+   "numero": "37",
+   "nom": "Indre-et-Loire",
+   "prefecture": "Tours",
+   "region": "Centre-Val de Loire",
+   "fiche": "Indre-et-Loire (37) · préfecture : Tours · Centre-Val de Loire"
+  },
+  {
+   "id": "38",
+   "numero": "38",
+   "nom": "Isère",
+   "prefecture": "Grenoble",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Isère (38) · préfecture : Grenoble · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "39",
+   "numero": "39",
+   "nom": "Jura",
+   "prefecture": "Lons-le-Saunier",
+   "region": "Bourgogne-Franche-Comté",
+   "fiche": "Jura (39) · préfecture : Lons-le-Saunier · Bourgogne-Franche-Comté"
+  },
+  {
+   "id": "40",
+   "numero": "40",
+   "nom": "Landes",
+   "prefecture": "Mont-de-Marsan",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Landes (40) · préfecture : Mont-de-Marsan · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "41",
+   "numero": "41",
+   "nom": "Loir-et-Cher",
+   "prefecture": "Blois",
+   "region": "Centre-Val de Loire",
+   "fiche": "Loir-et-Cher (41) · préfecture : Blois · Centre-Val de Loire"
+  },
+  {
+   "id": "42",
+   "numero": "42",
+   "nom": "Loire",
+   "prefecture": "Saint-Étienne",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Loire (42) · préfecture : Saint-Étienne · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "43",
+   "numero": "43",
+   "nom": "Haute-Loire",
+   "prefecture": "Le Puy-en-Velay|Le Puy",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Haute-Loire (43) · préfecture : Le Puy-en-Velay · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "44",
+   "numero": "44",
+   "nom": "Loire-Atlantique",
+   "prefecture": "Nantes",
+   "region": "Pays de la Loire",
+   "fiche": "Loire-Atlantique (44) · préfecture : Nantes · Pays de la Loire"
+  },
+  {
+   "id": "45",
+   "numero": "45",
+   "nom": "Loiret",
+   "prefecture": "Orléans",
+   "region": "Centre-Val de Loire",
+   "fiche": "Loiret (45) · préfecture : Orléans · Centre-Val de Loire"
+  },
+  {
+   "id": "46",
+   "numero": "46",
+   "nom": "Lot",
+   "prefecture": "Cahors",
+   "region": "Occitanie",
+   "fiche": "Lot (46) · préfecture : Cahors · Occitanie"
+  },
+  {
+   "id": "47",
+   "numero": "47",
+   "nom": "Lot-et-Garonne",
+   "prefecture": "Agen",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Lot-et-Garonne (47) · préfecture : Agen · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "48",
+   "numero": "48",
+   "nom": "Lozère",
+   "prefecture": "Mende",
+   "region": "Occitanie",
+   "fiche": "Lozère (48) · préfecture : Mende · Occitanie"
+  },
+  {
+   "id": "49",
+   "numero": "49",
+   "nom": "Maine-et-Loire",
+   "prefecture": "Angers",
+   "region": "Pays de la Loire",
+   "fiche": "Maine-et-Loire (49) · préfecture : Angers · Pays de la Loire"
+  },
+  {
+   "id": "50",
+   "numero": "50",
+   "nom": "Manche",
+   "prefecture": "Saint-Lô",
+   "region": "Normandie",
+   "fiche": "Manche (50) · préfecture : Saint-Lô · Normandie"
+  },
+  {
+   "id": "51",
+   "numero": "51",
+   "nom": "Marne",
+   "prefecture": "Châlons-en-Champagne",
+   "region": "Grand Est",
+   "fiche": "Marne (51) · préfecture : Châlons-en-Champagne · Grand Est"
+  },
+  {
+   "id": "52",
+   "numero": "52",
+   "nom": "Haute-Marne",
+   "prefecture": "Chaumont",
+   "region": "Grand Est",
+   "fiche": "Haute-Marne (52) · préfecture : Chaumont · Grand Est"
+  },
+  {
+   "id": "53",
+   "numero": "53",
+   "nom": "Mayenne",
+   "prefecture": "Laval",
+   "region": "Pays de la Loire",
+   "fiche": "Mayenne (53) · préfecture : Laval · Pays de la Loire"
+  },
+  {
+   "id": "54",
+   "numero": "54",
+   "nom": "Meurthe-et-Moselle",
+   "prefecture": "Nancy",
+   "region": "Grand Est",
+   "fiche": "Meurthe-et-Moselle (54) · préfecture : Nancy · Grand Est"
+  },
+  {
+   "id": "55",
+   "numero": "55",
+   "nom": "Meuse",
+   "prefecture": "Bar-le-Duc",
+   "region": "Grand Est",
+   "fiche": "Meuse (55) · préfecture : Bar-le-Duc · Grand Est"
+  },
+  {
+   "id": "56",
+   "numero": "56",
+   "nom": "Morbihan",
+   "prefecture": "Vannes",
+   "region": "Bretagne",
+   "fiche": "Morbihan (56) · préfecture : Vannes · Bretagne"
+  },
+  {
+   "id": "57",
+   "numero": "57",
+   "nom": "Moselle",
+   "prefecture": "Metz",
+   "region": "Grand Est",
+   "fiche": "Moselle (57) · préfecture : Metz · Grand Est"
+  },
+  {
+   "id": "58",
+   "numero": "58",
+   "nom": "Nièvre",
+   "prefecture": "Nevers",
+   "region": "Bourgogne-Franche-Comté",
+   "fiche": "Nièvre (58) · préfecture : Nevers · Bourgogne-Franche-Comté"
+  },
+  {
+   "id": "59",
+   "numero": "59",
+   "nom": "Nord",
+   "prefecture": "Lille",
+   "region": "Hauts-de-France",
+   "fiche": "Nord (59) · préfecture : Lille · Hauts-de-France"
+  },
+  {
+   "id": "60",
+   "numero": "60",
+   "nom": "Oise",
+   "prefecture": "Beauvais",
+   "region": "Hauts-de-France",
+   "fiche": "Oise (60) · préfecture : Beauvais · Hauts-de-France"
+  },
+  {
+   "id": "61",
+   "numero": "61",
+   "nom": "Orne",
+   "prefecture": "Alençon",
+   "region": "Normandie",
+   "fiche": "Orne (61) · préfecture : Alençon · Normandie"
+  },
+  {
+   "id": "62",
+   "numero": "62",
+   "nom": "Pas-de-Calais",
+   "prefecture": "Arras",
+   "region": "Hauts-de-France",
+   "fiche": "Pas-de-Calais (62) · préfecture : Arras · Hauts-de-France"
+  },
+  {
+   "id": "63",
+   "numero": "63",
+   "nom": "Puy-de-Dôme",
+   "prefecture": "Clermont-Ferrand",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Puy-de-Dôme (63) · préfecture : Clermont-Ferrand · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "64",
+   "numero": "64",
+   "nom": "Pyrénées-Atlantiques",
+   "prefecture": "Pau",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Pyrénées-Atlantiques (64) · préfecture : Pau · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "65",
+   "numero": "65",
+   "nom": "Hautes-Pyrénées",
+   "prefecture": "Tarbes",
+   "region": "Occitanie",
+   "fiche": "Hautes-Pyrénées (65) · préfecture : Tarbes · Occitanie"
+  },
+  {
+   "id": "66",
+   "numero": "66",
+   "nom": "Pyrénées-Orientales",
+   "prefecture": "Perpignan",
+   "region": "Occitanie",
+   "fiche": "Pyrénées-Orientales (66) · préfecture : Perpignan · Occitanie"
+  },
+  {
+   "id": "67",
+   "numero": "67",
+   "nom": "Bas-Rhin",
+   "prefecture": "Strasbourg",
+   "region": "Grand Est",
+   "fiche": "Bas-Rhin (67) · préfecture : Strasbourg · Grand Est"
+  },
+  {
+   "id": "68",
+   "numero": "68",
+   "nom": "Haut-Rhin",
+   "prefecture": "Colmar",
+   "region": "Grand Est",
+   "fiche": "Haut-Rhin (68) · préfecture : Colmar · Grand Est"
+  },
+  {
+   "id": "69",
+   "numero": "69",
+   "nom": "Rhône",
+   "prefecture": "Lyon",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Rhône (69) · préfecture : Lyon · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "70",
+   "numero": "70",
+   "nom": "Haute-Saône",
+   "prefecture": "Vesoul",
+   "region": "Bourgogne-Franche-Comté",
+   "fiche": "Haute-Saône (70) · préfecture : Vesoul · Bourgogne-Franche-Comté"
+  },
+  {
+   "id": "71",
+   "numero": "71",
+   "nom": "Saône-et-Loire",
+   "prefecture": "Mâcon",
+   "region": "Bourgogne-Franche-Comté",
+   "fiche": "Saône-et-Loire (71) · préfecture : Mâcon · Bourgogne-Franche-Comté"
+  },
+  {
+   "id": "72",
+   "numero": "72",
+   "nom": "Sarthe",
+   "prefecture": "Le Mans",
+   "region": "Pays de la Loire",
+   "fiche": "Sarthe (72) · préfecture : Le Mans · Pays de la Loire"
+  },
+  {
+   "id": "73",
+   "numero": "73",
+   "nom": "Savoie",
+   "prefecture": "Chambéry",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Savoie (73) · préfecture : Chambéry · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "74",
+   "numero": "74",
+   "nom": "Haute-Savoie",
+   "prefecture": "Annecy",
+   "region": "Auvergne-Rhône-Alpes",
+   "fiche": "Haute-Savoie (74) · préfecture : Annecy · Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "75",
+   "numero": "75",
+   "nom": "Paris",
+   "prefecture": "Paris",
+   "region": "Île-de-France",
+   "fiche": "Paris (75) · préfecture : Paris · Île-de-France"
+  },
+  {
+   "id": "76",
+   "numero": "76",
+   "nom": "Seine-Maritime",
+   "prefecture": "Rouen",
+   "region": "Normandie",
+   "fiche": "Seine-Maritime (76) · préfecture : Rouen · Normandie"
+  },
+  {
+   "id": "77",
+   "numero": "77",
+   "nom": "Seine-et-Marne",
+   "prefecture": "Melun",
+   "region": "Île-de-France",
+   "fiche": "Seine-et-Marne (77) · préfecture : Melun · Île-de-France"
+  },
+  {
+   "id": "78",
+   "numero": "78",
+   "nom": "Yvelines",
+   "prefecture": "Versailles",
+   "region": "Île-de-France",
+   "fiche": "Yvelines (78) · préfecture : Versailles · Île-de-France"
+  },
+  {
+   "id": "79",
+   "numero": "79",
+   "nom": "Deux-Sèvres",
+   "prefecture": "Niort",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Deux-Sèvres (79) · préfecture : Niort · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "80",
+   "numero": "80",
+   "nom": "Somme",
+   "prefecture": "Amiens",
+   "region": "Hauts-de-France",
+   "fiche": "Somme (80) · préfecture : Amiens · Hauts-de-France"
+  },
+  {
+   "id": "81",
+   "numero": "81",
+   "nom": "Tarn",
+   "prefecture": "Albi",
+   "region": "Occitanie",
+   "fiche": "Tarn (81) · préfecture : Albi · Occitanie"
+  },
+  {
+   "id": "82",
+   "numero": "82",
+   "nom": "Tarn-et-Garonne",
+   "prefecture": "Montauban",
+   "region": "Occitanie",
+   "fiche": "Tarn-et-Garonne (82) · préfecture : Montauban · Occitanie"
+  },
+  {
+   "id": "83",
+   "numero": "83",
+   "nom": "Var",
+   "prefecture": "Toulon",
+   "region": "Provence-Alpes-Côte d'Azur|PACA",
+   "fiche": "Var (83) · préfecture : Toulon · Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "id": "84",
+   "numero": "84",
+   "nom": "Vaucluse",
+   "prefecture": "Avignon",
+   "region": "Provence-Alpes-Côte d'Azur|PACA",
+   "fiche": "Vaucluse (84) · préfecture : Avignon · Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "id": "85",
+   "numero": "85",
+   "nom": "Vendée",
+   "prefecture": "La Roche-sur-Yon",
+   "region": "Pays de la Loire",
+   "fiche": "Vendée (85) · préfecture : La Roche-sur-Yon · Pays de la Loire"
+  },
+  {
+   "id": "86",
+   "numero": "86",
+   "nom": "Vienne",
+   "prefecture": "Poitiers",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Vienne (86) · préfecture : Poitiers · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "87",
+   "numero": "87",
+   "nom": "Haute-Vienne",
+   "prefecture": "Limoges",
+   "region": "Nouvelle-Aquitaine",
+   "fiche": "Haute-Vienne (87) · préfecture : Limoges · Nouvelle-Aquitaine"
+  },
+  {
+   "id": "88",
+   "numero": "88",
+   "nom": "Vosges",
+   "prefecture": "Épinal",
+   "region": "Grand Est",
+   "fiche": "Vosges (88) · préfecture : Épinal · Grand Est"
+  },
+  {
+   "id": "89",
+   "numero": "89",
+   "nom": "Yonne",
+   "prefecture": "Auxerre",
+   "region": "Bourgogne-Franche-Comté",
+   "fiche": "Yonne (89) · préfecture : Auxerre · Bourgogne-Franche-Comté"
+  },
+  {
+   "id": "90",
+   "numero": "90",
+   "nom": "Territoire de Belfort",
+   "prefecture": "Belfort",
+   "region": "Bourgogne-Franche-Comté",
+   "fiche": "Territoire de Belfort (90) · préfecture : Belfort · Bourgogne-Franche-Comté"
+  },
+  {
+   "id": "91",
+   "numero": "91",
+   "nom": "Essonne",
+   "prefecture": "Évry-Courcouronnes|Évry",
+   "region": "Île-de-France",
+   "fiche": "Essonne (91) · préfecture : Évry-Courcouronnes · Île-de-France"
+  },
+  {
+   "id": "92",
+   "numero": "92",
+   "nom": "Hauts-de-Seine",
+   "prefecture": "Nanterre",
+   "region": "Île-de-France",
+   "fiche": "Hauts-de-Seine (92) · préfecture : Nanterre · Île-de-France"
+  },
+  {
+   "id": "93",
+   "numero": "93",
+   "nom": "Seine-Saint-Denis",
+   "prefecture": "Bobigny",
+   "region": "Île-de-France",
+   "fiche": "Seine-Saint-Denis (93) · préfecture : Bobigny · Île-de-France"
+  },
+  {
+   "id": "94",
+   "numero": "94",
+   "nom": "Val-de-Marne",
+   "prefecture": "Créteil",
+   "region": "Île-de-France",
+   "fiche": "Val-de-Marne (94) · préfecture : Créteil · Île-de-France"
+  },
+  {
+   "id": "95",
+   "numero": "95",
+   "nom": "Val-d'Oise",
+   "prefecture": "Cergy|Cergy-Pontoise|Pontoise",
+   "region": "Île-de-France",
+   "fiche": "Val-d'Oise (95) · préfecture : Cergy · Île-de-France"
+  },
+  {
+   "id": "971",
+   "numero": "971",
+   "nom": "Guadeloupe",
+   "prefecture": "Basse-Terre",
+   "region": "Guadeloupe",
+   "fiche": "Guadeloupe (971) · préfecture : Basse-Terre · Guadeloupe"
+  },
+  {
+   "id": "972",
+   "numero": "972",
+   "nom": "Martinique",
+   "prefecture": "Fort-de-France",
+   "region": "Martinique",
+   "fiche": "Martinique (972) · préfecture : Fort-de-France · Martinique"
+  },
+  {
+   "id": "973",
+   "numero": "973",
+   "nom": "Guyane",
+   "prefecture": "Cayenne",
+   "region": "Guyane",
+   "fiche": "Guyane (973) · préfecture : Cayenne · Guyane"
+  },
+  {
+   "id": "974",
+   "numero": "974",
+   "nom": "La Réunion",
+   "prefecture": "Saint-Denis",
+   "region": "La Réunion",
+   "fiche": "La Réunion (974) · préfecture : Saint-Denis · La Réunion"
+  },
+  {
+   "id": "976",
+   "numero": "976",
+   "nom": "Mayotte",
+   "prefecture": "Mamoudzou",
+   "region": "Mayotte",
+   "fiche": "Mayotte (976) · préfecture : Mamoudzou · Mayotte"
+  }
+ ]
+}

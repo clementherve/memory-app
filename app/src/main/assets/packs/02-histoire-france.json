@@ -1,0 +1,523 @@
+{
+ "id": "histoire-france",
+ "title": "Dates de l'histoire de France",
+ "category": "Histoire",
+ "description": "65 dates clés, de la Gaule à l'euro.",
+ "enabledByDefault": true,
+ "templates": [
+  {
+   "id": "annee",
+   "label": "Événement → année",
+   "prompt": "En quelle année ?\n{evenement}",
+   "answer": "{reponse}",
+   "keyboard": "number",
+   "info": "{contexte}"
+  },
+  {
+   "id": "evenement",
+   "label": "Année → événement",
+   "prompt": "Que s'est-il passé en {annee_txt} ?",
+   "answer": "{evenement}",
+   "mode": "choice",
+   "info": "{contexte}"
+  }
+ ],
+ "items": [
+  {
+   "id": "-52",
+   "annee": "-52",
+   "reponse": "-52|52 av. J.-C.",
+   "annee_txt": "52 av. J.-C.",
+   "evenement": "Défaite de Vercingétorix à Alésia",
+   "contexte": "César achève la conquête de la Gaule."
+  },
+  {
+   "id": "476",
+   "annee": "476",
+   "reponse": "476",
+   "annee_txt": "476",
+   "evenement": "Chute de l'Empire romain d'Occident",
+   "contexte": "Date conventionnelle de la fin de l'Antiquité."
+  },
+  {
+   "id": "496",
+   "annee": "496",
+   "reponse": "496",
+   "annee_txt": "496",
+   "evenement": "Baptême de Clovis",
+   "contexte": "Date traditionnelle (entre 496 et 511), à Reims."
+  },
+  {
+   "id": "732",
+   "annee": "732",
+   "reponse": "732",
+   "annee_txt": "732",
+   "evenement": "Charles Martel arrête une armée omeyyade près de Poitiers"
+  },
+  {
+   "id": "800",
+   "annee": "800",
+   "reponse": "800",
+   "annee_txt": "800",
+   "evenement": "Charlemagne couronné empereur à Rome",
+   "contexte": "Le jour de Noël, par le pape Léon III."
+  },
+  {
+   "id": "843",
+   "annee": "843",
+   "reponse": "843",
+   "annee_txt": "843",
+   "evenement": "Traité de Verdun : partage de l'empire carolingien",
+   "contexte": "Entre les trois petits-fils de Charlemagne."
+  },
+  {
+   "id": "987",
+   "annee": "987",
+   "reponse": "987",
+   "annee_txt": "987",
+   "evenement": "Hugues Capet élu roi des Francs",
+   "contexte": "Début de la dynastie capétienne."
+  },
+  {
+   "id": "1066",
+   "annee": "1066",
+   "reponse": "1066",
+   "annee_txt": "1066",
+   "evenement": "Guillaume le Conquérant remporte la bataille d'Hastings",
+   "contexte": "Le duc de Normandie devient roi d'Angleterre."
+  },
+  {
+   "id": "1095",
+   "annee": "1095",
+   "reponse": "1095",
+   "annee_txt": "1095",
+   "evenement": "Urbain II appelle à la première croisade",
+   "contexte": "Concile de Clermont."
+  },
+  {
+   "id": "1214",
+   "annee": "1214",
+   "reponse": "1214",
+   "annee_txt": "1214",
+   "evenement": "Bataille de Bouvines",
+   "contexte": "Victoire de Philippe Auguste."
+  },
+  {
+   "id": "1270",
+   "annee": "1270",
+   "reponse": "1270",
+   "annee_txt": "1270",
+   "evenement": "Mort de Saint Louis devant Tunis",
+   "contexte": "Pendant la huitième croisade."
+  },
+  {
+   "id": "1307",
+   "annee": "1307",
+   "reponse": "1307",
+   "annee_txt": "1307",
+   "evenement": "Arrestation des Templiers",
+   "contexte": "Sur ordre de Philippe le Bel, le vendredi 13 octobre."
+  },
+  {
+   "id": "1337",
+   "annee": "1337",
+   "reponse": "1337",
+   "annee_txt": "1337",
+   "evenement": "Début de la guerre de Cent Ans"
+  },
+  {
+   "id": "1347",
+   "annee": "1347",
+   "reponse": "1347",
+   "annee_txt": "1347",
+   "evenement": "La peste noire atteint la France par Marseille"
+  },
+  {
+   "id": "1415",
+   "annee": "1415",
+   "reponse": "1415",
+   "annee_txt": "1415",
+   "evenement": "Bataille d'Azincourt",
+   "contexte": "Défaite de la chevalerie française face aux archers anglais."
+  },
+  {
+   "id": "1429",
+   "annee": "1429",
+   "reponse": "1429",
+   "annee_txt": "1429",
+   "evenement": "Jeanne d'Arc délivre Orléans",
+   "contexte": "Charles VII est sacré à Reims la même année."
+  },
+  {
+   "id": "1431",
+   "annee": "1431",
+   "reponse": "1431",
+   "annee_txt": "1431",
+   "evenement": "Jeanne d'Arc brûlée à Rouen"
+  },
+  {
+   "id": "1453",
+   "annee": "1453",
+   "reponse": "1453",
+   "annee_txt": "1453",
+   "evenement": "Bataille de Castillon : fin de la guerre de Cent Ans",
+   "contexte": "Constantinople tombe la même année."
+  },
+  {
+   "id": "1492",
+   "annee": "1492",
+   "reponse": "1492",
+   "annee_txt": "1492",
+   "evenement": "Christophe Colomb atteint l'Amérique"
+  },
+  {
+   "id": "1515",
+   "annee": "1515",
+   "reponse": "1515",
+   "annee_txt": "1515",
+   "evenement": "Bataille de Marignan",
+   "contexte": "Victoire de François Ier."
+  },
+  {
+   "id": "1539",
+   "annee": "1539",
+   "reponse": "1539",
+   "annee_txt": "1539",
+   "evenement": "Ordonnance de Villers-Cotterêts",
+   "contexte": "Le français devient la langue des actes officiels."
+  },
+  {
+   "id": "1572",
+   "annee": "1572",
+   "reponse": "1572",
+   "annee_txt": "1572",
+   "evenement": "Massacre de la Saint-Barthélemy",
+   "contexte": "Nuit du 23 au 24 août, à Paris."
+  },
+  {
+   "id": "1598",
+   "annee": "1598",
+   "reponse": "1598",
+   "annee_txt": "1598",
+   "evenement": "Édit de Nantes",
+   "contexte": "Henri IV accorde la liberté de culte aux protestants."
+  },
+  {
+   "id": "1610",
+   "annee": "1610",
+   "reponse": "1610",
+   "annee_txt": "1610",
+   "evenement": "Assassinat d'Henri IV par Ravaillac"
+  },
+  {
+   "id": "1643",
+   "annee": "1643",
+   "reponse": "1643",
+   "annee_txt": "1643",
+   "evenement": "Louis XIV devient roi, à quatre ans"
+  },
+  {
+   "id": "1682",
+   "annee": "1682",
+   "reponse": "1682",
+   "annee_txt": "1682",
+   "evenement": "La cour s'installe à Versailles"
+  },
+  {
+   "id": "1685",
+   "annee": "1685",
+   "reponse": "1685",
+   "annee_txt": "1685",
+   "evenement": "Révocation de l'édit de Nantes",
+   "contexte": "Par l'édit de Fontainebleau de Louis XIV."
+  },
+  {
+   "id": "1715",
+   "annee": "1715",
+   "reponse": "1715",
+   "annee_txt": "1715",
+   "evenement": "Mort de Louis XIV",
+   "contexte": "Après 72 ans de règne, le plus long de l'histoire de France."
+  },
+  {
+   "id": "1751",
+   "annee": "1751",
+   "reponse": "1751",
+   "annee_txt": "1751",
+   "evenement": "Parution du premier tome de l'Encyclopédie",
+   "contexte": "Dirigée par Diderot et d'Alembert."
+  },
+  {
+   "id": "1763",
+   "annee": "1763",
+   "reponse": "1763",
+   "annee_txt": "1763",
+   "evenement": "Traité de Paris : la France perd la Nouvelle-France",
+   "contexte": "Fin de la guerre de Sept Ans."
+  },
+  {
+   "id": "1789",
+   "annee": "1789",
+   "reponse": "1789",
+   "annee_txt": "1789",
+   "evenement": "Prise de la Bastille",
+   "contexte": "14 juillet ; la Déclaration des droits de l'homme suit en août."
+  },
+  {
+   "id": "1792",
+   "annee": "1792",
+   "reponse": "1792",
+   "annee_txt": "1792",
+   "evenement": "Proclamation de la Première République",
+   "contexte": "Septembre 1792, après la chute de la monarchie le 10 août."
+  },
+  {
+   "id": "1793",
+   "annee": "1793",
+   "reponse": "1793",
+   "annee_txt": "1793",
+   "evenement": "Exécution de Louis XVI",
+   "contexte": "21 janvier, place de la Révolution (Concorde)."
+  },
+  {
+   "id": "1794",
+   "annee": "1794",
+   "reponse": "1794",
+   "annee_txt": "1794",
+   "evenement": "Chute de Robespierre",
+   "contexte": "9 thermidor an II : fin de la Terreur."
+  },
+  {
+   "id": "1799",
+   "annee": "1799",
+   "reponse": "1799",
+   "annee_txt": "1799",
+   "evenement": "Coup d'État du 18 Brumaire",
+   "contexte": "Bonaparte prend le pouvoir : le Consulat."
+  },
+  {
+   "id": "1804",
+   "annee": "1804",
+   "reponse": "1804",
+   "annee_txt": "1804",
+   "evenement": "Sacre de Napoléon Ier",
+   "contexte": "Le Code civil est promulgué la même année."
+  },
+  {
+   "id": "1805",
+   "annee": "1805",
+   "reponse": "1805",
+   "annee_txt": "1805",
+   "evenement": "Bataille d'Austerlitz",
+   "contexte": "Le 2 décembre, « bataille des Trois Empereurs »."
+  },
+  {
+   "id": "1815",
+   "annee": "1815",
+   "reponse": "1815",
+   "annee_txt": "1815",
+   "evenement": "Bataille de Waterloo",
+   "contexte": "Fin des Cent-Jours et exil de Napoléon à Sainte-Hélène."
+  },
+  {
+   "id": "1830",
+   "annee": "1830",
+   "reponse": "1830",
+   "annee_txt": "1830",
+   "evenement": "Révolution de Juillet (les Trois Glorieuses)",
+   "contexte": "Charles X est remplacé par Louis-Philippe."
+  },
+  {
+   "id": "1848",
+   "annee": "1848",
+   "reponse": "1848",
+   "annee_txt": "1848",
+   "evenement": "Révolution de février et Deuxième République",
+   "contexte": "Suffrage universel masculin, abolition de l'esclavage."
+  },
+  {
+   "id": "1851",
+   "annee": "1851",
+   "reponse": "1851",
+   "annee_txt": "1851",
+   "evenement": "Coup d'État de Louis-Napoléon Bonaparte",
+   "contexte": "Le 2 décembre ; il devient Napoléon III l'année suivante."
+  },
+  {
+   "id": "1870",
+   "annee": "1870",
+   "reponse": "1870",
+   "annee_txt": "1870",
+   "evenement": "Chute du Second Empire et proclamation de la Troisième République",
+   "contexte": "Après la défaite de Sedan, le 4 septembre."
+  },
+  {
+   "id": "1871",
+   "annee": "1871",
+   "reponse": "1871",
+   "annee_txt": "1871",
+   "evenement": "Commune de Paris",
+   "contexte": "Réprimée lors de la « Semaine sanglante » en mai."
+  },
+  {
+   "id": "1882",
+   "annee": "1882",
+   "reponse": "1882",
+   "annee_txt": "1882",
+   "evenement": "Lois Jules Ferry : école primaire obligatoire et laïque",
+   "contexte": "La gratuité date de 1881."
+  },
+  {
+   "id": "1889",
+   "annee": "1889",
+   "reponse": "1889",
+   "annee_txt": "1889",
+   "evenement": "Inauguration de la tour Eiffel",
+   "contexte": "Pour l'Exposition universelle, centenaire de la Révolution."
+  },
+  {
+   "id": "1894",
+   "annee": "1894",
+   "reponse": "1894",
+   "annee_txt": "1894",
+   "evenement": "Début de l'affaire Dreyfus",
+   "contexte": "« J'accuse… ! » de Zola paraît en 1898."
+  },
+  {
+   "id": "1905",
+   "annee": "1905",
+   "reponse": "1905",
+   "annee_txt": "1905",
+   "evenement": "Loi de séparation des Églises et de l'État"
+  },
+  {
+   "id": "1914",
+   "annee": "1914",
+   "reponse": "1914",
+   "annee_txt": "1914",
+   "evenement": "Début de la Première Guerre mondiale"
+  },
+  {
+   "id": "1916",
+   "annee": "1916",
+   "reponse": "1916",
+   "annee_txt": "1916",
+   "evenement": "Bataille de Verdun"
+  },
+  {
+   "id": "1918",
+   "annee": "1918",
+   "reponse": "1918",
+   "annee_txt": "1918",
+   "evenement": "Armistice du 11 novembre"
+  },
+  {
+   "id": "1919",
+   "annee": "1919",
+   "reponse": "1919",
+   "annee_txt": "1919",
+   "evenement": "Traité de Versailles"
+  },
+  {
+   "id": "1936",
+   "annee": "1936",
+   "reponse": "1936",
+   "annee_txt": "1936",
+   "evenement": "Front populaire : congés payés et semaine de 40 heures"
+  },
+  {
+   "id": "1939",
+   "annee": "1939",
+   "reponse": "1939",
+   "annee_txt": "1939",
+   "evenement": "Début de la Seconde Guerre mondiale"
+  },
+  {
+   "id": "1940",
+   "annee": "1940",
+   "reponse": "1940",
+   "annee_txt": "1940",
+   "evenement": "Appel du 18 juin du général de Gaulle",
+   "contexte": "Après la défaite ; Pétain obtient les pleins pouvoirs en juillet."
+  },
+  {
+   "id": "1944",
+   "annee": "1944",
+   "reponse": "1944",
+   "annee_txt": "1944",
+   "evenement": "Débarquement en Normandie et libération de Paris",
+   "contexte": "6 juin et 25 août ; le droit de vote des femmes est accordé la même année."
+  },
+  {
+   "id": "1945",
+   "annee": "1945",
+   "reponse": "1945",
+   "annee_txt": "1945",
+   "evenement": "Capitulation de l'Allemagne le 8 mai"
+  },
+  {
+   "id": "1954",
+   "annee": "1954",
+   "reponse": "1954",
+   "annee_txt": "1954",
+   "evenement": "Diên Biên Phu et début de la guerre d'Algérie"
+  },
+  {
+   "id": "1957",
+   "annee": "1957",
+   "reponse": "1957",
+   "annee_txt": "1957",
+   "evenement": "Traité de Rome : naissance de la CEE"
+  },
+  {
+   "id": "1958",
+   "annee": "1958",
+   "reponse": "1958",
+   "annee_txt": "1958",
+   "evenement": "Naissance de la Cinquième République"
+  },
+  {
+   "id": "1962",
+   "annee": "1962",
+   "reponse": "1962",
+   "annee_txt": "1962",
+   "evenement": "Accords d'Évian : indépendance de l'Algérie"
+  },
+  {
+   "id": "1968",
+   "annee": "1968",
+   "reponse": "1968",
+   "annee_txt": "1968",
+   "evenement": "Mai 68"
+  },
+  {
+   "id": "1975",
+   "annee": "1975",
+   "reponse": "1975",
+   "annee_txt": "1975",
+   "evenement": "Loi Veil sur l'IVG"
+  },
+  {
+   "id": "1981",
+   "annee": "1981",
+   "reponse": "1981",
+   "annee_txt": "1981",
+   "evenement": "Abolition de la peine de mort",
+   "contexte": "Défendue par Robert Badinter ; Mitterrand est élu la même année."
+  },
+  {
+   "id": "1992",
+   "annee": "1992",
+   "reponse": "1992",
+   "annee_txt": "1992",
+   "evenement": "Traité de Maastricht"
+  },
+  {
+   "id": "2002",
+   "annee": "2002",
+   "reponse": "2002",
+   "annee_txt": "2002",
+   "evenement": "Mise en circulation des pièces et billets en euros"
+  }
+ ]
+}
