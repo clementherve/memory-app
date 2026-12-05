@@ -4,6 +4,31 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+import java.util.Properties
+
+// Release signing: a gitignored keystore.properties at the repo root (storeFile, storePassword,
+// keyAlias, keyPassword), or the ANDROID_KEYSTORE_FILE / _PASSWORD / ANDROID_KEY_ALIAS /
+// ANDROID_KEY_PASSWORD environment variables in CI. Always sign with the same key: Android refuses
+// to update an app signed with another one, and uninstalling it would erase its data.
+val keystorePropertiesFile = rootProject.layout.projectDirectory.file("keystore.properties")
+val keystoreProperties: Provider<Properties> =
+    if (keystorePropertiesFile.asFile.exists()) {
+        providers.fileContents(keystorePropertiesFile).asText.map { text -> Properties().apply { load(text.reader()) } }
+    } else {
+        providers.provider { Properties() }
+    }
+
+fun signingValue(property: String, env: String): String? =
+    keystoreProperties.get().getProperty(property)?.takeIf { it.isNotBlank() }
+        ?: providers.environmentVariable(env).orNull?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile = signingValue("storeFile", "ANDROID_KEYSTORE_FILE")
+val releaseStorePassword = signingValue("storePassword", "ANDROID_KEYSTORE_PASSWORD")
+val releaseKeyAlias = signingValue("keyAlias", "ANDROID_KEY_ALIAS")
+val releaseKeyPassword = signingValue("keyPassword", "ANDROID_KEY_PASSWORD")
+val hasReleaseSigning =
+    listOf(releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword).all { it != null }
+
 // CI can pass -PversionName / -PversionCode; local builds keep the defaults.
 val versionNameOverride = findProperty("versionName") as String?
 val versionCodeOverride = (findProperty("versionCode") as String?)?.toIntOrNull()
@@ -22,10 +47,21 @@ android {
         versionName = versionNameOverride ?: "0.1"
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // No Play Store: release builds are signed with the debug key so the APK installs directly.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without a release key, fall back to the debug key so the APK still installs.
+            signingConfig = signingConfigs.getByName(if (hasReleaseSigning) "release" else "debug")
             optimization {
                 enable = true
             }

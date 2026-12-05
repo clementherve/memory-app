@@ -31,6 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -57,12 +58,22 @@ fun ReviewCard(
 ) {
     val card = question.card
     val answered = question.verdict != null
+    val scroll = rememberScrollState()
+    // Bring the feedback and the "Suivant" button into view once answered.
+    LaunchedEffect(answered, question.card.id) {
+        if (answered) {
+            withFrameNanos { } // wait for the feedback to be laid out, so maxValue includes it
+            scroll.animateScrollTo(scroll.maxValue)
+        } else {
+            scroll.scrollTo(0)
+        }
+    }
 
     Column(
         Modifier
             .fillMaxSize()
             .imePadding()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scroll)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {

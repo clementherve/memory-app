@@ -130,8 +130,8 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
                 steps = 29,
             )
             Text(
-                "Chaque nouvelle carte demande ensuite des révisions pendant des semaines : 10 par jour " +
-                    "représentent environ 50 à 100 révisions quotidiennes une fois le rythme installé.",
+                "Chaque nouvelle carte demande ensuite des révisions pendant des semaines : " +
+                    "plus ce nombre est élevé, plus les séances suivantes seront chargées.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -75,7 +75,7 @@ data class Card(
 }
 
 object CardFactory {
-    private val placeholder = Regex("\\{([A-Za-z0-9_]+)}")
+    private val placeholder = Regex("\\{([A-Za-z0-9_]+)\\}")
 
     /** All the cards of a pack. Items missing a field a template needs give no card for it. */
     fun cards(pack: Pack): List<Card> {

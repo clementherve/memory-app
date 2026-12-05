@@ -145,8 +145,8 @@ class SessionViewModel(
     private fun startLevel(warmup: Warmup): Int {
         val last = repository.lastScore(warmup.id)?.toInt()
         val default = if (warmup == Warmup.DIGITS_BACKWARD) 3 else 4
-        // Start one below the last span reached, as a warm-up.
-        return ((last ?: (default + 1)) - 1).coerceIn(2, 12)
+        // Start one below the last span reached, as a warm-up, never below 3.
+        return ((last ?: (default + 1)) - 1).coerceIn(3, 12)
     }
 
     private fun ask(): SessionUi.Review? {

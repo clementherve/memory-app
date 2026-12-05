@@ -34,6 +34,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -111,6 +113,8 @@ fun WordRecall(words: List<String>, onDone: (found: Int) -> Unit) {
     val wrong = remember { mutableStateListOf<String>() }
     var text by remember { mutableStateOf("") }
     var finished by remember { mutableStateOf(false) }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
 
     fun add() {
         val entry = text.trim()
@@ -148,7 +152,7 @@ fun WordRecall(words: List<String>, onDone: (found: Int) -> Unit) {
                     imeAction = ImeAction.Next,
                 ),
                 keyboardActions = KeyboardActions(onNext = { add() }, onDone = { add() }),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton(onClick = { add() }, enabled = text.isNotBlank(), modifier = Modifier.weight(1f)) {
