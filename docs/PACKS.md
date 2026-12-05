@@ -45,6 +45,9 @@ transforment chaque élément en questions. `{champ}` est remplacé par la valeu
 | `mode` | `auto` (défaut) : QCM tant que la carte est jeune, saisie ensuite ; `choice` : toujours QCM (réponses longues) ; `input` : toujours saisie |
 | `keyboard` | `text` (défaut) ou `number` |
 | `label` | nom du modèle |
+| `largePrompt` | `true` : question affichée en très grand (un drapeau emoji, un symbole) |
+| `largeAnswer` | `true` : réponses du QCM affichées en très grand |
+| `distractorsFrom` | nom d'un champ (continent, région, siècle…) : les mauvaises réponses du QCM sont tirées d'abord parmi les éléments ayant la même valeur, pour qu'on ne devine pas par élimination |
 
 ## Éléments (`items`)
 
@@ -60,7 +63,8 @@ bouton « J'avais bon » corrige un refus injustifié.
 
 ## Distracteurs des QCM
 
-Ils sont tirés parmi les réponses des autres éléments, pour le même modèle. Si toutes les réponses
+Ils sont tirés parmi les réponses des autres éléments, pour le même modèle, de préférence dans le
+même groupe si le modèle a un `distractorsFrom`. Sinon, si toutes les réponses
 sont des nombres (des années par exemple), les plus proches sont choisis. Prévoyez donc au moins
 4 éléments par paquet, et des réponses distinctes pour les modèles en QCM.
 

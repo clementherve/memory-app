@@ -42,7 +42,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import fr.clementherve.memoire.content.AnswerChecker
 import fr.clementherve.memoire.content.Keyboard
 import fr.clementherve.memoire.content.Verdict
@@ -89,7 +91,7 @@ fun ReviewCard(
             Column(Modifier.fillMaxWidth().padding(24.dp)) {
                 Text(
                     card.prompt,
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = if (card.largePrompt) LargeStyle else MaterialTheme.typography.headlineSmall,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -115,7 +117,11 @@ fun ReviewCard(
                     ),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 ) {
-                    Text(option, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        option,
+                        textAlign = TextAlign.Center,
+                        style = if (card.largeAnswer) LargeOptionStyle else MaterialTheme.typography.bodyLarge,
+                    )
                 }
             }
             if (!answered) {
@@ -183,7 +189,10 @@ private fun Feedback(question: Question, onOverride: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = color)
             if (question.verdict != Verdict.CORRECT || question.options == null) {
-                Text(card.displayAnswer, style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    card.displayAnswer,
+                    style = if (card.largeAnswer) LargeOptionStyle else MaterialTheme.typography.headlineSmall,
+                )
             }
             if (card.answers.size > 1 && question.options == null) {
                 Text(
@@ -202,3 +211,7 @@ private fun Feedback(question: Question, onOverride: () -> Unit) {
         }
     }
 }
+
+/** Questions or answers that are a single symbol, such as a flag emoji. */
+private val LargeStyle = TextStyle(fontSize = 88.sp, lineHeight = 100.sp)
+private val LargeOptionStyle = TextStyle(fontSize = 44.sp, lineHeight = 52.sp)

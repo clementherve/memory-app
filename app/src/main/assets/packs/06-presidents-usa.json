@@ -1,0 +1,450 @@
+{
+ "id": "presidents-usa",
+ "title": "Présidents des États-Unis",
+ "category": "Histoire",
+ "description": "Les 47 présidences, de Washington à Trump.",
+ "enabledByDefault": false,
+ "templates": [
+  {
+   "id": "qui",
+   "label": "Rang → président",
+   "prompt": "Qui est le {rang} président des États-Unis ?",
+   "answer": "{reponse}",
+   "info": "{fiche}",
+   "distractorsFrom": "epoque"
+  },
+  {
+   "id": "quand",
+   "label": "Président → année",
+   "prompt": "En quelle année commence le mandat de {nom}, {rang} président ?",
+   "answer": "{debut}",
+   "keyboard": "number",
+   "info": "{fiche}"
+  }
+ ],
+ "items": [
+  {
+   "id": "1",
+   "rang": "1er",
+   "nom": "George Washington",
+   "reponse": "George Washington|Washington",
+   "debut": "1789",
+   "epoque": "XVIIIe siècle",
+   "fiche": "George Washington, 1er président : 1789–1797 · sans parti"
+  },
+  {
+   "id": "2",
+   "rang": "2e",
+   "nom": "John Adams",
+   "reponse": "John Adams",
+   "debut": "1797",
+   "epoque": "XVIIIe siècle",
+   "fiche": "John Adams, 2e président : 1797–1801 · fédéraliste"
+  },
+  {
+   "id": "3",
+   "rang": "3e",
+   "nom": "Thomas Jefferson",
+   "reponse": "Thomas Jefferson|Jefferson",
+   "debut": "1801",
+   "epoque": "XIXe siècle",
+   "fiche": "Thomas Jefferson, 3e président : 1801–1809 · démocrate-républicain"
+  },
+  {
+   "id": "4",
+   "rang": "4e",
+   "nom": "James Madison",
+   "reponse": "James Madison|Madison",
+   "debut": "1809",
+   "epoque": "XIXe siècle",
+   "fiche": "James Madison, 4e président : 1809–1817 · démocrate-républicain"
+  },
+  {
+   "id": "5",
+   "rang": "5e",
+   "nom": "James Monroe",
+   "reponse": "James Monroe|Monroe",
+   "debut": "1817",
+   "epoque": "XIXe siècle",
+   "fiche": "James Monroe, 5e président : 1817–1825 · démocrate-républicain"
+  },
+  {
+   "id": "6",
+   "rang": "6e",
+   "nom": "John Quincy Adams",
+   "reponse": "John Quincy Adams",
+   "debut": "1825",
+   "epoque": "XIXe siècle",
+   "fiche": "John Quincy Adams, 6e président : 1825–1829 · démocrate-républicain"
+  },
+  {
+   "id": "7",
+   "rang": "7e",
+   "nom": "Andrew Jackson",
+   "reponse": "Andrew Jackson|Jackson",
+   "debut": "1829",
+   "epoque": "XIXe siècle",
+   "fiche": "Andrew Jackson, 7e président : 1829–1837 · démocrate"
+  },
+  {
+   "id": "8",
+   "rang": "8e",
+   "nom": "Martin Van Buren",
+   "reponse": "Martin Van Buren|Van Buren",
+   "debut": "1837",
+   "epoque": "XIXe siècle",
+   "fiche": "Martin Van Buren, 8e président : 1837–1841 · démocrate"
+  },
+  {
+   "id": "9",
+   "rang": "9e",
+   "nom": "William Henry Harrison",
+   "reponse": "William Henry Harrison",
+   "debut": "1841",
+   "epoque": "XIXe siècle",
+   "fiche": "William Henry Harrison, 9e président : 1841 · whig"
+  },
+  {
+   "id": "10",
+   "rang": "10e",
+   "nom": "John Tyler",
+   "reponse": "John Tyler|Tyler",
+   "debut": "1841",
+   "epoque": "XIXe siècle",
+   "fiche": "John Tyler, 10e président : 1841–1845 · whig"
+  },
+  {
+   "id": "11",
+   "rang": "11e",
+   "nom": "James K. Polk",
+   "reponse": "James K. Polk|James Polk|Polk",
+   "debut": "1845",
+   "epoque": "XIXe siècle",
+   "fiche": "James K. Polk, 11e président : 1845–1849 · démocrate"
+  },
+  {
+   "id": "12",
+   "rang": "12e",
+   "nom": "Zachary Taylor",
+   "reponse": "Zachary Taylor|Taylor",
+   "debut": "1849",
+   "epoque": "XIXe siècle",
+   "fiche": "Zachary Taylor, 12e président : 1849–1850 · whig"
+  },
+  {
+   "id": "13",
+   "rang": "13e",
+   "nom": "Millard Fillmore",
+   "reponse": "Millard Fillmore|Fillmore",
+   "debut": "1850",
+   "epoque": "XIXe siècle",
+   "fiche": "Millard Fillmore, 13e président : 1850–1853 · whig"
+  },
+  {
+   "id": "14",
+   "rang": "14e",
+   "nom": "Franklin Pierce",
+   "reponse": "Franklin Pierce|Pierce",
+   "debut": "1853",
+   "epoque": "XIXe siècle",
+   "fiche": "Franklin Pierce, 14e président : 1853–1857 · démocrate"
+  },
+  {
+   "id": "15",
+   "rang": "15e",
+   "nom": "James Buchanan",
+   "reponse": "James Buchanan|Buchanan",
+   "debut": "1857",
+   "epoque": "XIXe siècle",
+   "fiche": "James Buchanan, 15e président : 1857–1861 · démocrate"
+  },
+  {
+   "id": "16",
+   "rang": "16e",
+   "nom": "Abraham Lincoln",
+   "reponse": "Abraham Lincoln|Lincoln",
+   "debut": "1861",
+   "epoque": "XIXe siècle",
+   "fiche": "Abraham Lincoln, 16e président : 1861–1865 · républicain"
+  },
+  {
+   "id": "17",
+   "rang": "17e",
+   "nom": "Andrew Johnson",
+   "reponse": "Andrew Johnson",
+   "debut": "1865",
+   "epoque": "XIXe siècle",
+   "fiche": "Andrew Johnson, 17e président : 1865–1869 · démocrate (élu sur le ticket d'Union nationale)"
+  },
+  {
+   "id": "18",
+   "rang": "18e",
+   "nom": "Ulysses S. Grant",
+   "reponse": "Ulysses S. Grant|Ulysses Grant|Grant",
+   "debut": "1869",
+   "epoque": "XIXe siècle",
+   "fiche": "Ulysses S. Grant, 18e président : 1869–1877 · républicain"
+  },
+  {
+   "id": "19",
+   "rang": "19e",
+   "nom": "Rutherford B. Hayes",
+   "reponse": "Rutherford B. Hayes|Rutherford Hayes|Hayes",
+   "debut": "1877",
+   "epoque": "XIXe siècle",
+   "fiche": "Rutherford B. Hayes, 19e président : 1877–1881 · républicain"
+  },
+  {
+   "id": "20",
+   "rang": "20e",
+   "nom": "James A. Garfield",
+   "reponse": "James A. Garfield|James Garfield|Garfield",
+   "debut": "1881",
+   "epoque": "XIXe siècle",
+   "fiche": "James A. Garfield, 20e président : 1881 · républicain"
+  },
+  {
+   "id": "21",
+   "rang": "21e",
+   "nom": "Chester A. Arthur",
+   "reponse": "Chester A. Arthur|Chester Arthur|Arthur",
+   "debut": "1881",
+   "epoque": "XIXe siècle",
+   "fiche": "Chester A. Arthur, 21e président : 1881–1885 · républicain"
+  },
+  {
+   "id": "22",
+   "rang": "22e",
+   "nom": "Grover Cleveland",
+   "reponse": "Grover Cleveland|Cleveland",
+   "debut": "1885",
+   "epoque": "XIXe siècle",
+   "fiche": "Grover Cleveland, 22e président : 1885–1889 · démocrate"
+  },
+  {
+   "id": "23",
+   "rang": "23e",
+   "nom": "Benjamin Harrison",
+   "reponse": "Benjamin Harrison",
+   "debut": "1889",
+   "epoque": "XIXe siècle",
+   "fiche": "Benjamin Harrison, 23e président : 1889–1893 · républicain"
+  },
+  {
+   "id": "24",
+   "rang": "24e",
+   "nom": "Grover Cleveland",
+   "reponse": "Grover Cleveland|Cleveland",
+   "debut": "1893",
+   "epoque": "XIXe siècle",
+   "fiche": "Grover Cleveland, 24e président : 1893–1897 · démocrate"
+  },
+  {
+   "id": "25",
+   "rang": "25e",
+   "nom": "William McKinley",
+   "reponse": "William McKinley|McKinley",
+   "debut": "1897",
+   "epoque": "XIXe siècle",
+   "fiche": "William McKinley, 25e président : 1897–1901 · républicain"
+  },
+  {
+   "id": "26",
+   "rang": "26e",
+   "nom": "Theodore Roosevelt",
+   "reponse": "Theodore Roosevelt|Teddy Roosevelt",
+   "debut": "1901",
+   "epoque": "XXe siècle",
+   "fiche": "Theodore Roosevelt, 26e président : 1901–1909 · républicain"
+  },
+  {
+   "id": "27",
+   "rang": "27e",
+   "nom": "William Howard Taft",
+   "reponse": "William Howard Taft|William Taft|Taft",
+   "debut": "1909",
+   "epoque": "XXe siècle",
+   "fiche": "William Howard Taft, 27e président : 1909–1913 · républicain"
+  },
+  {
+   "id": "28",
+   "rang": "28e",
+   "nom": "Woodrow Wilson",
+   "reponse": "Woodrow Wilson|Wilson",
+   "debut": "1913",
+   "epoque": "XXe siècle",
+   "fiche": "Woodrow Wilson, 28e président : 1913–1921 · démocrate"
+  },
+  {
+   "id": "29",
+   "rang": "29e",
+   "nom": "Warren G. Harding",
+   "reponse": "Warren G. Harding|Warren Harding|Harding",
+   "debut": "1921",
+   "epoque": "XXe siècle",
+   "fiche": "Warren G. Harding, 29e président : 1921–1923 · républicain"
+  },
+  {
+   "id": "30",
+   "rang": "30e",
+   "nom": "Calvin Coolidge",
+   "reponse": "Calvin Coolidge|Coolidge",
+   "debut": "1923",
+   "epoque": "XXe siècle",
+   "fiche": "Calvin Coolidge, 30e président : 1923–1929 · républicain"
+  },
+  {
+   "id": "31",
+   "rang": "31e",
+   "nom": "Herbert Hoover",
+   "reponse": "Herbert Hoover|Hoover",
+   "debut": "1929",
+   "epoque": "XXe siècle",
+   "fiche": "Herbert Hoover, 31e président : 1929–1933 · républicain"
+  },
+  {
+   "id": "32",
+   "rang": "32e",
+   "nom": "Franklin D. Roosevelt",
+   "reponse": "Franklin D. Roosevelt|Franklin Roosevelt|Franklin Delano Roosevelt|FDR",
+   "debut": "1933",
+   "epoque": "XXe siècle",
+   "fiche": "Franklin D. Roosevelt, 32e président : 1933–1945 · démocrate"
+  },
+  {
+   "id": "33",
+   "rang": "33e",
+   "nom": "Harry S. Truman",
+   "reponse": "Harry S. Truman|Harry Truman|Truman",
+   "debut": "1945",
+   "epoque": "XXe siècle",
+   "fiche": "Harry S. Truman, 33e président : 1945–1953 · démocrate"
+  },
+  {
+   "id": "34",
+   "rang": "34e",
+   "nom": "Dwight D. Eisenhower",
+   "reponse": "Dwight D. Eisenhower|Dwight Eisenhower|Eisenhower",
+   "debut": "1953",
+   "epoque": "XXe siècle",
+   "fiche": "Dwight D. Eisenhower, 34e président : 1953–1961 · républicain"
+  },
+  {
+   "id": "35",
+   "rang": "35e",
+   "nom": "John F. Kennedy",
+   "reponse": "John F. Kennedy|John Kennedy|Kennedy|JFK",
+   "debut": "1961",
+   "epoque": "XXe siècle",
+   "fiche": "John F. Kennedy, 35e président : 1961–1963 · démocrate"
+  },
+  {
+   "id": "36",
+   "rang": "36e",
+   "nom": "Lyndon B. Johnson",
+   "reponse": "Lyndon B. Johnson|Lyndon Johnson|LBJ",
+   "debut": "1963",
+   "epoque": "XXe siècle",
+   "fiche": "Lyndon B. Johnson, 36e président : 1963–1969 · démocrate"
+  },
+  {
+   "id": "37",
+   "rang": "37e",
+   "nom": "Richard Nixon",
+   "reponse": "Richard Nixon|Nixon",
+   "debut": "1969",
+   "epoque": "XXe siècle",
+   "fiche": "Richard Nixon, 37e président : 1969–1974 · républicain"
+  },
+  {
+   "id": "38",
+   "rang": "38e",
+   "nom": "Gerald Ford",
+   "reponse": "Gerald Ford|Ford",
+   "debut": "1974",
+   "epoque": "XXe siècle",
+   "fiche": "Gerald Ford, 38e président : 1974–1977 · républicain"
+  },
+  {
+   "id": "39",
+   "rang": "39e",
+   "nom": "Jimmy Carter",
+   "reponse": "Jimmy Carter|Carter",
+   "debut": "1977",
+   "epoque": "XXe siècle",
+   "fiche": "Jimmy Carter, 39e président : 1977–1981 · démocrate"
+  },
+  {
+   "id": "40",
+   "rang": "40e",
+   "nom": "Ronald Reagan",
+   "reponse": "Ronald Reagan|Reagan",
+   "debut": "1981",
+   "epoque": "XXe siècle",
+   "fiche": "Ronald Reagan, 40e président : 1981–1989 · républicain"
+  },
+  {
+   "id": "41",
+   "rang": "41e",
+   "nom": "George H. W. Bush",
+   "reponse": "George H. W. Bush|George H.W. Bush|Bush père",
+   "debut": "1989",
+   "epoque": "XXe siècle",
+   "fiche": "George H. W. Bush, 41e président : 1989–1993 · républicain"
+  },
+  {
+   "id": "42",
+   "rang": "42e",
+   "nom": "Bill Clinton",
+   "reponse": "Bill Clinton|Clinton",
+   "debut": "1993",
+   "epoque": "XXe siècle",
+   "fiche": "Bill Clinton, 42e président : 1993–2001 · démocrate"
+  },
+  {
+   "id": "43",
+   "rang": "43e",
+   "nom": "George W. Bush",
+   "reponse": "George W. Bush|Bush fils",
+   "debut": "2001",
+   "epoque": "XXIe siècle",
+   "fiche": "George W. Bush, 43e président : 2001–2009 · républicain"
+  },
+  {
+   "id": "44",
+   "rang": "44e",
+   "nom": "Barack Obama",
+   "reponse": "Barack Obama|Obama",
+   "debut": "2009",
+   "epoque": "XXIe siècle",
+   "fiche": "Barack Obama, 44e président : 2009–2017 · démocrate"
+  },
+  {
+   "id": "45",
+   "rang": "45e",
+   "nom": "Donald Trump",
+   "reponse": "Donald Trump|Trump",
+   "debut": "2017",
+   "epoque": "XXIe siècle",
+   "fiche": "Donald Trump, 45e président : 2017–2021 · républicain"
+  },
+  {
+   "id": "46",
+   "rang": "46e",
+   "nom": "Joe Biden",
+   "reponse": "Joe Biden|Biden",
+   "debut": "2021",
+   "epoque": "XXIe siècle",
+   "fiche": "Joe Biden, 46e président : 2021–2025 · démocrate"
+  },
+  {
+   "id": "47",
+   "rang": "47e",
+   "nom": "Donald Trump",
+   "reponse": "Donald Trump|Trump",
+   "debut": "2025",
+   "epoque": "XXIe siècle",
+   "fiche": "Donald Trump, 47e président : depuis 2025 · républicain"
+  }
+ ]
+}

@@ -38,6 +38,15 @@ data class CardTemplate(
     val keyboard: Keyboard = Keyboard.TEXT,
     /** Label shown in the pack screen. Defaults to the id. */
     val label: String? = null,
+    /** Show the question in large type, e.g. a flag emoji. */
+    val largePrompt: Boolean = false,
+    /** Show the answers in large type, e.g. flag emojis as multiple-choice options. */
+    val largeAnswer: Boolean = false,
+    /**
+     * Field whose value groups items (continent, region, century…): multiple-choice distractors are
+     * taken from the same group first, so the right answer cannot be guessed by elimination.
+     */
+    val distractorsFrom: String? = null,
 )
 
 @Serializable
@@ -70,6 +79,10 @@ data class Card(
     val keyboard: Keyboard,
     /** Position of the card in its pack, which sets the order new cards are introduced in. */
     val order: Int,
+    val largePrompt: Boolean = false,
+    val largeAnswer: Boolean = false,
+    /** Value of the template's [CardTemplate.distractorsFrom] field for this item. */
+    val group: String? = null,
 ) {
     val displayAnswer: String get() = answers.first()
 }
@@ -99,6 +112,9 @@ object CardFactory {
                     keyboard = template.keyboard,
                     // Interleave templates: item 1 / template A, item 1 / template B, item 2 / …
                     order = index * pack.templates.size + pack.templates.indexOf(template),
+                    largePrompt = template.largePrompt,
+                    largeAnswer = template.largeAnswer,
+                    group = template.distractorsFrom?.let { item[it] }?.takeIf { it.isNotBlank() },
                 )
             }
         }

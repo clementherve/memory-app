@@ -1,0 +1,1580 @@
+{
+ "id": "drapeaux",
+ "title": "Drapeaux du monde",
+ "category": "Géographie",
+ "description": "Les drapeaux des 193 États membres de l'ONU.",
+ "enabledByDefault": false,
+ "ignorePrefixes": [
+  "le ",
+  "la ",
+  "les ",
+  "l'"
+ ],
+ "templates": [
+  {
+   "id": "pays",
+   "label": "Drapeau → pays",
+   "prompt": "{drapeau}",
+   "answer": "{pays}",
+   "info": "{fiche}",
+   "largePrompt": true,
+   "distractorsFrom": "continent"
+  },
+  {
+   "id": "drapeau",
+   "label": "Pays → drapeau",
+   "prompt": "Quel est le drapeau de : {pays_txt} ?",
+   "answer": "{drapeau}",
+   "mode": "choice",
+   "largeAnswer": true,
+   "info": "{fiche}",
+   "distractorsFrom": "continent"
+  }
+ ],
+ "items": [
+  {
+   "id": "al",
+   "drapeau": "🇦🇱",
+   "pays": "Albanie",
+   "pays_txt": "Albanie",
+   "continent": "Europe",
+   "fiche": "🇦🇱 Albanie · Europe"
+  },
+  {
+   "id": "de",
+   "drapeau": "🇩🇪",
+   "pays": "Allemagne",
+   "pays_txt": "Allemagne",
+   "continent": "Europe",
+   "fiche": "🇩🇪 Allemagne · Europe"
+  },
+  {
+   "id": "ad",
+   "drapeau": "🇦🇩",
+   "pays": "Andorre",
+   "pays_txt": "Andorre",
+   "continent": "Europe",
+   "fiche": "🇦🇩 Andorre · Europe"
+  },
+  {
+   "id": "at",
+   "drapeau": "🇦🇹",
+   "pays": "Autriche",
+   "pays_txt": "Autriche",
+   "continent": "Europe",
+   "fiche": "🇦🇹 Autriche · Europe"
+  },
+  {
+   "id": "be",
+   "drapeau": "🇧🇪",
+   "pays": "Belgique",
+   "pays_txt": "Belgique",
+   "continent": "Europe",
+   "fiche": "🇧🇪 Belgique · Europe"
+  },
+  {
+   "id": "by",
+   "drapeau": "🇧🇾",
+   "pays": "Biélorussie|Bélarus",
+   "pays_txt": "Biélorussie",
+   "continent": "Europe",
+   "fiche": "🇧🇾 Biélorussie · Europe"
+  },
+  {
+   "id": "ba",
+   "drapeau": "🇧🇦",
+   "pays": "Bosnie-Herzégovine",
+   "pays_txt": "Bosnie-Herzégovine",
+   "continent": "Europe",
+   "fiche": "🇧🇦 Bosnie-Herzégovine · Europe"
+  },
+  {
+   "id": "bg",
+   "drapeau": "🇧🇬",
+   "pays": "Bulgarie",
+   "pays_txt": "Bulgarie",
+   "continent": "Europe",
+   "fiche": "🇧🇬 Bulgarie · Europe"
+  },
+  {
+   "id": "hr",
+   "drapeau": "🇭🇷",
+   "pays": "Croatie",
+   "pays_txt": "Croatie",
+   "continent": "Europe",
+   "fiche": "🇭🇷 Croatie · Europe"
+  },
+  {
+   "id": "dk",
+   "drapeau": "🇩🇰",
+   "pays": "Danemark",
+   "pays_txt": "Danemark",
+   "continent": "Europe",
+   "fiche": "🇩🇰 Danemark · Europe"
+  },
+  {
+   "id": "es",
+   "drapeau": "🇪🇸",
+   "pays": "Espagne",
+   "pays_txt": "Espagne",
+   "continent": "Europe",
+   "fiche": "🇪🇸 Espagne · Europe"
+  },
+  {
+   "id": "ee",
+   "drapeau": "🇪🇪",
+   "pays": "Estonie",
+   "pays_txt": "Estonie",
+   "continent": "Europe",
+   "fiche": "🇪🇪 Estonie · Europe"
+  },
+  {
+   "id": "fi",
+   "drapeau": "🇫🇮",
+   "pays": "Finlande",
+   "pays_txt": "Finlande",
+   "continent": "Europe",
+   "fiche": "🇫🇮 Finlande · Europe"
+  },
+  {
+   "id": "fr",
+   "drapeau": "🇫🇷",
+   "pays": "France",
+   "pays_txt": "France",
+   "continent": "Europe",
+   "fiche": "🇫🇷 France · Europe"
+  },
+  {
+   "id": "gr",
+   "drapeau": "🇬🇷",
+   "pays": "Grèce",
+   "pays_txt": "Grèce",
+   "continent": "Europe",
+   "fiche": "🇬🇷 Grèce · Europe"
+  },
+  {
+   "id": "hu",
+   "drapeau": "🇭🇺",
+   "pays": "Hongrie",
+   "pays_txt": "Hongrie",
+   "continent": "Europe",
+   "fiche": "🇭🇺 Hongrie · Europe"
+  },
+  {
+   "id": "ie",
+   "drapeau": "🇮🇪",
+   "pays": "Irlande",
+   "pays_txt": "Irlande",
+   "continent": "Europe",
+   "fiche": "🇮🇪 Irlande · Europe · Vert, blanc, orange : l'inverse de la Côte d'Ivoire."
+  },
+  {
+   "id": "is",
+   "drapeau": "🇮🇸",
+   "pays": "Islande",
+   "pays_txt": "Islande",
+   "continent": "Europe",
+   "fiche": "🇮🇸 Islande · Europe"
+  },
+  {
+   "id": "it",
+   "drapeau": "🇮🇹",
+   "pays": "Italie",
+   "pays_txt": "Italie",
+   "continent": "Europe",
+   "fiche": "🇮🇹 Italie · Europe"
+  },
+  {
+   "id": "lv",
+   "drapeau": "🇱🇻",
+   "pays": "Lettonie",
+   "pays_txt": "Lettonie",
+   "continent": "Europe",
+   "fiche": "🇱🇻 Lettonie · Europe"
+  },
+  {
+   "id": "li",
+   "drapeau": "🇱🇮",
+   "pays": "Liechtenstein",
+   "pays_txt": "Liechtenstein",
+   "continent": "Europe",
+   "fiche": "🇱🇮 Liechtenstein · Europe"
+  },
+  {
+   "id": "lt",
+   "drapeau": "🇱🇹",
+   "pays": "Lituanie",
+   "pays_txt": "Lituanie",
+   "continent": "Europe",
+   "fiche": "🇱🇹 Lituanie · Europe"
+  },
+  {
+   "id": "lu",
+   "drapeau": "🇱🇺",
+   "pays": "Luxembourg",
+   "pays_txt": "Luxembourg",
+   "continent": "Europe",
+   "fiche": "🇱🇺 Luxembourg · Europe · Proche du drapeau des Pays-Bas (bleu plus clair)."
+  },
+  {
+   "id": "mk",
+   "drapeau": "🇲🇰",
+   "pays": "Macédoine du Nord|Macédoine",
+   "pays_txt": "Macédoine du Nord",
+   "continent": "Europe",
+   "fiche": "🇲🇰 Macédoine du Nord · Europe"
+  },
+  {
+   "id": "mt",
+   "drapeau": "🇲🇹",
+   "pays": "Malte",
+   "pays_txt": "Malte",
+   "continent": "Europe",
+   "fiche": "🇲🇹 Malte · Europe"
+  },
+  {
+   "id": "md",
+   "drapeau": "🇲🇩",
+   "pays": "Moldavie",
+   "pays_txt": "Moldavie",
+   "continent": "Europe",
+   "fiche": "🇲🇩 Moldavie · Europe"
+  },
+  {
+   "id": "mc",
+   "drapeau": "🇲🇨",
+   "pays": "Monaco",
+   "pays_txt": "Monaco",
+   "continent": "Europe",
+   "fiche": "🇲🇨 Monaco · Europe · Presque identique au drapeau de l'Indonésie."
+  },
+  {
+   "id": "me",
+   "drapeau": "🇲🇪",
+   "pays": "Monténégro",
+   "pays_txt": "Monténégro",
+   "continent": "Europe",
+   "fiche": "🇲🇪 Monténégro · Europe"
+  },
+  {
+   "id": "no",
+   "drapeau": "🇳🇴",
+   "pays": "Norvège",
+   "pays_txt": "Norvège",
+   "continent": "Europe",
+   "fiche": "🇳🇴 Norvège · Europe"
+  },
+  {
+   "id": "nl",
+   "drapeau": "🇳🇱",
+   "pays": "Pays-Bas",
+   "pays_txt": "Pays-Bas",
+   "continent": "Europe",
+   "fiche": "🇳🇱 Pays-Bas · Europe · Proche du drapeau du Luxembourg (bleu plus foncé)."
+  },
+  {
+   "id": "pl",
+   "drapeau": "🇵🇱",
+   "pays": "Pologne",
+   "pays_txt": "Pologne",
+   "continent": "Europe",
+   "fiche": "🇵🇱 Pologne · Europe"
+  },
+  {
+   "id": "pt",
+   "drapeau": "🇵🇹",
+   "pays": "Portugal",
+   "pays_txt": "Portugal",
+   "continent": "Europe",
+   "fiche": "🇵🇹 Portugal · Europe"
+  },
+  {
+   "id": "cz",
+   "drapeau": "🇨🇿",
+   "pays": "Tchéquie|République tchèque",
+   "pays_txt": "Tchéquie",
+   "continent": "Europe",
+   "fiche": "🇨🇿 Tchéquie · Europe"
+  },
+  {
+   "id": "ro",
+   "drapeau": "🇷🇴",
+   "pays": "Roumanie",
+   "pays_txt": "Roumanie",
+   "continent": "Europe",
+   "fiche": "🇷🇴 Roumanie · Europe · Presque identique au drapeau du Tchad."
+  },
+  {
+   "id": "gb",
+   "drapeau": "🇬🇧",
+   "pays": "Royaume-Uni",
+   "pays_txt": "Royaume-Uni",
+   "continent": "Europe",
+   "fiche": "🇬🇧 Royaume-Uni · Europe"
+  },
+  {
+   "id": "ru",
+   "drapeau": "🇷🇺",
+   "pays": "Russie",
+   "pays_txt": "Russie",
+   "continent": "Europe",
+   "fiche": "🇷🇺 Russie · Europe"
+  },
+  {
+   "id": "sm",
+   "drapeau": "🇸🇲",
+   "pays": "Saint-Marin",
+   "pays_txt": "Saint-Marin",
+   "continent": "Europe",
+   "fiche": "🇸🇲 Saint-Marin · Europe"
+  },
+  {
+   "id": "rs",
+   "drapeau": "🇷🇸",
+   "pays": "Serbie",
+   "pays_txt": "Serbie",
+   "continent": "Europe",
+   "fiche": "🇷🇸 Serbie · Europe"
+  },
+  {
+   "id": "sk",
+   "drapeau": "🇸🇰",
+   "pays": "Slovaquie",
+   "pays_txt": "Slovaquie",
+   "continent": "Europe",
+   "fiche": "🇸🇰 Slovaquie · Europe"
+  },
+  {
+   "id": "si",
+   "drapeau": "🇸🇮",
+   "pays": "Slovénie",
+   "pays_txt": "Slovénie",
+   "continent": "Europe",
+   "fiche": "🇸🇮 Slovénie · Europe"
+  },
+  {
+   "id": "se",
+   "drapeau": "🇸🇪",
+   "pays": "Suède",
+   "pays_txt": "Suède",
+   "continent": "Europe",
+   "fiche": "🇸🇪 Suède · Europe"
+  },
+  {
+   "id": "ch",
+   "drapeau": "🇨🇭",
+   "pays": "Suisse",
+   "pays_txt": "Suisse",
+   "continent": "Europe",
+   "fiche": "🇨🇭 Suisse · Europe"
+  },
+  {
+   "id": "ua",
+   "drapeau": "🇺🇦",
+   "pays": "Ukraine",
+   "pays_txt": "Ukraine",
+   "continent": "Europe",
+   "fiche": "🇺🇦 Ukraine · Europe"
+  },
+  {
+   "id": "af",
+   "drapeau": "🇦🇫",
+   "pays": "Afghanistan",
+   "pays_txt": "Afghanistan",
+   "continent": "Asie",
+   "fiche": "🇦🇫 Afghanistan · Asie"
+  },
+  {
+   "id": "sa",
+   "drapeau": "🇸🇦",
+   "pays": "Arabie saoudite",
+   "pays_txt": "Arabie saoudite",
+   "continent": "Asie",
+   "fiche": "🇸🇦 Arabie saoudite · Asie"
+  },
+  {
+   "id": "am",
+   "drapeau": "🇦🇲",
+   "pays": "Arménie",
+   "pays_txt": "Arménie",
+   "continent": "Asie",
+   "fiche": "🇦🇲 Arménie · Asie"
+  },
+  {
+   "id": "az",
+   "drapeau": "🇦🇿",
+   "pays": "Azerbaïdjan",
+   "pays_txt": "Azerbaïdjan",
+   "continent": "Asie",
+   "fiche": "🇦🇿 Azerbaïdjan · Asie"
+  },
+  {
+   "id": "bh",
+   "drapeau": "🇧🇭",
+   "pays": "Bahreïn",
+   "pays_txt": "Bahreïn",
+   "continent": "Asie",
+   "fiche": "🇧🇭 Bahreïn · Asie"
+  },
+  {
+   "id": "bd",
+   "drapeau": "🇧🇩",
+   "pays": "Bangladesh",
+   "pays_txt": "Bangladesh",
+   "continent": "Asie",
+   "fiche": "🇧🇩 Bangladesh · Asie"
+  },
+  {
+   "id": "bt",
+   "drapeau": "🇧🇹",
+   "pays": "Bhoutan",
+   "pays_txt": "Bhoutan",
+   "continent": "Asie",
+   "fiche": "🇧🇹 Bhoutan · Asie"
+  },
+  {
+   "id": "mm",
+   "drapeau": "🇲🇲",
+   "pays": "Birmanie|Myanmar",
+   "pays_txt": "Birmanie",
+   "continent": "Asie",
+   "fiche": "🇲🇲 Birmanie · Asie"
+  },
+  {
+   "id": "bn",
+   "drapeau": "🇧🇳",
+   "pays": "Brunei",
+   "pays_txt": "Brunei",
+   "continent": "Asie",
+   "fiche": "🇧🇳 Brunei · Asie"
+  },
+  {
+   "id": "kh",
+   "drapeau": "🇰🇭",
+   "pays": "Cambodge",
+   "pays_txt": "Cambodge",
+   "continent": "Asie",
+   "fiche": "🇰🇭 Cambodge · Asie"
+  },
+  {
+   "id": "cn",
+   "drapeau": "🇨🇳",
+   "pays": "Chine",
+   "pays_txt": "Chine",
+   "continent": "Asie",
+   "fiche": "🇨🇳 Chine · Asie"
+  },
+  {
+   "id": "cy",
+   "drapeau": "🇨🇾",
+   "pays": "Chypre",
+   "pays_txt": "Chypre",
+   "continent": "Asie",
+   "fiche": "🇨🇾 Chypre · Asie"
+  },
+  {
+   "id": "kp",
+   "drapeau": "🇰🇵",
+   "pays": "Corée du Nord",
+   "pays_txt": "Corée du Nord",
+   "continent": "Asie",
+   "fiche": "🇰🇵 Corée du Nord · Asie"
+  },
+  {
+   "id": "kr",
+   "drapeau": "🇰🇷",
+   "pays": "Corée du Sud",
+   "pays_txt": "Corée du Sud",
+   "continent": "Asie",
+   "fiche": "🇰🇷 Corée du Sud · Asie"
+  },
+  {
+   "id": "ae",
+   "drapeau": "🇦🇪",
+   "pays": "Émirats arabes unis",
+   "pays_txt": "Émirats arabes unis",
+   "continent": "Asie",
+   "fiche": "🇦🇪 Émirats arabes unis · Asie"
+  },
+  {
+   "id": "ge",
+   "drapeau": "🇬🇪",
+   "pays": "Géorgie",
+   "pays_txt": "Géorgie",
+   "continent": "Asie",
+   "fiche": "🇬🇪 Géorgie · Asie"
+  },
+  {
+   "id": "in",
+   "drapeau": "🇮🇳",
+   "pays": "Inde",
+   "pays_txt": "Inde",
+   "continent": "Asie",
+   "fiche": "🇮🇳 Inde · Asie"
+  },
+  {
+   "id": "id",
+   "drapeau": "🇮🇩",
+   "pays": "Indonésie",
+   "pays_txt": "Indonésie",
+   "continent": "Asie",
+   "fiche": "🇮🇩 Indonésie · Asie · Presque identique au drapeau de Monaco (proportions différentes)."
+  },
+  {
+   "id": "iq",
+   "drapeau": "🇮🇶",
+   "pays": "Irak",
+   "pays_txt": "Irak",
+   "continent": "Asie",
+   "fiche": "🇮🇶 Irak · Asie"
+  },
+  {
+   "id": "ir",
+   "drapeau": "🇮🇷",
+   "pays": "Iran",
+   "pays_txt": "Iran",
+   "continent": "Asie",
+   "fiche": "🇮🇷 Iran · Asie"
+  },
+  {
+   "id": "il",
+   "drapeau": "🇮🇱",
+   "pays": "Israël",
+   "pays_txt": "Israël",
+   "continent": "Asie",
+   "fiche": "🇮🇱 Israël · Asie"
+  },
+  {
+   "id": "jp",
+   "drapeau": "🇯🇵",
+   "pays": "Japon",
+   "pays_txt": "Japon",
+   "continent": "Asie",
+   "fiche": "🇯🇵 Japon · Asie"
+  },
+  {
+   "id": "jo",
+   "drapeau": "🇯🇴",
+   "pays": "Jordanie",
+   "pays_txt": "Jordanie",
+   "continent": "Asie",
+   "fiche": "🇯🇴 Jordanie · Asie"
+  },
+  {
+   "id": "kz",
+   "drapeau": "🇰🇿",
+   "pays": "Kazakhstan",
+   "pays_txt": "Kazakhstan",
+   "continent": "Asie",
+   "fiche": "🇰🇿 Kazakhstan · Asie"
+  },
+  {
+   "id": "kg",
+   "drapeau": "🇰🇬",
+   "pays": "Kirghizistan",
+   "pays_txt": "Kirghizistan",
+   "continent": "Asie",
+   "fiche": "🇰🇬 Kirghizistan · Asie"
+  },
+  {
+   "id": "kw",
+   "drapeau": "🇰🇼",
+   "pays": "Koweït",
+   "pays_txt": "Koweït",
+   "continent": "Asie",
+   "fiche": "🇰🇼 Koweït · Asie"
+  },
+  {
+   "id": "la",
+   "drapeau": "🇱🇦",
+   "pays": "Laos",
+   "pays_txt": "Laos",
+   "continent": "Asie",
+   "fiche": "🇱🇦 Laos · Asie"
+  },
+  {
+   "id": "lb",
+   "drapeau": "🇱🇧",
+   "pays": "Liban",
+   "pays_txt": "Liban",
+   "continent": "Asie",
+   "fiche": "🇱🇧 Liban · Asie"
+  },
+  {
+   "id": "my",
+   "drapeau": "🇲🇾",
+   "pays": "Malaisie",
+   "pays_txt": "Malaisie",
+   "continent": "Asie",
+   "fiche": "🇲🇾 Malaisie · Asie"
+  },
+  {
+   "id": "mv",
+   "drapeau": "🇲🇻",
+   "pays": "Maldives",
+   "pays_txt": "Maldives",
+   "continent": "Asie",
+   "fiche": "🇲🇻 Maldives · Asie"
+  },
+  {
+   "id": "mn",
+   "drapeau": "🇲🇳",
+   "pays": "Mongolie",
+   "pays_txt": "Mongolie",
+   "continent": "Asie",
+   "fiche": "🇲🇳 Mongolie · Asie"
+  },
+  {
+   "id": "np",
+   "drapeau": "🇳🇵",
+   "pays": "Népal",
+   "pays_txt": "Népal",
+   "continent": "Asie",
+   "fiche": "🇳🇵 Népal · Asie"
+  },
+  {
+   "id": "om",
+   "drapeau": "🇴🇲",
+   "pays": "Oman",
+   "pays_txt": "Oman",
+   "continent": "Asie",
+   "fiche": "🇴🇲 Oman · Asie"
+  },
+  {
+   "id": "uz",
+   "drapeau": "🇺🇿",
+   "pays": "Ouzbékistan",
+   "pays_txt": "Ouzbékistan",
+   "continent": "Asie",
+   "fiche": "🇺🇿 Ouzbékistan · Asie"
+  },
+  {
+   "id": "pk",
+   "drapeau": "🇵🇰",
+   "pays": "Pakistan",
+   "pays_txt": "Pakistan",
+   "continent": "Asie",
+   "fiche": "🇵🇰 Pakistan · Asie"
+  },
+  {
+   "id": "ph",
+   "drapeau": "🇵🇭",
+   "pays": "Philippines",
+   "pays_txt": "Philippines",
+   "continent": "Asie",
+   "fiche": "🇵🇭 Philippines · Asie"
+  },
+  {
+   "id": "qa",
+   "drapeau": "🇶🇦",
+   "pays": "Qatar",
+   "pays_txt": "Qatar",
+   "continent": "Asie",
+   "fiche": "🇶🇦 Qatar · Asie"
+  },
+  {
+   "id": "sg",
+   "drapeau": "🇸🇬",
+   "pays": "Singapour",
+   "pays_txt": "Singapour",
+   "continent": "Asie",
+   "fiche": "🇸🇬 Singapour · Asie"
+  },
+  {
+   "id": "lk",
+   "drapeau": "🇱🇰",
+   "pays": "Sri Lanka",
+   "pays_txt": "Sri Lanka",
+   "continent": "Asie",
+   "fiche": "🇱🇰 Sri Lanka · Asie"
+  },
+  {
+   "id": "sy",
+   "drapeau": "🇸🇾",
+   "pays": "Syrie",
+   "pays_txt": "Syrie",
+   "continent": "Asie",
+   "fiche": "🇸🇾 Syrie · Asie"
+  },
+  {
+   "id": "tj",
+   "drapeau": "🇹🇯",
+   "pays": "Tadjikistan",
+   "pays_txt": "Tadjikistan",
+   "continent": "Asie",
+   "fiche": "🇹🇯 Tadjikistan · Asie"
+  },
+  {
+   "id": "th",
+   "drapeau": "🇹🇭",
+   "pays": "Thaïlande",
+   "pays_txt": "Thaïlande",
+   "continent": "Asie",
+   "fiche": "🇹🇭 Thaïlande · Asie"
+  },
+  {
+   "id": "tl",
+   "drapeau": "🇹🇱",
+   "pays": "Timor oriental|Timor-Leste",
+   "pays_txt": "Timor oriental",
+   "continent": "Asie",
+   "fiche": "🇹🇱 Timor oriental · Asie"
+  },
+  {
+   "id": "tm",
+   "drapeau": "🇹🇲",
+   "pays": "Turkménistan",
+   "pays_txt": "Turkménistan",
+   "continent": "Asie",
+   "fiche": "🇹🇲 Turkménistan · Asie"
+  },
+  {
+   "id": "tr",
+   "drapeau": "🇹🇷",
+   "pays": "Turquie",
+   "pays_txt": "Turquie",
+   "continent": "Asie",
+   "fiche": "🇹🇷 Turquie · Asie"
+  },
+  {
+   "id": "vn",
+   "drapeau": "🇻🇳",
+   "pays": "Viêt Nam|Vietnam",
+   "pays_txt": "Viêt Nam",
+   "continent": "Asie",
+   "fiche": "🇻🇳 Viêt Nam · Asie"
+  },
+  {
+   "id": "ye",
+   "drapeau": "🇾🇪",
+   "pays": "Yémen",
+   "pays_txt": "Yémen",
+   "continent": "Asie",
+   "fiche": "🇾🇪 Yémen · Asie"
+  },
+  {
+   "id": "za",
+   "drapeau": "🇿🇦",
+   "pays": "Afrique du Sud",
+   "pays_txt": "Afrique du Sud",
+   "continent": "Afrique",
+   "fiche": "🇿🇦 Afrique du Sud · Afrique"
+  },
+  {
+   "id": "dz",
+   "drapeau": "🇩🇿",
+   "pays": "Algérie",
+   "pays_txt": "Algérie",
+   "continent": "Afrique",
+   "fiche": "🇩🇿 Algérie · Afrique"
+  },
+  {
+   "id": "ao",
+   "drapeau": "🇦🇴",
+   "pays": "Angola",
+   "pays_txt": "Angola",
+   "continent": "Afrique",
+   "fiche": "🇦🇴 Angola · Afrique"
+  },
+  {
+   "id": "bj",
+   "drapeau": "🇧🇯",
+   "pays": "Bénin",
+   "pays_txt": "Bénin",
+   "continent": "Afrique",
+   "fiche": "🇧🇯 Bénin · Afrique"
+  },
+  {
+   "id": "bw",
+   "drapeau": "🇧🇼",
+   "pays": "Botswana",
+   "pays_txt": "Botswana",
+   "continent": "Afrique",
+   "fiche": "🇧🇼 Botswana · Afrique"
+  },
+  {
+   "id": "bf",
+   "drapeau": "🇧🇫",
+   "pays": "Burkina Faso",
+   "pays_txt": "Burkina Faso",
+   "continent": "Afrique",
+   "fiche": "🇧🇫 Burkina Faso · Afrique"
+  },
+  {
+   "id": "bi",
+   "drapeau": "🇧🇮",
+   "pays": "Burundi",
+   "pays_txt": "Burundi",
+   "continent": "Afrique",
+   "fiche": "🇧🇮 Burundi · Afrique"
+  },
+  {
+   "id": "cm",
+   "drapeau": "🇨🇲",
+   "pays": "Cameroun",
+   "pays_txt": "Cameroun",
+   "continent": "Afrique",
+   "fiche": "🇨🇲 Cameroun · Afrique"
+  },
+  {
+   "id": "cv",
+   "drapeau": "🇨🇻",
+   "pays": "Cap-Vert|Cabo Verde",
+   "pays_txt": "Cap-Vert",
+   "continent": "Afrique",
+   "fiche": "🇨🇻 Cap-Vert · Afrique"
+  },
+  {
+   "id": "cf",
+   "drapeau": "🇨🇫",
+   "pays": "Centrafrique|République centrafricaine",
+   "pays_txt": "Centrafrique",
+   "continent": "Afrique",
+   "fiche": "🇨🇫 Centrafrique · Afrique"
+  },
+  {
+   "id": "km",
+   "drapeau": "🇰🇲",
+   "pays": "Comores",
+   "pays_txt": "Comores",
+   "continent": "Afrique",
+   "fiche": "🇰🇲 Comores · Afrique"
+  },
+  {
+   "id": "cg",
+   "drapeau": "🇨🇬",
+   "pays": "Congo|République du Congo|Congo-Brazzaville",
+   "pays_txt": "Congo",
+   "continent": "Afrique",
+   "fiche": "🇨🇬 Congo · Afrique"
+  },
+  {
+   "id": "cd",
+   "drapeau": "🇨🇩",
+   "pays": "République démocratique du Congo|RD Congo|RDC|Congo-Kinshasa",
+   "pays_txt": "République démocratique du Congo",
+   "continent": "Afrique",
+   "fiche": "🇨🇩 République démocratique du Congo · Afrique"
+  },
+  {
+   "id": "ci",
+   "drapeau": "🇨🇮",
+   "pays": "Côte d'Ivoire",
+   "pays_txt": "Côte d'Ivoire",
+   "continent": "Afrique",
+   "fiche": "🇨🇮 Côte d'Ivoire · Afrique · Orange, blanc, vert : l'inverse de l'Irlande."
+  },
+  {
+   "id": "dj",
+   "drapeau": "🇩🇯",
+   "pays": "Djibouti",
+   "pays_txt": "Djibouti",
+   "continent": "Afrique",
+   "fiche": "🇩🇯 Djibouti · Afrique"
+  },
+  {
+   "id": "eg",
+   "drapeau": "🇪🇬",
+   "pays": "Égypte",
+   "pays_txt": "Égypte",
+   "continent": "Afrique",
+   "fiche": "🇪🇬 Égypte · Afrique"
+  },
+  {
+   "id": "er",
+   "drapeau": "🇪🇷",
+   "pays": "Érythrée",
+   "pays_txt": "Érythrée",
+   "continent": "Afrique",
+   "fiche": "🇪🇷 Érythrée · Afrique"
+  },
+  {
+   "id": "sz",
+   "drapeau": "🇸🇿",
+   "pays": "Eswatini|Swaziland",
+   "pays_txt": "Eswatini",
+   "continent": "Afrique",
+   "fiche": "🇸🇿 Eswatini · Afrique"
+  },
+  {
+   "id": "et",
+   "drapeau": "🇪🇹",
+   "pays": "Éthiopie",
+   "pays_txt": "Éthiopie",
+   "continent": "Afrique",
+   "fiche": "🇪🇹 Éthiopie · Afrique"
+  },
+  {
+   "id": "ga",
+   "drapeau": "🇬🇦",
+   "pays": "Gabon",
+   "pays_txt": "Gabon",
+   "continent": "Afrique",
+   "fiche": "🇬🇦 Gabon · Afrique"
+  },
+  {
+   "id": "gm",
+   "drapeau": "🇬🇲",
+   "pays": "Gambie",
+   "pays_txt": "Gambie",
+   "continent": "Afrique",
+   "fiche": "🇬🇲 Gambie · Afrique"
+  },
+  {
+   "id": "gh",
+   "drapeau": "🇬🇭",
+   "pays": "Ghana",
+   "pays_txt": "Ghana",
+   "continent": "Afrique",
+   "fiche": "🇬🇭 Ghana · Afrique"
+  },
+  {
+   "id": "gn",
+   "drapeau": "🇬🇳",
+   "pays": "Guinée",
+   "pays_txt": "Guinée",
+   "continent": "Afrique",
+   "fiche": "🇬🇳 Guinée · Afrique"
+  },
+  {
+   "id": "gq",
+   "drapeau": "🇬🇶",
+   "pays": "Guinée équatoriale",
+   "pays_txt": "Guinée équatoriale",
+   "continent": "Afrique",
+   "fiche": "🇬🇶 Guinée équatoriale · Afrique"
+  },
+  {
+   "id": "gw",
+   "drapeau": "🇬🇼",
+   "pays": "Guinée-Bissau",
+   "pays_txt": "Guinée-Bissau",
+   "continent": "Afrique",
+   "fiche": "🇬🇼 Guinée-Bissau · Afrique"
+  },
+  {
+   "id": "ke",
+   "drapeau": "🇰🇪",
+   "pays": "Kenya",
+   "pays_txt": "Kenya",
+   "continent": "Afrique",
+   "fiche": "🇰🇪 Kenya · Afrique"
+  },
+  {
+   "id": "ls",
+   "drapeau": "🇱🇸",
+   "pays": "Lesotho",
+   "pays_txt": "Lesotho",
+   "continent": "Afrique",
+   "fiche": "🇱🇸 Lesotho · Afrique"
+  },
+  {
+   "id": "lr",
+   "drapeau": "🇱🇷",
+   "pays": "Liberia",
+   "pays_txt": "Liberia",
+   "continent": "Afrique",
+   "fiche": "🇱🇷 Liberia · Afrique"
+  },
+  {
+   "id": "ly",
+   "drapeau": "🇱🇾",
+   "pays": "Libye",
+   "pays_txt": "Libye",
+   "continent": "Afrique",
+   "fiche": "🇱🇾 Libye · Afrique"
+  },
+  {
+   "id": "mg",
+   "drapeau": "🇲🇬",
+   "pays": "Madagascar",
+   "pays_txt": "Madagascar",
+   "continent": "Afrique",
+   "fiche": "🇲🇬 Madagascar · Afrique"
+  },
+  {
+   "id": "mw",
+   "drapeau": "🇲🇼",
+   "pays": "Malawi",
+   "pays_txt": "Malawi",
+   "continent": "Afrique",
+   "fiche": "🇲🇼 Malawi · Afrique"
+  },
+  {
+   "id": "ml",
+   "drapeau": "🇲🇱",
+   "pays": "Mali",
+   "pays_txt": "Mali",
+   "continent": "Afrique",
+   "fiche": "🇲🇱 Mali · Afrique"
+  },
+  {
+   "id": "ma",
+   "drapeau": "🇲🇦",
+   "pays": "Maroc",
+   "pays_txt": "Maroc",
+   "continent": "Afrique",
+   "fiche": "🇲🇦 Maroc · Afrique"
+  },
+  {
+   "id": "mu",
+   "drapeau": "🇲🇺",
+   "pays": "Maurice|Île Maurice",
+   "pays_txt": "Maurice",
+   "continent": "Afrique",
+   "fiche": "🇲🇺 Maurice · Afrique"
+  },
+  {
+   "id": "mr",
+   "drapeau": "🇲🇷",
+   "pays": "Mauritanie",
+   "pays_txt": "Mauritanie",
+   "continent": "Afrique",
+   "fiche": "🇲🇷 Mauritanie · Afrique"
+  },
+  {
+   "id": "mz",
+   "drapeau": "🇲🇿",
+   "pays": "Mozambique",
+   "pays_txt": "Mozambique",
+   "continent": "Afrique",
+   "fiche": "🇲🇿 Mozambique · Afrique"
+  },
+  {
+   "id": "na",
+   "drapeau": "🇳🇦",
+   "pays": "Namibie",
+   "pays_txt": "Namibie",
+   "continent": "Afrique",
+   "fiche": "🇳🇦 Namibie · Afrique"
+  },
+  {
+   "id": "ne",
+   "drapeau": "🇳🇪",
+   "pays": "Niger",
+   "pays_txt": "Niger",
+   "continent": "Afrique",
+   "fiche": "🇳🇪 Niger · Afrique"
+  },
+  {
+   "id": "ng",
+   "drapeau": "🇳🇬",
+   "pays": "Nigeria",
+   "pays_txt": "Nigeria",
+   "continent": "Afrique",
+   "fiche": "🇳🇬 Nigeria · Afrique"
+  },
+  {
+   "id": "ug",
+   "drapeau": "🇺🇬",
+   "pays": "Ouganda",
+   "pays_txt": "Ouganda",
+   "continent": "Afrique",
+   "fiche": "🇺🇬 Ouganda · Afrique"
+  },
+  {
+   "id": "rw",
+   "drapeau": "🇷🇼",
+   "pays": "Rwanda",
+   "pays_txt": "Rwanda",
+   "continent": "Afrique",
+   "fiche": "🇷🇼 Rwanda · Afrique"
+  },
+  {
+   "id": "st",
+   "drapeau": "🇸🇹",
+   "pays": "Sao Tomé-et-Principe",
+   "pays_txt": "Sao Tomé-et-Principe",
+   "continent": "Afrique",
+   "fiche": "🇸🇹 Sao Tomé-et-Principe · Afrique"
+  },
+  {
+   "id": "sn",
+   "drapeau": "🇸🇳",
+   "pays": "Sénégal",
+   "pays_txt": "Sénégal",
+   "continent": "Afrique",
+   "fiche": "🇸🇳 Sénégal · Afrique"
+  },
+  {
+   "id": "sc",
+   "drapeau": "🇸🇨",
+   "pays": "Seychelles",
+   "pays_txt": "Seychelles",
+   "continent": "Afrique",
+   "fiche": "🇸🇨 Seychelles · Afrique"
+  },
+  {
+   "id": "sl",
+   "drapeau": "🇸🇱",
+   "pays": "Sierra Leone",
+   "pays_txt": "Sierra Leone",
+   "continent": "Afrique",
+   "fiche": "🇸🇱 Sierra Leone · Afrique"
+  },
+  {
+   "id": "so",
+   "drapeau": "🇸🇴",
+   "pays": "Somalie",
+   "pays_txt": "Somalie",
+   "continent": "Afrique",
+   "fiche": "🇸🇴 Somalie · Afrique"
+  },
+  {
+   "id": "sd",
+   "drapeau": "🇸🇩",
+   "pays": "Soudan",
+   "pays_txt": "Soudan",
+   "continent": "Afrique",
+   "fiche": "🇸🇩 Soudan · Afrique"
+  },
+  {
+   "id": "ss",
+   "drapeau": "🇸🇸",
+   "pays": "Soudan du Sud",
+   "pays_txt": "Soudan du Sud",
+   "continent": "Afrique",
+   "fiche": "🇸🇸 Soudan du Sud · Afrique"
+  },
+  {
+   "id": "tz",
+   "drapeau": "🇹🇿",
+   "pays": "Tanzanie",
+   "pays_txt": "Tanzanie",
+   "continent": "Afrique",
+   "fiche": "🇹🇿 Tanzanie · Afrique"
+  },
+  {
+   "id": "td",
+   "drapeau": "🇹🇩",
+   "pays": "Tchad",
+   "pays_txt": "Tchad",
+   "continent": "Afrique",
+   "fiche": "🇹🇩 Tchad · Afrique · Presque identique au drapeau de la Roumanie (bleu plus foncé)."
+  },
+  {
+   "id": "tg",
+   "drapeau": "🇹🇬",
+   "pays": "Togo",
+   "pays_txt": "Togo",
+   "continent": "Afrique",
+   "fiche": "🇹🇬 Togo · Afrique"
+  },
+  {
+   "id": "tn",
+   "drapeau": "🇹🇳",
+   "pays": "Tunisie",
+   "pays_txt": "Tunisie",
+   "continent": "Afrique",
+   "fiche": "🇹🇳 Tunisie · Afrique"
+  },
+  {
+   "id": "zm",
+   "drapeau": "🇿🇲",
+   "pays": "Zambie",
+   "pays_txt": "Zambie",
+   "continent": "Afrique",
+   "fiche": "🇿🇲 Zambie · Afrique"
+  },
+  {
+   "id": "zw",
+   "drapeau": "🇿🇼",
+   "pays": "Zimbabwe",
+   "pays_txt": "Zimbabwe",
+   "continent": "Afrique",
+   "fiche": "🇿🇼 Zimbabwe · Afrique"
+  },
+  {
+   "id": "ag",
+   "drapeau": "🇦🇬",
+   "pays": "Antigua-et-Barbuda",
+   "pays_txt": "Antigua-et-Barbuda",
+   "continent": "Amériques",
+   "fiche": "🇦🇬 Antigua-et-Barbuda · Amériques"
+  },
+  {
+   "id": "ar",
+   "drapeau": "🇦🇷",
+   "pays": "Argentine",
+   "pays_txt": "Argentine",
+   "continent": "Amériques",
+   "fiche": "🇦🇷 Argentine · Amériques"
+  },
+  {
+   "id": "bs",
+   "drapeau": "🇧🇸",
+   "pays": "Bahamas",
+   "pays_txt": "Bahamas",
+   "continent": "Amériques",
+   "fiche": "🇧🇸 Bahamas · Amériques"
+  },
+  {
+   "id": "bb",
+   "drapeau": "🇧🇧",
+   "pays": "Barbade",
+   "pays_txt": "Barbade",
+   "continent": "Amériques",
+   "fiche": "🇧🇧 Barbade · Amériques"
+  },
+  {
+   "id": "bz",
+   "drapeau": "🇧🇿",
+   "pays": "Belize",
+   "pays_txt": "Belize",
+   "continent": "Amériques",
+   "fiche": "🇧🇿 Belize · Amériques"
+  },
+  {
+   "id": "bo",
+   "drapeau": "🇧🇴",
+   "pays": "Bolivie",
+   "pays_txt": "Bolivie",
+   "continent": "Amériques",
+   "fiche": "🇧🇴 Bolivie · Amériques"
+  },
+  {
+   "id": "br",
+   "drapeau": "🇧🇷",
+   "pays": "Brésil",
+   "pays_txt": "Brésil",
+   "continent": "Amériques",
+   "fiche": "🇧🇷 Brésil · Amériques"
+  },
+  {
+   "id": "ca",
+   "drapeau": "🇨🇦",
+   "pays": "Canada",
+   "pays_txt": "Canada",
+   "continent": "Amériques",
+   "fiche": "🇨🇦 Canada · Amériques"
+  },
+  {
+   "id": "cl",
+   "drapeau": "🇨🇱",
+   "pays": "Chili",
+   "pays_txt": "Chili",
+   "continent": "Amériques",
+   "fiche": "🇨🇱 Chili · Amériques"
+  },
+  {
+   "id": "co",
+   "drapeau": "🇨🇴",
+   "pays": "Colombie",
+   "pays_txt": "Colombie",
+   "continent": "Amériques",
+   "fiche": "🇨🇴 Colombie · Amériques"
+  },
+  {
+   "id": "cr",
+   "drapeau": "🇨🇷",
+   "pays": "Costa Rica",
+   "pays_txt": "Costa Rica",
+   "continent": "Amériques",
+   "fiche": "🇨🇷 Costa Rica · Amériques"
+  },
+  {
+   "id": "cu",
+   "drapeau": "🇨🇺",
+   "pays": "Cuba",
+   "pays_txt": "Cuba",
+   "continent": "Amériques",
+   "fiche": "🇨🇺 Cuba · Amériques"
+  },
+  {
+   "id": "dm",
+   "drapeau": "🇩🇲",
+   "pays": "Dominique",
+   "pays_txt": "Dominique",
+   "continent": "Amériques",
+   "fiche": "🇩🇲 Dominique · Amériques"
+  },
+  {
+   "id": "do",
+   "drapeau": "🇩🇴",
+   "pays": "République dominicaine",
+   "pays_txt": "République dominicaine",
+   "continent": "Amériques",
+   "fiche": "🇩🇴 République dominicaine · Amériques"
+  },
+  {
+   "id": "sv",
+   "drapeau": "🇸🇻",
+   "pays": "Salvador|El Salvador",
+   "pays_txt": "Salvador",
+   "continent": "Amériques",
+   "fiche": "🇸🇻 Salvador · Amériques"
+  },
+  {
+   "id": "ec",
+   "drapeau": "🇪🇨",
+   "pays": "Équateur",
+   "pays_txt": "Équateur",
+   "continent": "Amériques",
+   "fiche": "🇪🇨 Équateur · Amériques"
+  },
+  {
+   "id": "us",
+   "drapeau": "🇺🇸",
+   "pays": "États-Unis|USA",
+   "pays_txt": "États-Unis",
+   "continent": "Amériques",
+   "fiche": "🇺🇸 États-Unis · Amériques"
+  },
+  {
+   "id": "gd",
+   "drapeau": "🇬🇩",
+   "pays": "Grenade",
+   "pays_txt": "Grenade",
+   "continent": "Amériques",
+   "fiche": "🇬🇩 Grenade · Amériques"
+  },
+  {
+   "id": "gt",
+   "drapeau": "🇬🇹",
+   "pays": "Guatemala",
+   "pays_txt": "Guatemala",
+   "continent": "Amériques",
+   "fiche": "🇬🇹 Guatemala · Amériques"
+  },
+  {
+   "id": "gy",
+   "drapeau": "🇬🇾",
+   "pays": "Guyana",
+   "pays_txt": "Guyana",
+   "continent": "Amériques",
+   "fiche": "🇬🇾 Guyana · Amériques"
+  },
+  {
+   "id": "ht",
+   "drapeau": "🇭🇹",
+   "pays": "Haïti",
+   "pays_txt": "Haïti",
+   "continent": "Amériques",
+   "fiche": "🇭🇹 Haïti · Amériques"
+  },
+  {
+   "id": "hn",
+   "drapeau": "🇭🇳",
+   "pays": "Honduras",
+   "pays_txt": "Honduras",
+   "continent": "Amériques",
+   "fiche": "🇭🇳 Honduras · Amériques"
+  },
+  {
+   "id": "jm",
+   "drapeau": "🇯🇲",
+   "pays": "Jamaïque",
+   "pays_txt": "Jamaïque",
+   "continent": "Amériques",
+   "fiche": "🇯🇲 Jamaïque · Amériques"
+  },
+  {
+   "id": "mx",
+   "drapeau": "🇲🇽",
+   "pays": "Mexique",
+   "pays_txt": "Mexique",
+   "continent": "Amériques",
+   "fiche": "🇲🇽 Mexique · Amériques"
+  },
+  {
+   "id": "ni",
+   "drapeau": "🇳🇮",
+   "pays": "Nicaragua",
+   "pays_txt": "Nicaragua",
+   "continent": "Amériques",
+   "fiche": "🇳🇮 Nicaragua · Amériques"
+  },
+  {
+   "id": "pa",
+   "drapeau": "🇵🇦",
+   "pays": "Panama",
+   "pays_txt": "Panama",
+   "continent": "Amériques",
+   "fiche": "🇵🇦 Panama · Amériques"
+  },
+  {
+   "id": "py",
+   "drapeau": "🇵🇾",
+   "pays": "Paraguay",
+   "pays_txt": "Paraguay",
+   "continent": "Amériques",
+   "fiche": "🇵🇾 Paraguay · Amériques"
+  },
+  {
+   "id": "pe",
+   "drapeau": "🇵🇪",
+   "pays": "Pérou",
+   "pays_txt": "Pérou",
+   "continent": "Amériques",
+   "fiche": "🇵🇪 Pérou · Amériques"
+  },
+  {
+   "id": "kn",
+   "drapeau": "🇰🇳",
+   "pays": "Saint-Christophe-et-Niévès|Saint-Kitts-et-Nevis",
+   "pays_txt": "Saint-Christophe-et-Niévès",
+   "continent": "Amériques",
+   "fiche": "🇰🇳 Saint-Christophe-et-Niévès · Amériques"
+  },
+  {
+   "id": "lc",
+   "drapeau": "🇱🇨",
+   "pays": "Sainte-Lucie",
+   "pays_txt": "Sainte-Lucie",
+   "continent": "Amériques",
+   "fiche": "🇱🇨 Sainte-Lucie · Amériques"
+  },
+  {
+   "id": "vc",
+   "drapeau": "🇻🇨",
+   "pays": "Saint-Vincent-et-les-Grenadines",
+   "pays_txt": "Saint-Vincent-et-les-Grenadines",
+   "continent": "Amériques",
+   "fiche": "🇻🇨 Saint-Vincent-et-les-Grenadines · Amériques"
+  },
+  {
+   "id": "sr",
+   "drapeau": "🇸🇷",
+   "pays": "Suriname",
+   "pays_txt": "Suriname",
+   "continent": "Amériques",
+   "fiche": "🇸🇷 Suriname · Amériques"
+  },
+  {
+   "id": "tt",
+   "drapeau": "🇹🇹",
+   "pays": "Trinité-et-Tobago",
+   "pays_txt": "Trinité-et-Tobago",
+   "continent": "Amériques",
+   "fiche": "🇹🇹 Trinité-et-Tobago · Amériques"
+  },
+  {
+   "id": "uy",
+   "drapeau": "🇺🇾",
+   "pays": "Uruguay",
+   "pays_txt": "Uruguay",
+   "continent": "Amériques",
+   "fiche": "🇺🇾 Uruguay · Amériques"
+  },
+  {
+   "id": "ve",
+   "drapeau": "🇻🇪",
+   "pays": "Venezuela",
+   "pays_txt": "Venezuela",
+   "continent": "Amériques",
+   "fiche": "🇻🇪 Venezuela · Amériques"
+  },
+  {
+   "id": "au",
+   "drapeau": "🇦🇺",
+   "pays": "Australie",
+   "pays_txt": "Australie",
+   "continent": "Océanie",
+   "fiche": "🇦🇺 Australie · Océanie · Proche du drapeau de la Nouvelle-Zélande : étoiles blanches."
+  },
+  {
+   "id": "fj",
+   "drapeau": "🇫🇯",
+   "pays": "Fidji",
+   "pays_txt": "Fidji",
+   "continent": "Océanie",
+   "fiche": "🇫🇯 Fidji · Océanie"
+  },
+  {
+   "id": "ki",
+   "drapeau": "🇰🇮",
+   "pays": "Kiribati",
+   "pays_txt": "Kiribati",
+   "continent": "Océanie",
+   "fiche": "🇰🇮 Kiribati · Océanie"
+  },
+  {
+   "id": "mh",
+   "drapeau": "🇲🇭",
+   "pays": "Îles Marshall",
+   "pays_txt": "Îles Marshall",
+   "continent": "Océanie",
+   "fiche": "🇲🇭 Îles Marshall · Océanie"
+  },
+  {
+   "id": "fm",
+   "drapeau": "🇫🇲",
+   "pays": "Micronésie",
+   "pays_txt": "Micronésie",
+   "continent": "Océanie",
+   "fiche": "🇫🇲 Micronésie · Océanie"
+  },
+  {
+   "id": "nr",
+   "drapeau": "🇳🇷",
+   "pays": "Nauru",
+   "pays_txt": "Nauru",
+   "continent": "Océanie",
+   "fiche": "🇳🇷 Nauru · Océanie"
+  },
+  {
+   "id": "nz",
+   "drapeau": "🇳🇿",
+   "pays": "Nouvelle-Zélande",
+   "pays_txt": "Nouvelle-Zélande",
+   "continent": "Océanie",
+   "fiche": "🇳🇿 Nouvelle-Zélande · Océanie · Proche du drapeau de l'Australie : étoiles rouges."
+  },
+  {
+   "id": "pw",
+   "drapeau": "🇵🇼",
+   "pays": "Palaos",
+   "pays_txt": "Palaos",
+   "continent": "Océanie",
+   "fiche": "🇵🇼 Palaos · Océanie"
+  },
+  {
+   "id": "pg",
+   "drapeau": "🇵🇬",
+   "pays": "Papouasie-Nouvelle-Guinée",
+   "pays_txt": "Papouasie-Nouvelle-Guinée",
+   "continent": "Océanie",
+   "fiche": "🇵🇬 Papouasie-Nouvelle-Guinée · Océanie"
+  },
+  {
+   "id": "ws",
+   "drapeau": "🇼🇸",
+   "pays": "Samoa",
+   "pays_txt": "Samoa",
+   "continent": "Océanie",
+   "fiche": "🇼🇸 Samoa · Océanie"
+  },
+  {
+   "id": "sb",
+   "drapeau": "🇸🇧",
+   "pays": "Îles Salomon",
+   "pays_txt": "Îles Salomon",
+   "continent": "Océanie",
+   "fiche": "🇸🇧 Îles Salomon · Océanie"
+  },
+  {
+   "id": "to",
+   "drapeau": "🇹🇴",
+   "pays": "Tonga",
+   "pays_txt": "Tonga",
+   "continent": "Océanie",
+   "fiche": "🇹🇴 Tonga · Océanie"
+  },
+  {
+   "id": "tv",
+   "drapeau": "🇹🇻",
+   "pays": "Tuvalu",
+   "pays_txt": "Tuvalu",
+   "continent": "Océanie",
+   "fiche": "🇹🇻 Tuvalu · Océanie"
+  },
+  {
+   "id": "vu",
+   "drapeau": "🇻🇺",
+   "pays": "Vanuatu",
+   "pays_txt": "Vanuatu",
+   "continent": "Océanie",
+   "fiche": "🇻🇺 Vanuatu · Océanie"
+  }
+ ]
+}

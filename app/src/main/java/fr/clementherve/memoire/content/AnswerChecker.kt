@@ -80,12 +80,17 @@ object Distractors {
      */
     fun pick(card: Card, siblings: List<Card>, count: Int = 3, random: Random = Random.Default): List<String> {
         val correct = card.displayAnswer
-        val pool = siblings.asSequence()
+        val others = siblings
             .filter { it.templateId == card.templateId && it.packId == card.packId }
-            .map { it.displayAnswer }
-            .filter { AnswerChecker.normalize(it) != AnswerChecker.normalize(correct) }
-            .distinct()
-            .toList()
+            .filter { AnswerChecker.normalize(it.displayAnswer) != AnswerChecker.normalize(correct) }
+        if (card.group != null) {
+            // Same group first (same continent, region…), then the others to fill up.
+            val (same, rest) = others.partition { it.group == card.group }
+            return (same.map { it.displayAnswer }.distinct().shuffled(random) + rest.map { it.displayAnswer }.distinct().shuffled(random))
+                .distinct()
+                .take(count)
+        }
+        val pool = others.map { it.displayAnswer }.distinct()
         val correctNumber = correct.toIntOrNull()
         if (correctNumber != null && pool.all { it.toIntOrNull() != null }) {
             // Take a few of the closest values, then sample among them for variety.

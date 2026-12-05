@@ -121,3 +121,24 @@ class GitHubPacksTest {
         assertFalse(found[1].valid)
     }
 }
+
+class GroupedDistractorsTest {
+    @Test
+    fun distractorsComeFromTheSameGroupFirst() {
+        val pack = PackRepository.parse(
+            """{"id":"f","title":"F","templates":[{"id":"t","prompt":"{q}","answer":"{a}","distractorsFrom":"c","largePrompt":true}],
+            "items":[{"id":"1","q":"x1","a":"A1","c":"eu"},{"id":"2","q":"x2","a":"A2","c":"eu"},{"id":"3","q":"x3","a":"A3","c":"eu"},
+            {"id":"4","q":"x4","a":"A4","c":"eu"},{"id":"5","q":"x5","a":"B1","c":"af"},{"id":"6","q":"x6","a":"B2","c":"af"},
+            {"id":"7","q":"x7","a":"B3","c":"af"}]}""",
+        )
+        val cards = CardFactory.cards(pack)
+        assertTrue(cards.all { it.largePrompt && !it.largeAnswer })
+        repeat(20) {
+            assertEquals(setOf("A2", "A3", "A4"), Distractors.pick(cards[0], cards).toSet())
+        }
+        // Not enough in the group: completed from the others.
+        val b1 = Distractors.pick(cards[4], cards)
+        assertEquals(3, b1.size)
+        assertTrue(b1.containsAll(listOf("B2", "B3")))
+    }
+}

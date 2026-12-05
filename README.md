@@ -19,7 +19,8 @@ La durée varie selon le nombre de cartes à réviser : elle ne dépasse pas le 
 ## Contenus
 
 Paquets intégrés (`app/src/main/assets/packs/`) : départements, dates de l'histoire de France,
-présidents de la Ve République, tables de multiplication, 100 mots d'espagnol.
+présidents de la Ve République, présidents des États-Unis, États américains (capitale, code),
+drapeaux des 193 pays de l'ONU, tables de multiplication, 100 mots d'espagnol.
 On en ajoute un en écrivant un fichier JSON : voir [docs/PACKS.md](docs/PACKS.md). Un paquet peut
 être :
 

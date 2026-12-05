@@ -1,0 +1,535 @@
+{
+ "id": "etats-usa",
+ "title": "États des États-Unis",
+ "category": "Géographie",
+ "description": "Les 50 États : capitale et code postal.",
+ "enabledByDefault": false,
+ "templates": [
+  {
+   "id": "capitale",
+   "label": "État → capitale",
+   "prompt": "Quelle est la capitale de l'État : {nom_txt} ?",
+   "answer": "{capitale}",
+   "info": "{fiche}",
+   "distractorsFrom": "region"
+  },
+  {
+   "id": "etat",
+   "label": "Capitale → État",
+   "prompt": "{capitale_txt} est la capitale de quel État ?",
+   "answer": "{nom}",
+   "info": "{fiche}",
+   "distractorsFrom": "region"
+  },
+  {
+   "id": "code",
+   "label": "Code → État",
+   "prompt": "Quel État a pour code postal {code} ?",
+   "answer": "{nom}",
+   "info": "{fiche}",
+   "distractorsFrom": "region"
+  }
+ ],
+ "items": [
+  {
+   "id": "al",
+   "code": "AL",
+   "nom": "Alabama",
+   "nom_txt": "Alabama",
+   "capitale": "Montgomery",
+   "capitale_txt": "Montgomery",
+   "region": "Sud",
+   "fiche": "Alabama (AL) · capitale : Montgomery · région : Sud"
+  },
+  {
+   "id": "ak",
+   "code": "AK",
+   "nom": "Alaska",
+   "nom_txt": "Alaska",
+   "capitale": "Juneau",
+   "capitale_txt": "Juneau",
+   "region": "Ouest",
+   "fiche": "Alaska (AK) · capitale : Juneau · région : Ouest"
+  },
+  {
+   "id": "az",
+   "code": "AZ",
+   "nom": "Arizona",
+   "nom_txt": "Arizona",
+   "capitale": "Phoenix",
+   "capitale_txt": "Phoenix",
+   "region": "Ouest",
+   "fiche": "Arizona (AZ) · capitale : Phoenix · région : Ouest"
+  },
+  {
+   "id": "ar",
+   "code": "AR",
+   "nom": "Arkansas",
+   "nom_txt": "Arkansas",
+   "capitale": "Little Rock",
+   "capitale_txt": "Little Rock",
+   "region": "Sud",
+   "fiche": "Arkansas (AR) · capitale : Little Rock · région : Sud"
+  },
+  {
+   "id": "ca",
+   "code": "CA",
+   "nom": "Californie|California",
+   "nom_txt": "Californie",
+   "capitale": "Sacramento",
+   "capitale_txt": "Sacramento",
+   "region": "Ouest",
+   "fiche": "Californie (CA) · capitale : Sacramento · région : Ouest"
+  },
+  {
+   "id": "co",
+   "code": "CO",
+   "nom": "Colorado",
+   "nom_txt": "Colorado",
+   "capitale": "Denver",
+   "capitale_txt": "Denver",
+   "region": "Ouest",
+   "fiche": "Colorado (CO) · capitale : Denver · région : Ouest"
+  },
+  {
+   "id": "ct",
+   "code": "CT",
+   "nom": "Connecticut",
+   "nom_txt": "Connecticut",
+   "capitale": "Hartford",
+   "capitale_txt": "Hartford",
+   "region": "Nord-Est",
+   "fiche": "Connecticut (CT) · capitale : Hartford · région : Nord-Est"
+  },
+  {
+   "id": "de",
+   "code": "DE",
+   "nom": "Delaware",
+   "nom_txt": "Delaware",
+   "capitale": "Dover",
+   "capitale_txt": "Dover",
+   "region": "Sud",
+   "fiche": "Delaware (DE) · capitale : Dover · région : Sud"
+  },
+  {
+   "id": "fl",
+   "code": "FL",
+   "nom": "Floride|Florida",
+   "nom_txt": "Floride",
+   "capitale": "Tallahassee",
+   "capitale_txt": "Tallahassee",
+   "region": "Sud",
+   "fiche": "Floride (FL) · capitale : Tallahassee · région : Sud"
+  },
+  {
+   "id": "ga",
+   "code": "GA",
+   "nom": "Géorgie|Georgia",
+   "nom_txt": "Géorgie",
+   "capitale": "Atlanta",
+   "capitale_txt": "Atlanta",
+   "region": "Sud",
+   "fiche": "Géorgie (GA) · capitale : Atlanta · région : Sud"
+  },
+  {
+   "id": "hi",
+   "code": "HI",
+   "nom": "Hawaï|Hawaii",
+   "nom_txt": "Hawaï",
+   "capitale": "Honolulu",
+   "capitale_txt": "Honolulu",
+   "region": "Ouest",
+   "fiche": "Hawaï (HI) · capitale : Honolulu · région : Ouest"
+  },
+  {
+   "id": "id",
+   "code": "ID",
+   "nom": "Idaho",
+   "nom_txt": "Idaho",
+   "capitale": "Boise",
+   "capitale_txt": "Boise",
+   "region": "Ouest",
+   "fiche": "Idaho (ID) · capitale : Boise · région : Ouest"
+  },
+  {
+   "id": "il",
+   "code": "IL",
+   "nom": "Illinois",
+   "nom_txt": "Illinois",
+   "capitale": "Springfield",
+   "capitale_txt": "Springfield",
+   "region": "Midwest",
+   "fiche": "Illinois (IL) · capitale : Springfield · région : Midwest"
+  },
+  {
+   "id": "in",
+   "code": "IN",
+   "nom": "Indiana",
+   "nom_txt": "Indiana",
+   "capitale": "Indianapolis",
+   "capitale_txt": "Indianapolis",
+   "region": "Midwest",
+   "fiche": "Indiana (IN) · capitale : Indianapolis · région : Midwest"
+  },
+  {
+   "id": "ia",
+   "code": "IA",
+   "nom": "Iowa",
+   "nom_txt": "Iowa",
+   "capitale": "Des Moines",
+   "capitale_txt": "Des Moines",
+   "region": "Midwest",
+   "fiche": "Iowa (IA) · capitale : Des Moines · région : Midwest"
+  },
+  {
+   "id": "ks",
+   "code": "KS",
+   "nom": "Kansas",
+   "nom_txt": "Kansas",
+   "capitale": "Topeka",
+   "capitale_txt": "Topeka",
+   "region": "Midwest",
+   "fiche": "Kansas (KS) · capitale : Topeka · région : Midwest"
+  },
+  {
+   "id": "ky",
+   "code": "KY",
+   "nom": "Kentucky",
+   "nom_txt": "Kentucky",
+   "capitale": "Frankfort",
+   "capitale_txt": "Frankfort",
+   "region": "Sud",
+   "fiche": "Kentucky (KY) · capitale : Frankfort · région : Sud"
+  },
+  {
+   "id": "la",
+   "code": "LA",
+   "nom": "Louisiane|Louisiana",
+   "nom_txt": "Louisiane",
+   "capitale": "Baton Rouge",
+   "capitale_txt": "Baton Rouge",
+   "region": "Sud",
+   "fiche": "Louisiane (LA) · capitale : Baton Rouge · région : Sud"
+  },
+  {
+   "id": "me",
+   "code": "ME",
+   "nom": "Maine",
+   "nom_txt": "Maine",
+   "capitale": "Augusta",
+   "capitale_txt": "Augusta",
+   "region": "Nord-Est",
+   "fiche": "Maine (ME) · capitale : Augusta · région : Nord-Est"
+  },
+  {
+   "id": "md",
+   "code": "MD",
+   "nom": "Maryland",
+   "nom_txt": "Maryland",
+   "capitale": "Annapolis",
+   "capitale_txt": "Annapolis",
+   "region": "Sud",
+   "fiche": "Maryland (MD) · capitale : Annapolis · région : Sud"
+  },
+  {
+   "id": "ma",
+   "code": "MA",
+   "nom": "Massachusetts",
+   "nom_txt": "Massachusetts",
+   "capitale": "Boston",
+   "capitale_txt": "Boston",
+   "region": "Nord-Est",
+   "fiche": "Massachusetts (MA) · capitale : Boston · région : Nord-Est"
+  },
+  {
+   "id": "mi",
+   "code": "MI",
+   "nom": "Michigan",
+   "nom_txt": "Michigan",
+   "capitale": "Lansing",
+   "capitale_txt": "Lansing",
+   "region": "Midwest",
+   "fiche": "Michigan (MI) · capitale : Lansing · région : Midwest"
+  },
+  {
+   "id": "mn",
+   "code": "MN",
+   "nom": "Minnesota",
+   "nom_txt": "Minnesota",
+   "capitale": "Saint Paul|St. Paul",
+   "capitale_txt": "Saint Paul",
+   "region": "Midwest",
+   "fiche": "Minnesota (MN) · capitale : Saint Paul · région : Midwest"
+  },
+  {
+   "id": "ms",
+   "code": "MS",
+   "nom": "Mississippi",
+   "nom_txt": "Mississippi",
+   "capitale": "Jackson",
+   "capitale_txt": "Jackson",
+   "region": "Sud",
+   "fiche": "Mississippi (MS) · capitale : Jackson · région : Sud"
+  },
+  {
+   "id": "mo",
+   "code": "MO",
+   "nom": "Missouri",
+   "nom_txt": "Missouri",
+   "capitale": "Jefferson City",
+   "capitale_txt": "Jefferson City",
+   "region": "Midwest",
+   "fiche": "Missouri (MO) · capitale : Jefferson City · région : Midwest"
+  },
+  {
+   "id": "mt",
+   "code": "MT",
+   "nom": "Montana",
+   "nom_txt": "Montana",
+   "capitale": "Helena",
+   "capitale_txt": "Helena",
+   "region": "Ouest",
+   "fiche": "Montana (MT) · capitale : Helena · région : Ouest"
+  },
+  {
+   "id": "ne",
+   "code": "NE",
+   "nom": "Nebraska",
+   "nom_txt": "Nebraska",
+   "capitale": "Lincoln",
+   "capitale_txt": "Lincoln",
+   "region": "Midwest",
+   "fiche": "Nebraska (NE) · capitale : Lincoln · région : Midwest"
+  },
+  {
+   "id": "nv",
+   "code": "NV",
+   "nom": "Nevada",
+   "nom_txt": "Nevada",
+   "capitale": "Carson City",
+   "capitale_txt": "Carson City",
+   "region": "Ouest",
+   "fiche": "Nevada (NV) · capitale : Carson City · région : Ouest"
+  },
+  {
+   "id": "nh",
+   "code": "NH",
+   "nom": "New Hampshire",
+   "nom_txt": "New Hampshire",
+   "capitale": "Concord",
+   "capitale_txt": "Concord",
+   "region": "Nord-Est",
+   "fiche": "New Hampshire (NH) · capitale : Concord · région : Nord-Est"
+  },
+  {
+   "id": "nj",
+   "code": "NJ",
+   "nom": "New Jersey",
+   "nom_txt": "New Jersey",
+   "capitale": "Trenton",
+   "capitale_txt": "Trenton",
+   "region": "Nord-Est",
+   "fiche": "New Jersey (NJ) · capitale : Trenton · région : Nord-Est"
+  },
+  {
+   "id": "nm",
+   "code": "NM",
+   "nom": "Nouveau-Mexique|New Mexico",
+   "nom_txt": "Nouveau-Mexique",
+   "capitale": "Santa Fe",
+   "capitale_txt": "Santa Fe",
+   "region": "Ouest",
+   "fiche": "Nouveau-Mexique (NM) · capitale : Santa Fe · région : Ouest"
+  },
+  {
+   "id": "ny",
+   "code": "NY",
+   "nom": "New York",
+   "nom_txt": "New York",
+   "capitale": "Albany",
+   "capitale_txt": "Albany",
+   "region": "Nord-Est",
+   "fiche": "New York (NY) · capitale : Albany · région : Nord-Est"
+  },
+  {
+   "id": "nc",
+   "code": "NC",
+   "nom": "Caroline du Nord|North Carolina",
+   "nom_txt": "Caroline du Nord",
+   "capitale": "Raleigh",
+   "capitale_txt": "Raleigh",
+   "region": "Sud",
+   "fiche": "Caroline du Nord (NC) · capitale : Raleigh · région : Sud"
+  },
+  {
+   "id": "nd",
+   "code": "ND",
+   "nom": "Dakota du Nord|North Dakota",
+   "nom_txt": "Dakota du Nord",
+   "capitale": "Bismarck",
+   "capitale_txt": "Bismarck",
+   "region": "Midwest",
+   "fiche": "Dakota du Nord (ND) · capitale : Bismarck · région : Midwest"
+  },
+  {
+   "id": "oh",
+   "code": "OH",
+   "nom": "Ohio",
+   "nom_txt": "Ohio",
+   "capitale": "Columbus",
+   "capitale_txt": "Columbus",
+   "region": "Midwest",
+   "fiche": "Ohio (OH) · capitale : Columbus · région : Midwest"
+  },
+  {
+   "id": "ok",
+   "code": "OK",
+   "nom": "Oklahoma",
+   "nom_txt": "Oklahoma",
+   "capitale": "Oklahoma City",
+   "capitale_txt": "Oklahoma City",
+   "region": "Sud",
+   "fiche": "Oklahoma (OK) · capitale : Oklahoma City · région : Sud"
+  },
+  {
+   "id": "or",
+   "code": "OR",
+   "nom": "Oregon",
+   "nom_txt": "Oregon",
+   "capitale": "Salem",
+   "capitale_txt": "Salem",
+   "region": "Ouest",
+   "fiche": "Oregon (OR) · capitale : Salem · région : Ouest"
+  },
+  {
+   "id": "pa",
+   "code": "PA",
+   "nom": "Pennsylvanie|Pennsylvania",
+   "nom_txt": "Pennsylvanie",
+   "capitale": "Harrisburg",
+   "capitale_txt": "Harrisburg",
+   "region": "Nord-Est",
+   "fiche": "Pennsylvanie (PA) · capitale : Harrisburg · région : Nord-Est"
+  },
+  {
+   "id": "ri",
+   "code": "RI",
+   "nom": "Rhode Island",
+   "nom_txt": "Rhode Island",
+   "capitale": "Providence",
+   "capitale_txt": "Providence",
+   "region": "Nord-Est",
+   "fiche": "Rhode Island (RI) · capitale : Providence · région : Nord-Est"
+  },
+  {
+   "id": "sc",
+   "code": "SC",
+   "nom": "Caroline du Sud|South Carolina",
+   "nom_txt": "Caroline du Sud",
+   "capitale": "Columbia",
+   "capitale_txt": "Columbia",
+   "region": "Sud",
+   "fiche": "Caroline du Sud (SC) · capitale : Columbia · région : Sud"
+  },
+  {
+   "id": "sd",
+   "code": "SD",
+   "nom": "Dakota du Sud|South Dakota",
+   "nom_txt": "Dakota du Sud",
+   "capitale": "Pierre",
+   "capitale_txt": "Pierre",
+   "region": "Midwest",
+   "fiche": "Dakota du Sud (SD) · capitale : Pierre · région : Midwest"
+  },
+  {
+   "id": "tn",
+   "code": "TN",
+   "nom": "Tennessee",
+   "nom_txt": "Tennessee",
+   "capitale": "Nashville",
+   "capitale_txt": "Nashville",
+   "region": "Sud",
+   "fiche": "Tennessee (TN) · capitale : Nashville · région : Sud"
+  },
+  {
+   "id": "tx",
+   "code": "TX",
+   "nom": "Texas",
+   "nom_txt": "Texas",
+   "capitale": "Austin",
+   "capitale_txt": "Austin",
+   "region": "Sud",
+   "fiche": "Texas (TX) · capitale : Austin · région : Sud"
+  },
+  {
+   "id": "ut",
+   "code": "UT",
+   "nom": "Utah",
+   "nom_txt": "Utah",
+   "capitale": "Salt Lake City",
+   "capitale_txt": "Salt Lake City",
+   "region": "Ouest",
+   "fiche": "Utah (UT) · capitale : Salt Lake City · région : Ouest"
+  },
+  {
+   "id": "vt",
+   "code": "VT",
+   "nom": "Vermont",
+   "nom_txt": "Vermont",
+   "capitale": "Montpelier",
+   "capitale_txt": "Montpelier",
+   "region": "Nord-Est",
+   "fiche": "Vermont (VT) · capitale : Montpelier · région : Nord-Est"
+  },
+  {
+   "id": "va",
+   "code": "VA",
+   "nom": "Virginie|Virginia",
+   "nom_txt": "Virginie",
+   "capitale": "Richmond",
+   "capitale_txt": "Richmond",
+   "region": "Sud",
+   "fiche": "Virginie (VA) · capitale : Richmond · région : Sud"
+  },
+  {
+   "id": "wa",
+   "code": "WA",
+   "nom": "Washington",
+   "nom_txt": "Washington",
+   "capitale": "Olympia",
+   "capitale_txt": "Olympia",
+   "region": "Ouest",
+   "fiche": "Washington (WA) · capitale : Olympia · région : Ouest"
+  },
+  {
+   "id": "wv",
+   "code": "WV",
+   "nom": "Virginie-Occidentale|West Virginia",
+   "nom_txt": "Virginie-Occidentale",
+   "capitale": "Charleston",
+   "capitale_txt": "Charleston",
+   "region": "Sud",
+   "fiche": "Virginie-Occidentale (WV) · capitale : Charleston · région : Sud"
+  },
+  {
+   "id": "wi",
+   "code": "WI",
+   "nom": "Wisconsin",
+   "nom_txt": "Wisconsin",
+   "capitale": "Madison",
+   "capitale_txt": "Madison",
+   "region": "Midwest",
+   "fiche": "Wisconsin (WI) · capitale : Madison · région : Midwest"
+  },
+  {
+   "id": "wy",
+   "code": "WY",
+   "nom": "Wyoming",
+   "nom_txt": "Wyoming",
+   "capitale": "Cheyenne",
+   "capitale_txt": "Cheyenne",
+   "region": "Ouest",
+   "fiche": "Wyoming (WY) · capitale : Cheyenne · région : Ouest"
+  }
+ ]
+}
