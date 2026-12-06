@@ -95,5 +95,13 @@ jobs:
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "$apk" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "$apk" --title "Mémoire ${{ steps.version.outputs.name }}" --generate-notes
+            # Notes: this version's section of CHANGELOG.md, or GitHub's generated notes without one.
+            awk -v v="${{ steps.version.outputs.name }}" '
+              /^## \[/ { on = index($0, "[" v "]") > 0; next }
+              on' CHANGELOG.md > notes.md
+            if [ -s notes.md ]; then
+              gh release create "$GITHUB_REF_NAME" "$apk" --title "Mémoire ${{ steps.version.outputs.name }}" --notes-file notes.md
+            else
+              gh release create "$GITHUB_REF_NAME" "$apk" --title "Mémoire ${{ steps.version.outputs.name }}" --generate-notes
+            fi
           fi
