@@ -102,6 +102,8 @@ fun SessionScreen(app: MemoireApp, minutes: Int, onExit: () -> Unit) {
                     onGiveUp = vm::giveUp,
                     onOverride = vm::overrideCorrect,
                     onNext = vm::next,
+                    onReveal = vm::reveal,
+                    onSelfGrade = vm::selfGrade,
                 )
                 is SessionUi.Recall -> WordRecall(s.words, onDone = { found -> vm.recallDone(s.words, found) })
                 is SessionUi.Done -> Summary(s.summary, onExit)

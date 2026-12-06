@@ -156,6 +156,11 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
             )
             HorizontalDivider()
             ToggleRow(
+                stringResource(R.string.recall_toggle),
+                stringResource(R.string.recall_toggle_desc),
+                settings.activeRecall,
+            ) { v -> repository.settingsStore.update { it.copy(activeRecall = v) } }
+            ToggleRow(
                 stringResource(R.string.warmup_toggle),
                 stringResource(R.string.warmup_toggle_desc),
                 settings.warmupEnabled,

@@ -230,6 +230,14 @@
     <string name="dur_long">Larga</string>
     <string name="new_per_day">Tarjetas nuevas al día: %d</string>
     <string name="new_per_day_note">Cada tarjeta nueva requiere después repasos durante semanas: cuanto más alto sea este número, más cargadas serán las sesiones siguientes.</string>
+    <string name="recall_toggle">Recuerdo activo</string>
+    <string name="recall_toggle_desc">Las respuestas quedan ocultas: recuérdalas de memoria, muéstralas y luego indica si las sabías.</string>
+    <string name="recall_hint">Intenta recordar la respuesta antes de mostrarla.</string>
+    <string name="recall_show">Mostrar respuesta</string>
+    <string name="recall_question">¿Lo recordabas?</string>
+    <string name="recall_again">Olvidado</string>
+    <string name="recall_hard">Difícil</string>
+    <string name="recall_good">Lo sabía</string>
     <string name="warmup_toggle">Calentamiento de memoria de trabajo</string>
     <string name="warmup_toggle_desc">Amplitud de dígitos o bloques de Corsi, en las sesiones de 10 minutos o más.</string>
     <string name="words_toggle">Lista de palabras para recordar</string>

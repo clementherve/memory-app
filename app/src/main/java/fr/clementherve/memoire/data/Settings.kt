@@ -12,6 +12,8 @@ data class Settings(
     val sessionMinutes: Int = 10,
     /** New cards introduced per day, across all packs. */
     val newCardsPerDay: Int = 10,
+    /** Active recall: answers are hidden until revealed, then the user grades themselves. */
+    val activeRecall: Boolean = false,
     /** Working-memory warm-up exercise at the start of sessions of 10 minutes or more. */
     val warmupEnabled: Boolean = true,
     /** Word list encoded at the start of the session and recalled at the end. */

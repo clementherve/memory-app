@@ -243,6 +243,14 @@
     <string name="dur_long">Long</string>
     <string name="new_per_day">New cards per day: %d</string>
     <string name="new_per_day_note">Each new card then needs reviews for weeks: the higher this number, the heavier the following sessions.</string>
+    <string name="recall_toggle">Active recall</string>
+    <string name="recall_toggle_desc">Answers stay hidden: recall them from memory, reveal them, then say how well you knew them.</string>
+    <string name="recall_hint">Try to recall the answer before revealing it.</string>
+    <string name="recall_show">Show answer</string>
+    <string name="recall_question">Did you remember it?</string>
+    <string name="recall_again">Forgot</string>
+    <string name="recall_hard">Hard</string>
+    <string name="recall_good">I knew it</string>
     <string name="warmup_toggle">Working-memory warm-up</string>
     <string name="warmup_toggle_desc">Digit span or Corsi blocks, for sessions of 10 minutes or more.</string>
     <string name="words_toggle">Word list to recall</string>

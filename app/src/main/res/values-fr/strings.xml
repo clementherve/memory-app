@@ -230,6 +230,14 @@
     <string name="dur_long">Long</string>
     <string name="new_per_day">Nouvelles cartes par jour : %d</string>
     <string name="new_per_day_note">Chaque nouvelle carte demande ensuite des révisions pendant des semaines : plus ce nombre est élevé, plus les séances suivantes seront chargées.</string>
+    <string name="recall_toggle">Rappel actif</string>
+    <string name="recall_toggle_desc">Les réponses restent masquées : retrouvez-les de mémoire, affichez-les, puis dites si vous les saviez.</string>
+    <string name="recall_hint">Essayez de retrouver la réponse avant de l’afficher.</string>
+    <string name="recall_show">Afficher la réponse</string>
+    <string name="recall_question">Vous en souveniez-vous ?</string>
+    <string name="recall_again">Oublié</string>
+    <string name="recall_hard">Difficile</string>
+    <string name="recall_good">Je savais</string>
     <string name="warmup_toggle">Échauffement mémoire de travail</string>
     <string name="warmup_toggle_desc">Empan de chiffres ou blocs de Corsi, pour les séances de 10 minutes et plus.</string>
     <string name="words_toggle">Liste de mots à rappeler</string>
