@@ -3,7 +3,7 @@
 Les versions suivent les tags `vX.Y.Z` ; chaque tag publie l'APK signé dans les Releases GitHub,
 avec la section correspondante de ce fichier comme notes.
 
-## [Non publié]
+## [0.0.5] - 2026-12-06
 
 ### Ajouté
 - **Mises à jour dans l'appli** : au lancement, l'appli cherche une nouvelle version dans les
