@@ -119,6 +119,10 @@
     <string name="recall_field">Un mot</string>
     <string name="recall_add">Ajouter</string>
     <string name="recall_done">J’ai fini</string>
+    <string name="recall_finish_title">Terminer le rappel ?</string>
+    <string name="recall_finish_text">Vous avez retrouvé %1$d mots sur %2$d. Les mots manquants seront ensuite affichés.</string>
+    <string name="recall_finish_confirm">Terminer</string>
+    <string name="recall_finish_keep">Continuer à chercher</string>
     <string name="recall_found">%1$d / %2$d retrouvés</string>
     <string name="recall_result_label">mots retrouvés après plusieurs minutes</string>
     <string name="recall_missed_tip">En gris, les mots oubliés. Pour progresser, créez une image mentale pour chacun dès l’affichage et reliez-la à la précédente.</string>
@@ -233,13 +237,9 @@
     <string name="new_per_day">Nouvelles cartes par jour : %d</string>
     <string name="new_per_day_note">Chaque nouvelle carte demande ensuite des révisions pendant des semaines : plus ce nombre est élevé, plus les séances suivantes seront chargées.</string>
     <string name="recall_toggle">Rappel actif</string>
-    <string name="recall_toggle_desc">Les réponses restent masquées : retrouvez-les de mémoire, affichez-les, puis dites si vous les saviez.</string>
-    <string name="recall_hint">Essayez de retrouver la réponse avant de l’afficher.</string>
-    <string name="recall_show">Afficher la réponse</string>
-    <string name="recall_question">Vous en souveniez-vous ?</string>
-    <string name="recall_again">Oublié</string>
-    <string name="recall_hard">Difficile</string>
-    <string name="recall_good">Je savais</string>
+    <string name="recall_toggle_desc">Les choix multiples restent masqués : retrouvez d’abord la réponse de tête, puis affichez les choix.</string>
+    <string name="recall_hint">Retrouvez la réponse de tête, puis affichez les choix.</string>
+    <string name="recall_show">Afficher les choix</string>
     <string name="warmup_toggle">Échauffement mémoire de travail</string>
     <string name="warmup_toggle_desc">Empan de chiffres ou blocs de Corsi, pour les séances de 10 minutes et plus.</string>
     <string name="words_toggle">Liste de mots à rappeler</string>

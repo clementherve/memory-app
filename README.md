@@ -15,8 +15,8 @@ de travail et de mémoire épisodique.
    S'il n'y a plus rien de dû ni de nouveau (deuxième séance du jour), la séance devient un
    **entraînement libre** sur les cartes déjà vues : d'abord celles ratées ou difficiles aujourd'hui,
    puis les moins sûres. Une carte déjà révisée dans la journée garde sa programmation.
-   Avec l'option **Rappel actif** (Réglages), la réponse reste masquée : on la cherche de tête, on
-   l'affiche, puis on s'auto-évalue (Oublié, Difficile, Je savais).
+   Avec l'option **Rappel actif** (Réglages), les choix du QCM restent masqués : on cherche d'abord
+   la réponse de tête, puis on affiche les choix.
 4. **Rappel différé** des mots du début.
 
 La durée varie selon le nombre de cartes à réviser : elle ne dépasse pas le budget choisi.

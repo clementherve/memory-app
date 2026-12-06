@@ -60,14 +60,13 @@ fun ReviewCard(
     onOverride: () -> Unit,
     onNext: () -> Unit,
     onReveal: () -> Unit,
-    onSelfGrade: (Verdict) -> Unit,
 ) {
     val card = question.card
     val answered = question.verdict != null
     val scroll = rememberScrollState()
     // Bring the feedback and the "Suivant" button into view once answered.
-    LaunchedEffect(answered || question.revealed, question.card.id) {
-        if (answered || question.revealed) {
+    LaunchedEffect(answered, question.card.id) {
+        if (answered) {
             withFrameNanos { } // wait for the feedback to be laid out, so maxValue includes it
             scroll.animateScrollTo(scroll.maxValue)
         } else {
@@ -102,8 +101,8 @@ fun ReviewCard(
             }
         }
 
-        if (question.recall) {
-            RecallAnswer(question, onReveal, onSelfGrade)
+        if (question.recall && !question.revealed && !answered) {
+            HiddenOptions(onReveal, onGiveUp)
         } else if (question.options != null) {
             question.options.forEach { option ->
                 val isRight = AnswerChecker.normalize(option) == AnswerChecker.normalize(card.displayAnswer)
@@ -137,7 +136,7 @@ fun ReviewCard(
             TypedAnswer(question, onSubmit, onGiveUp)
         }
 
-        if (answered && !question.recall) {
+        if (answered) {
             Feedback(question, onOverride)
             Button(
                 onClick = onNext,
@@ -183,65 +182,19 @@ private fun TypedAnswer(question: Question, onSubmit: (String) -> Unit, onGiveUp
     }
 }
 
-/** Active recall: the answer stays hidden until asked for, then the user grades their own memory. */
+/** Active recall: the options are hidden so the answer is first recalled, not recognised. */
 @Composable
-private fun RecallAnswer(question: Question, onReveal: () -> Unit, onSelfGrade: (Verdict) -> Unit) {
-    val card = question.card
-    if (!question.revealed) {
-        Text(
-            stringResource(R.string.recall_hint),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Button(onClick = onReveal, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-            Text(stringResource(R.string.recall_show))
-        }
-        return
-    }
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(
-                card.displayAnswer,
-                style = if (card.largeAnswer) LargeOptionStyle else MaterialTheme.typography.headlineSmall,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            if (card.answers.size > 1) {
-                Text(
-                    stringResource(R.string.fb_also, card.answers.drop(1).joinToString(", ")),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            card.info?.let {
-                Spacer(Modifier.height(4.dp))
-                Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-    }
+private fun HiddenOptions(onReveal: () -> Unit, onGiveUp: () -> Unit) {
     Text(
-        stringResource(R.string.recall_question),
-        style = MaterialTheme.typography.titleSmall,
+        stringResource(R.string.recall_hint),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        val grades = listOf(
-            Triple(Verdict.WRONG, R.string.recall_again, Brick),
-            Triple(Verdict.ALMOST, R.string.recall_hard, Color(0xFFB7791F)),
-            Triple(Verdict.CORRECT, R.string.recall_good, Sage),
-        )
-        grades.forEach { (verdict, label, color) ->
-            OutlinedButton(
-                onClick = { onSelfGrade(verdict) },
-                enabled = !question.locked,
-                border = BorderStroke(2.dp, color),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = color),
-                modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-            ) { Text(stringResource(label), textAlign = TextAlign.Center) }
-        }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedButton(onClick = onGiveUp, modifier = Modifier.weight(1f).height(52.dp)) { Text(stringResource(R.string.dont_know)) }
+        Button(onClick = onReveal, modifier = Modifier.weight(1f).height(52.dp)) { Text(stringResource(R.string.recall_show)) }
     }
 }
 

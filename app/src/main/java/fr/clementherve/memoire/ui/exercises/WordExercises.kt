@@ -21,6 +21,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -113,6 +115,7 @@ fun WordRecall(words: List<String>, onDone: (found: Int) -> Unit) {
     val wrong = remember { mutableStateListOf<String>() }
     var text by remember { mutableStateOf("") }
     var finished by remember { mutableStateOf(false) }
+    var confirmFinish by remember { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
 
@@ -154,11 +157,19 @@ fun WordRecall(words: List<String>, onDone: (found: Int) -> Unit) {
                 keyboardActions = KeyboardActions(onNext = { add() }, onDone = { add() }),
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
             )
+            // "Ajouter" is the main action; finishing is secondary and confirmed, so that it is not
+            // tapped by mistake while entering words.
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = { add() }, enabled = text.isNotBlank(), modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = {
+                        add()
+                        if (found.size == words.size) finished = true else confirmFinish = true
+                    },
+                    modifier = Modifier.weight(1f),
+                ) { Text(stringResource(R.string.recall_done)) }
+                Button(onClick = { add() }, enabled = text.isNotBlank(), modifier = Modifier.weight(1f)) {
                     Text(stringResource(R.string.recall_add))
                 }
-                Button(onClick = { finished = true }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.recall_done)) }
             }
             Text(stringResource(R.string.recall_found, found.size, words.size), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -179,6 +190,26 @@ fun WordRecall(words: List<String>, onDone: (found: Int) -> Unit) {
             }
             Button(onClick = { onDone(found.size) }, Modifier.fillMaxWidth().height(52.dp)) { Text(stringResource(R.string.continue_)) }
         }
+    }
+
+    if (confirmFinish) {
+        AlertDialog(
+            onDismissRequest = { confirmFinish = false },
+            title = { Text(stringResource(R.string.recall_finish_title)) },
+            text = { Text(stringResource(R.string.recall_finish_text, found.size, words.size)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmFinish = false
+                    finished = true
+                }) { Text(stringResource(R.string.recall_finish_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    confirmFinish = false
+                    runCatching { focus.requestFocus() }
+                }) { Text(stringResource(R.string.recall_finish_keep)) }
+            },
+        )
     }
 }
 

@@ -31,9 +31,9 @@ data class Question(
     /** Options when asked as multiple choice, null when the answer is typed. */
     val options: List<String>?,
     val shownAt: Long,
-    /** Active recall: no options or typing, the answer is revealed then self-graded. */
+    /** Active recall: the options stay hidden until the user has tried to recall the answer. */
     val recall: Boolean = false,
-    /** Active recall: the answer has been revealed. */
+    /** Active recall: the options have been shown. */
     val revealed: Boolean = false,
     val verdict: Verdict? = null,
     val given: String? = null,
@@ -171,8 +171,7 @@ class SessionViewModel(
         val card = queue.removeFirstOrNull() ?: return null
         val previous = states[card.id]
         val young = previous == null || previous.stability < 4.0
-        val recall = repository.settings.activeRecall
-        val choice = !recall && when (card.mode) {
+        val choice = when (card.mode) {
             AnswerMode.CHOICE -> true
             AnswerMode.INPUT -> false
             AnswerMode.AUTO -> young && card.id !in requeued
@@ -190,7 +189,7 @@ class SessionViewModel(
                 practice = practice,
                 options,
                 System.currentTimeMillis(),
-                recall = recall,
+                recall = options != null && repository.settings.activeRecall,
             ),
             ReviewProgress(answered, totalQuestions),
         )
@@ -206,19 +205,11 @@ class SessionViewModel(
 
     fun giveUp() = answer("") { Verdict.WRONG }
 
-    /** Active recall: shows the hidden answer. */
+    /** Active recall: shows the hidden options. */
     fun reveal() {
         val current = state.value as? SessionUi.Review ?: return
         if (!current.question.recall || current.question.revealed) return
         state.value = current.copy(question = current.question.copy(revealed = true))
-    }
-
-    /** Active recall: the user's own grade, recorded at once. */
-    fun selfGrade(verdict: Verdict) {
-        val q = (state.value as? SessionUi.Review)?.question ?: return
-        if (!q.recall || !q.revealed) return
-        answer("") { verdict }
-        next()
     }
 
     private inline fun answer(given: String, check: (Question) -> Verdict) {
@@ -272,7 +263,7 @@ class SessionViewModel(
         state.value = current.copy(question = q.copy(locked = true))
         viewModelScope.launch {
             states[card.id] = withContext(Dispatchers.IO) {
-                repository.recordReview(card, previous, rating, typed = q.options == null && !q.recall, responseMs = responseMs,
+                repository.recordReview(card, previous, rating, typed = q.options == null, responseMs = responseMs,
                     practice = practice,
                 )
             }

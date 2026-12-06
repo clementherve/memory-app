@@ -119,6 +119,10 @@
     <string name="recall_field">Una palabra</string>
     <string name="recall_add">Añadir</string>
     <string name="recall_done">He terminado</string>
+    <string name="recall_finish_title">¿Terminar el recuerdo?</string>
+    <string name="recall_finish_text">Has encontrado %1$d de %2$d palabras. Después se mostrarán las que faltan.</string>
+    <string name="recall_finish_confirm">Terminar</string>
+    <string name="recall_finish_keep">Seguir buscando</string>
     <string name="recall_found">%1$d / %2$d recordadas</string>
     <string name="recall_result_label">palabras recordadas tras varios minutos</string>
     <string name="recall_missed_tip">En gris, las palabras olvidadas. Para mejorar, crea una imagen mental de cada una en cuanto aparezca y únela a la anterior.</string>
@@ -233,13 +237,9 @@
     <string name="new_per_day">Tarjetas nuevas al día: %d</string>
     <string name="new_per_day_note">Cada tarjeta nueva requiere después repasos durante semanas: cuanto más alto sea este número, más cargadas serán las sesiones siguientes.</string>
     <string name="recall_toggle">Recuerdo activo</string>
-    <string name="recall_toggle_desc">Las respuestas quedan ocultas: recuérdalas de memoria, muéstralas y luego indica si las sabías.</string>
-    <string name="recall_hint">Intenta recordar la respuesta antes de mostrarla.</string>
-    <string name="recall_show">Mostrar respuesta</string>
-    <string name="recall_question">¿Lo recordabas?</string>
-    <string name="recall_again">Olvidado</string>
-    <string name="recall_hard">Difícil</string>
-    <string name="recall_good">Lo sabía</string>
+    <string name="recall_toggle_desc">Las opciones múltiples quedan ocultas: recuerda primero la respuesta y luego muestra las opciones.</string>
+    <string name="recall_hint">Recuerda la respuesta y luego muestra las opciones.</string>
+    <string name="recall_show">Mostrar opciones</string>
     <string name="warmup_toggle">Calentamiento de memoria de trabajo</string>
     <string name="warmup_toggle_desc">Amplitud de dígitos o bloques de Corsi, en las sesiones de 10 minutos o más.</string>
     <string name="words_toggle">Lista de palabras para recordar</string>
