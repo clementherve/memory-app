@@ -2,6 +2,8 @@
 
 package fr.clementherve.memoire.ui.settings
 
+import fr.clementherve.memoire.ui.update.UpdateSection
+import fr.clementherve.memoire.update.Updater
 import android.Manifest
 import android.os.Build
 import android.widget.Toast
@@ -61,7 +63,7 @@ import fr.clementherve.memoire.ui.userMessage
 import kotlin.math.roundToInt
 
 @Composable
-fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
+fun SettingsScreen(repository: Repository, updater: Updater, onAbout: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val settings by repository.settingsStore.settings.collectAsStateWithLifecycle()
@@ -193,6 +195,8 @@ fun SettingsScreen(repository: Repository, onAbout: () -> Unit) {
         if (Build.VERSION.SDK_INT >= 33) {
             Group(stringResource(R.string.group_language)) { LanguagePicker() }
         }
+
+        Group(stringResource(R.string.group_updates)) { UpdateSection(updater) }
 
         Group(stringResource(R.string.group_data)) {
             Text(

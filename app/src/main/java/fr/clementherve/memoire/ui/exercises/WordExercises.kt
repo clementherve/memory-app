@@ -1,6 +1,7 @@
 package fr.clementherve.memoire.ui.exercises
 
 import fr.clementherve.memoire.R
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -196,7 +197,7 @@ fun WordRecall(words: List<String>, onDone: (found: Int) -> Unit) {
         AlertDialog(
             onDismissRequest = { confirmFinish = false },
             title = { Text(stringResource(R.string.recall_finish_title)) },
-            text = { Text(stringResource(R.string.recall_finish_text, found.size, words.size)) },
+            text = { Text(pluralStringResource(R.plurals.recall_finish_text, found.size, found.size, words.size)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmFinish = false

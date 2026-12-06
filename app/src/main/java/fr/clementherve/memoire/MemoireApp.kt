@@ -6,9 +6,12 @@ import fr.clementherve.memoire.data.Database
 import fr.clementherve.memoire.data.Repository
 import fr.clementherve.memoire.data.SettingsStore
 import fr.clementherve.memoire.reminder.Reminder
+import fr.clementherve.memoire.update.Updater
 
 class MemoireApp : Application() {
     lateinit var repository: Repository
+        private set
+    lateinit var updater: Updater
         private set
 
     /** Concrete nouns used by the delayed-recall exercise, in the app language (English if unsupported). */
@@ -22,5 +25,6 @@ class MemoireApp : Application() {
         super.onCreate()
         repository = Repository(Database(this), PackRepository(this), SettingsStore(this))
         Reminder.createChannel(this)
+        updater = Updater(this)
     }
 }

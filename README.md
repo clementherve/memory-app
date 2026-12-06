@@ -47,6 +47,15 @@ dans la langue où il a été écrit.
 Tout est stocké localement (SQLite). Réglages → Exporter produit un fichier JSON complet
 (progression, historique, réglages, paquets personnels) que Réglages → Importer restaure.
 
+## Mises à jour
+
+À chaque lancement, l'appli interroge les Releases du dépôt public `clementherve/memory-app`
+(API GitHub, sans compte) ; si une version plus récente existe, l'accueil propose de l'installer,
+ainsi que Réglages → Mises à jour. L'APK est téléchargé puis confié à l'installateur Android, qui
+demande une confirmation (et, la première fois, l'autorisation d'installer des applications).
+Android n'accepte la mise à jour que si l'APK est signé avec la même clé : une version de
+développement (signée avec la clé de debug) ne vérifie pas automatiquement.
+
 ## Construire
 
 ```sh
@@ -98,6 +107,7 @@ l'appli : **exportez d'abord vos données** (Réglages → Exporter), puis réim
 | `srs/` | Algorithme FSRS-5 |
 | `content/` | Format des paquets, génération des cartes, vérification des réponses |
 | `data/` | Base SQLite, réglages, sauvegarde |
+| `update/` | Mises à jour depuis les Releases GitHub |
 | `session/` | Planification de la séance, procédure adaptative des empans |
 | `stats/` | Calcul des statistiques |
 | `ui/` | Écrans Compose |

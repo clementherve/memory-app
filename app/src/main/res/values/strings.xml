@@ -127,7 +127,10 @@
     <string name="recall_add">Add</string>
     <string name="recall_done">I’m done</string>
     <string name="recall_finish_title">Finish the recall?</string>
-    <string name="recall_finish_text">You found %1$d of %2$d words. The missing ones will then be shown.</string>
+    <plurals name="recall_finish_text">
+        <item quantity="one">You found %1$d word out of %2$d. The missing ones will then be shown.</item>
+        <item quantity="other">You found %1$d words out of %2$d. The missing ones will then be shown.</item>
+    </plurals>
     <string name="recall_finish_confirm">Finish</string>
     <string name="recall_finish_keep">Keep searching</string>
     <string name="recall_found">%1$d / %2$d found</string>
@@ -295,4 +298,17 @@
     <string name="channel_name">Daily reminder</string>
     <string name="notif_title">Your memory session is waiting</string>
     <string name="notif_text">A few minutes are enough to keep your reviews up to date.</string>
+    <string name="group_updates">Updates</string>
+    <string name="update_available">Version %s available</string>
+    <string name="update_installed">Installed version: %s</string>
+    <string name="update_up_to_date">You have the latest version.</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_install">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_installing">Confirm the installation in the window that opened.</string>
+    <string name="update_download_failed">Download failed: %s</string>
+    <string name="update_install_failed">Installation failed: %s</string>
+    <string name="update_debug_note">Development build: releases are signed with another key and cannot replace it.</string>
 </resources>

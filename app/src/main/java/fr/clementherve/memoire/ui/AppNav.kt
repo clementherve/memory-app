@@ -81,11 +81,11 @@ fun AppNav(app: MemoireApp) {
     ) { padding ->
         NavHost(nav, startDestination = "home", modifier = Modifier.padding(padding)) {
             composable("home") {
-                HomeScreen(app.repository, onStart = { minutes -> nav.navigate("session/$minutes") })
+                HomeScreen(app.repository, app.updater, onStart = { minutes -> nav.navigate("session/$minutes") })
             }
             composable("packs") { PacksScreen(app.repository) }
             composable("stats") { StatsScreen(app.repository) }
-            composable("settings") { SettingsScreen(app.repository, onAbout = { nav.navigate("about") }) }
+            composable("settings") { SettingsScreen(app.repository, app.updater, onAbout = { nav.navigate("about") }) }
             composable("about") { AboutScreen(onBack = { nav.popBackStack() }) }
             composable(
                 "session/{minutes}",

@@ -1,5 +1,8 @@
 package fr.clementherve.memoire.ui.home
 
+import fr.clementherve.memoire.ui.update.UpdateBanner
+import fr.clementherve.memoire.update.Updater
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,7 +69,8 @@ private data class HomeData(
 val durations = listOf(5 to R.string.dur_short, 10 to R.string.dur_normal, 20 to R.string.dur_long)
 
 @Composable
-fun HomeScreen(repository: Repository, onStart: (minutes: Int) -> Unit) {
+fun HomeScreen(repository: Repository, updater: Updater, onStart: (minutes: Int) -> Unit) {
+    LaunchedEffect(Unit) { updater.autoCheck() }
     val data by rememberLoaded(repository) {
         val today = repository.today()
         val states = repository.cardStates()
@@ -98,6 +102,7 @@ fun HomeScreen(repository: Repository, onStart: (minutes: Int) -> Unit) {
         Text(date.replaceFirstChar { it.titlecase(locale) }, style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(stringResource(R.string.home_title), style = MaterialTheme.typography.headlineMedium)
+        UpdateBanner(updater)
 
         val d = data
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

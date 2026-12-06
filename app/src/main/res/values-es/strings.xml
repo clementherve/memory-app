@@ -120,7 +120,10 @@
     <string name="recall_add">Añadir</string>
     <string name="recall_done">He terminado</string>
     <string name="recall_finish_title">¿Terminar el recuerdo?</string>
-    <string name="recall_finish_text">Has encontrado %1$d de %2$d palabras. Después se mostrarán las que faltan.</string>
+    <plurals name="recall_finish_text">
+        <item quantity="one">Has encontrado %1$d palabra de %2$d. Después se mostrarán las que faltan.</item>
+        <item quantity="other">Has encontrado %1$d palabras de %2$d. Después se mostrarán las que faltan.</item>
+    </plurals>
     <string name="recall_finish_confirm">Terminar</string>
     <string name="recall_finish_keep">Seguir buscando</string>
     <string name="recall_found">%1$d / %2$d recordadas</string>
@@ -280,4 +283,17 @@
     <string name="channel_name">Recordatorio diario</string>
     <string name="notif_title">Tu sesión de memoria te espera</string>
     <string name="notif_text">Bastan unos minutos para mantener tus repasos al día.</string>
+    <string name="group_updates">Actualizaciones</string>
+    <string name="update_available">Versión %s disponible</string>
+    <string name="update_installed">Versión instalada: %s</string>
+    <string name="update_up_to_date">Tienes la última versión.</string>
+    <string name="update_check">Buscar actualizaciones</string>
+    <string name="update_checking">Buscando…</string>
+    <string name="update_install">Actualizar</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_downloading">Descargando…</string>
+    <string name="update_installing">Confirma la instalación en la ventana que se ha abierto.</string>
+    <string name="update_download_failed">Error en la descarga: %s</string>
+    <string name="update_install_failed">Error en la instalación: %s</string>
+    <string name="update_debug_note">Versión de desarrollo: las versiones publicadas están firmadas con otra clave y no pueden sustituirla.</string>
 </resources>

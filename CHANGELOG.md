@@ -3,6 +3,18 @@
 Les versions suivent les tags `vX.Y.Z` ; chaque tag publie l'APK signé dans les Releases GitHub,
 avec la section correspondante de ce fichier comme notes.
 
+## [Non publié]
+
+### Ajouté
+- **Mises à jour dans l'appli** : au lancement, l'appli cherche une nouvelle version dans les
+  Releases GitHub et propose de l'installer (accueil, ou Réglages → Mises à jour). Il faut une
+  fois autoriser l'appli à installer des applications.
+
+### Modifié
+- **Rappel actif** : masque seulement les choix du QCM, pour retrouver la réponse de tête avant de
+  les afficher ; les réponses à saisir et la correction ne changent pas.
+- Rappel des mots : « Ajouter » devient le bouton principal, « J'ai fini » demande confirmation.
+
 ## [0.0.4] - 2026-12-06
 
 ### Ajouté
