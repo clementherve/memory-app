@@ -17,7 +17,8 @@ enum class Warmup(val id: String, @StringRes val title: Int, @StringRes val desc
 sealed interface Step {
     data class EncodeWords(val words: List<String>) : Step
     data class WarmupStep(val warmup: Warmup) : Step
-    data class Reviews(val cards: List<Card>, val newCount: Int) : Step
+    /** [practice]: nothing was due nor new, so the cards are extra practice on cards already seen. */
+    data class Reviews(val cards: List<Card>, val newCount: Int, val practice: Boolean = false) : Step
     data class RecallWords(val words: List<String>) : Step
 }
 
@@ -37,6 +38,8 @@ data class PlanRequest(
     val warmupEnabled: Boolean,
     val wordRecallEnabled: Boolean,
     val wordPool: List<String>,
+    /** Cards whose last answer today was wrong or hard, practised first when nothing else is left. */
+    val weakToday: Set<String> = emptySet(),
     val random: Random = Random.Default,
 )
 
@@ -89,11 +92,17 @@ object SessionPlanner {
         val newCards = newCards(req.cards, req.states)
             .take(minOf(req.newAllowance, (budget / SECONDS_PER_NEW).coerceAtLeast(0)))
 
-        val queue = interleave(reviews, newCards)
+        var queue = interleave(reviews, newCards)
+        // Nothing due nor new (a second session the same day): practise cards already seen.
+        val practice = queue.isEmpty()
+        if (practice) {
+            queue = practiceCards(req.cards, req.states, req.today, req.weakToday, req.random)
+                .take((budget / SECONDS_PER_REVIEW).coerceAtLeast(5))
+        }
         val steps = buildList {
             if (words.isNotEmpty()) add(Step.EncodeWords(words))
             warmups.forEach { add(Step.WarmupStep(it)) }
-            if (queue.isNotEmpty()) add(Step.Reviews(queue, newCards.size))
+            if (queue.isNotEmpty()) add(Step.Reviews(queue, newCards.size, practice))
             if (words.isNotEmpty()) add(Step.RecallWords(words))
         }
         return SessionPlan(req.minutes, steps)
@@ -103,6 +112,26 @@ object SessionPlanner {
     fun dueCards(cards: List<Card>, states: Map<String, CardState>, today: Long): List<Card> =
         cards.mapNotNull { card -> states[card.id]?.takeIf { it.dueDay <= today }?.let { card to it } }
             .sortedBy { (_, s) -> fsrs.retrievability((today - s.lastReviewDay).toDouble(), s.stability) }
+            .map { it.first }
+
+    /**
+     * Cards already seen, for extra practice: those failed or hard today first, then the least
+     * likely to be remembered, so today's new cards come before well-known ones.
+     */
+    fun practiceCards(
+        cards: List<Card>,
+        states: Map<String, CardState>,
+        today: Long,
+        weakToday: Set<String>,
+        random: Random = Random.Default,
+    ): List<Card> =
+        cards.mapNotNull { card -> states[card.id]?.let { card to it } }
+            .shuffled(random)
+            .sortedWith(
+                compareBy<Pair<Card, CardState>> { (c, _) -> c.id !in weakToday }
+                    .thenBy { (_, s) -> s.lastReviewDay != today }
+                    .thenBy { (_, s) -> fsrs.retrievability((today - s.lastReviewDay).toDouble(), s.stability) },
+            )
             .map { it.first }
 
     /** Unseen cards, alternating between packs, each pack in its own order. */

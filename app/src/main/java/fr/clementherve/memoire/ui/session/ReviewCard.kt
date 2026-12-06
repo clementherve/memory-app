@@ -85,6 +85,8 @@ fun ReviewCard(
     ) {
         if (question.isNew) {
             SuggestionChip(onClick = {}, label = { Text(stringResource(R.string.new_card)) })
+        } else if (question.practice) {
+            SuggestionChip(onClick = {}, label = { Text(stringResource(R.string.practice_card)) })
         }
         Card(
             Modifier.fillMaxWidth().heightIn(min = 140.dp),

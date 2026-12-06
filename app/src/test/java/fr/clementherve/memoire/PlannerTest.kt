@@ -24,7 +24,7 @@ class PlannerTest {
         CardState(card.id, card.packId, stability, 5.0, due, due - 3, 1, 0)
 
     private fun request(minutes: Int, states: Map<String, CardState> = emptyMap(), allowance: Int = 10) =
-        PlanRequest(minutes, 100, cards, states, allowance, true, true, (1..50).map { "w$it" }, Random(1))
+        PlanRequest(minutes, 100, cards, states, allowance, true, true, (1..50).map { "w$it" }, random = Random(1))
 
     @Test
     fun shortSessionHasNoWarmupAndWordsAroundReviews() {
@@ -50,6 +50,24 @@ class PlannerTest {
         assertTrue(queue.size < cards.size)
         assertEquals("a", queue.first().packId)
         assertEquals(0, plan.reviews!!.newCount)
+    }
+
+    @Test
+    fun secondSessionOfTheDayPractisesSeenCardsWeakOnesFirst() {
+        // Ten cards learned today (due later), the rest seen long ago; no new card allowed.
+        val learnedToday = cards.take(10).associate { it.id to CardState(it.id, it.packId, 1.0, 5.0, 101, 100, 1, 0) }
+        val old = cards.drop(10).associate { it.id to state(it, 130, 60.0) }
+        val weak = cards[7].id
+        val plan = SessionPlanner.plan(request(5, learnedToday + old, allowance = 0).copy(weakToday = setOf(weak)))
+        val reviews = plan.reviews!!
+        assertTrue(reviews.practice)
+        assertEquals(weak, reviews.cards.first().id)
+        assertEquals(cards.take(10).map { it.id }.toSet(), reviews.cards.take(10).map { it.id }.toSet())
+    }
+
+    @Test
+    fun firstSessionIsNotPractice() {
+        assertTrue(!SessionPlanner.plan(request(10)).reviews!!.practice)
     }
 
     @Test

@@ -45,6 +45,8 @@
         <item quantity="one">hasta %d tarjeta nueva</item>
         <item quantity="other">hasta %d tarjetas nuevas</item>
     </plurals>
+    <string name="practice_card">Práctica libre</string>
+    <string name="plan_practice">práctica libre con las tarjetas ya vistas</string>
     <string name="plan_nothing">Nada que repasar por ahora.</string>
     <string name="tips_hide">Ocultar los consejos</string>
 

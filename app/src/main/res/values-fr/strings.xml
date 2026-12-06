@@ -45,6 +45,8 @@
         <item quantity="one">jusqu’à %d nouvelle carte</item>
         <item quantity="other">jusqu’à %d nouvelles cartes</item>
     </plurals>
+    <string name="practice_card">Entraînement libre</string>
+    <string name="plan_practice">entraînement libre sur les cartes déjà vues</string>
     <string name="plan_nothing">Rien à réviser pour l’instant.</string>
     <string name="tips_hide">Masquer les conseils</string>
 

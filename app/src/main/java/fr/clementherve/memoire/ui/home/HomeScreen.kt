@@ -59,6 +59,8 @@ private data class HomeData(
     val streak: Int,
     val doneToday: Boolean,
     val enabledPacks: Int,
+    /** Cards of the enabled packs already seen, available for extra practice. */
+    val seen: Int = 0,
 )
 
 val durations = listOf(5 to R.string.dur_short, 10 to R.string.dur_normal, 20 to R.string.dur_long)
@@ -77,6 +79,7 @@ fun HomeScreen(repository: Repository, onStart: (minutes: Int) -> Unit) {
             streak = StatsCalculator.streaks(days, today).first,
             doneToday = repository.sessions().any { it.day == today },
             enabledPacks = repository.enabledPacks().size,
+            seen = cards.count { it.id in states },
         )
     }
     var minutes by rememberSaveable { mutableIntStateOf(repository.settings.sessionMinutes) }
@@ -193,6 +196,7 @@ private fun planSummary(minutes: Int, d: HomeData, s: Settings): String {
     if (d.due > 0) parts += pluralStringResource(R.plurals.plan_reviews, d.due, d.due)
     val newCards = minOf(d.newAllowance, d.unseen)
     if (newCards > 0) parts += pluralStringResource(R.plurals.plan_new, newCards, newCards)
+    if (d.due == 0 && newCards == 0 && d.seen > 0) parts += stringResource(R.string.plan_practice)
     return if (parts.isEmpty()) stringResource(R.string.plan_nothing) else parts.joinToString(" · ")
 }
 

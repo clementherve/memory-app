@@ -12,6 +12,9 @@ de travail et de mémoire épisodique.
 3. **Révisions** : les cartes dues, les plus menacées d'oubli d'abord (algorithme FSRS-5), puis de
    nouvelles cartes si le temps le permet. QCM tant que la carte est jeune, saisie ensuite.
    Une carte ratée revient quelques questions plus tard.
+   S'il n'y a plus rien de dû ni de nouveau (deuxième séance du jour), la séance devient un
+   **entraînement libre** sur les cartes déjà vues : d'abord celles ratées ou difficiles aujourd'hui,
+   puis les moins sûres. Une carte déjà révisée dans la journée garde sa programmation.
    Avec l'option **Rappel actif** (Réglages), la réponse reste masquée : on la cherche de tête, on
    l'affiche, puis on s'auto-évalue (Oublié, Difficile, Je savais).
 4. **Rappel différé** des mots du début.

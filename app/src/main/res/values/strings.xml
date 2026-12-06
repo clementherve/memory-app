@@ -48,6 +48,8 @@
         <item quantity="one">up to %d new card</item>
         <item quantity="other">up to %d new cards</item>
     </plurals>
+    <string name="practice_card">Extra practice</string>
+    <string name="plan_practice">extra practice on cards already seen</string>
     <string name="plan_nothing">Nothing to review for now.</string>
     <string name="tips_hide">Hide tips</string>
 

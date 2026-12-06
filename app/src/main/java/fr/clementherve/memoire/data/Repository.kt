@@ -79,8 +79,28 @@ class Repository(
      * failed and asked again later in the session only updates its stability through FSRS's
      * same-day rule.
      */
-    fun recordReview(card: Card, previous: CardState?, rating: Rating, typed: Boolean, responseMs: Long): CardState {
+    fun recordReview(
+        card: Card,
+        previous: CardState?,
+        rating: Rating,
+        typed: Boolean,
+        responseMs: Long,
+        practice: Boolean = false,
+    ): CardState {
         val day = today()
+        if (practice && previous != null && previous.lastReviewDay == day) {
+            // Extra practice on a card already scheduled today: logged, but the schedule is kept,
+            // so that repeating a card many times the same day cannot inflate its stability.
+            db.addReview(
+                ReviewLog(
+                    cardId = card.id, packId = card.packId, day = day, timestamp = System.currentTimeMillis(),
+                    rating = rating.value, correct = rating != Rating.AGAIN, isNew = false,
+                    typed = typed, responseMs = responseMs,
+                ),
+            )
+            changed()
+            return previous
+        }
         val memory = if (previous == null) {
             fsrs.initial(rating)
         } else {

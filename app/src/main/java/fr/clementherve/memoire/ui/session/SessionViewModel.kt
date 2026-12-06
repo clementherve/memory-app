@@ -26,6 +26,8 @@ import kotlinx.coroutines.withContext
 data class Question(
     val card: Card,
     val isNew: Boolean,
+    /** Extra practice on a card already seen, when nothing was due. */
+    val practice: Boolean = false,
     /** Options when asked as multiple choice, null when the answer is typed. */
     val options: List<String>?,
     val shownAt: Long,
@@ -82,6 +84,7 @@ class SessionViewModel(
     private val queue = ArrayDeque<Card>()
     private val requeued = mutableMapOf<String, Int>()
     private val seenToday = mutableSetOf<String>()
+    private var practice = false
     private var totalQuestions = 0
     private var answered = 0
 
@@ -100,16 +103,24 @@ class SessionViewModel(
                 ignorePrefixes = packs.associate { it.pack.id to it.pack.ignorePrefixes }
                 states = repository.cardStates().toMutableMap()
                 val s = repository.settings
+                val today = repository.today()
+                val weakToday = repository.reviews(today)
+                    .filter { it.day == today }
+                    .sortedBy { it.timestamp }
+                    .associate { it.cardId to it.rating }
+                    .filterValues { it < Rating.GOOD.value }
+                    .keys
                 SessionPlanner.plan(
                     PlanRequest(
                         minutes = minutes,
-                        today = repository.today(),
+                        today = today,
                         cards = packs.flatMap { it.cards },
                         states = states,
                         newAllowance = repository.newAllowance(),
                         warmupEnabled = s.warmupEnabled,
                         wordRecallEnabled = s.wordRecallEnabled,
                         wordPool = wordPool,
+                        weakToday = weakToday,
                     ),
                 )
             }
@@ -137,6 +148,7 @@ class SessionViewModel(
             is Step.Reviews -> {
                 queue.clear()
                 queue.addAll(step.cards)
+                practice = step.practice
                 totalQuestions = step.cards.size
                 answered = 0
                 ask() ?: run {
@@ -175,6 +187,7 @@ class SessionViewModel(
             Question(
                 card,
                 isNew = previous == null && card.id !in seenToday,
+                practice = practice,
                 options,
                 System.currentTimeMillis(),
                 recall = recall,
@@ -259,7 +272,9 @@ class SessionViewModel(
         state.value = current.copy(question = q.copy(locked = true))
         viewModelScope.launch {
             states[card.id] = withContext(Dispatchers.IO) {
-                repository.recordReview(card, previous, rating, typed = q.options == null && !q.recall, responseMs = responseMs)
+                repository.recordReview(card, previous, rating, typed = q.options == null && !q.recall, responseMs = responseMs,
+                    practice = practice,
+                )
             }
             val nextQuestion = ask()
             if (nextQuestion != null) state.value = nextQuestion else nextStep()
