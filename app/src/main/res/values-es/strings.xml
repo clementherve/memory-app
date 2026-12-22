@@ -237,6 +237,11 @@
     <string name="dur_short">Corta</string>
     <string name="dur_normal">Normal</string>
     <string name="dur_long">Larga</string>
+    <string name="new_auto_toggle">Número automático de tarjetas nuevas</string>
+    <string name="new_auto_toggle_desc">Se adapta cada día a tus resultados recientes y a los repasos ya previstos.</string>
+    <string name="new_auto_today">Tarjetas nuevas hoy: %d</string>
+    <string name="new_auto_why">%1$d %% de respuestas correctas en %2$d días · los repasos de la semana ocupan el %3$d %% de tus sesiones</string>
+    <string name="new_auto_why_start">Aún no hay respuestas suficientes: ritmo moderado para empezar · los repasos de la semana ocupan el %1$d %% de tus sesiones</string>
     <string name="new_per_day">Tarjetas nuevas al día: %d</string>
     <string name="new_per_day_note">Cada tarjeta nueva requiere después repasos durante semanas: cuanto más alto sea este número, más cargadas serán las sesiones siguientes.</string>
     <string name="recall_toggle">Recuerdo activo</string>

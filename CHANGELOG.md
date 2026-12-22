@@ -3,6 +3,16 @@
 Les versions suivent les tags `vX.Y.Z` ; chaque tag publie l'APK signé dans les Releases GitHub,
 avec la section correspondante de ce fichier comme notes.
 
+## [0.0.7] - 2026-12-22
+
+### Ajouté
+- **Nombre de nouvelles cartes automatique** (Réglages) : calculé chaque jour d'après les bonnes
+  réponses des 14 derniers jours, les révisions prévues dans la semaine et la durée des séances.
+
+### Modifié
+- La journée commence à 4 h du matin et non à minuit : une séance qui se prolonge tard compte pour
+  un seul jour dans les révisions, les scores et la série.
+
 ## [0.0.6] - 2026-12-22
 
 ### Ajouté

@@ -2,6 +2,10 @@
 
 package fr.clementherve.memoire.ui.settings
 
+import fr.clementherve.memoire.session.Pace
+import fr.clementherve.memoire.session.NewCardPace
+import fr.clementherve.memoire.data.Settings
+import androidx.compose.runtime.produceState
 import fr.clementherve.memoire.ui.update.UpdateSection
 import fr.clementherve.memoire.update.Updater
 import android.Manifest
@@ -144,18 +148,7 @@ fun SettingsScreen(repository: Repository, updater: Updater, onAbout: () -> Unit
                 }
             }
             HorizontalDivider()
-            Text(stringResource(R.string.new_per_day, settings.newCardsPerDay), style = MaterialTheme.typography.titleSmall)
-            Slider(
-                value = settings.newCardsPerDay.toFloat(),
-                onValueChange = { v -> repository.settingsStore.update { it.copy(newCardsPerDay = v.roundToInt()) } },
-                valueRange = 0f..30f,
-                steps = 29,
-            )
-            Text(
-                stringResource(R.string.new_per_day_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            NewCardsSetting(repository, settings)
             HorizontalDivider()
             ToggleRow(
                 stringResource(R.string.recall_toggle),
@@ -304,5 +297,43 @@ private fun LanguagePicker() {
                 Text(name, modifier = Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp))
             }
         }
+    }
+}
+
+/** New cards per day: a fixed number, or one computed from recent results. */
+@Composable
+private fun NewCardsSetting(repository: Repository, settings: Settings) {
+    val revision by repository.changes.collectAsStateWithLifecycle()
+    // Also depends on the session length and exercises, set on this same screen.
+    val pace by produceState<Pace?>(null, settings, revision) {
+        value = if (settings.autoNewCards) withContext(Dispatchers.IO) { repository.newCardPace() } else null
+    }
+    ToggleRow(
+        stringResource(R.string.new_auto_toggle),
+        stringResource(R.string.new_auto_toggle_desc),
+        settings.autoNewCards,
+    ) { v -> repository.settingsStore.update { it.copy(autoNewCards = v) } }
+    if (settings.autoNewCards) {
+        val p = pace ?: return
+        Text(stringResource(R.string.new_auto_today, p.newCards), style = MaterialTheme.typography.titleSmall)
+        Text(
+            p.successPercent?.let { stringResource(R.string.new_auto_why, it, NewCardPace.DAYS, p.loadPercent) }
+                ?: stringResource(R.string.new_auto_why_start, p.loadPercent),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    } else {
+        Text(stringResource(R.string.new_per_day, settings.newCardsPerDay), style = MaterialTheme.typography.titleSmall)
+        Slider(
+            value = settings.newCardsPerDay.toFloat(),
+            onValueChange = { v -> repository.settingsStore.update { it.copy(newCardsPerDay = v.roundToInt()) } },
+            valueRange = 0f..30f,
+            steps = 29,
+        )
+        Text(
+            stringResource(R.string.new_per_day_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }

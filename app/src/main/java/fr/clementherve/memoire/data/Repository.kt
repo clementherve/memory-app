@@ -3,6 +3,9 @@ package fr.clementherve.memoire.data
 import fr.clementherve.memoire.content.Card
 import fr.clementherve.memoire.content.LoadedPack
 import fr.clementherve.memoire.content.PackRepository
+import fr.clementherve.memoire.session.NewCardPace
+import fr.clementherve.memoire.session.Pace
+import fr.clementherve.memoire.session.SessionPlanner
 import fr.clementherve.memoire.srs.Fsrs
 import fr.clementherve.memoire.srs.MemoryState
 import fr.clementherve.memoire.srs.Rating
@@ -10,7 +13,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.time.LocalDate
+import java.time.LocalDateTime
 
 /** Everything the app stores, in one JSON document: the export / import format. */
 @Serializable
@@ -50,7 +53,8 @@ class Repository(
         revision.value++
     }
 
-    fun today(): Long = LocalDate.now().toEpochDay()
+    /** The current study day, which starts at 4 a.m.: see [StudyDay]. */
+    fun today(): Long = StudyDay.of(LocalDateTime.now())
 
     val settings: Settings get() = settingsStore.settings.value
 
@@ -72,7 +76,22 @@ class Repository(
     fun newCardsIntroduced(day: Long): Int = db.reviews(day).count { it.isNew && it.day == day }
 
     fun newAllowance(day: Long = today()): Int =
-        (settings.newCardsPerDay - newCardsIntroduced(day)).coerceAtLeast(0)
+        (newCardTarget(day) - newCardsIntroduced(day)).coerceAtLeast(0)
+
+    private fun newCardTarget(day: Long): Int =
+        if (settings.autoNewCards) newCardPace(day).newCards else settings.newCardsPerDay
+
+    /** The automatic number of new cards for [day]. */
+    fun newCardPace(day: Long = today()): Pace {
+        val s = settings
+        val enabled = enabledPacks().flatMap { it.cards }.map { it.id }.toSet()
+        return NewCardPace.compute(
+            today = day,
+            reviewSeconds = SessionPlanner.reviewSeconds(s.sessionMinutes, s.warmupEnabled, s.wordRecallEnabled),
+            states = db.cardStates().filter { it.cardId in enabled },
+            reviews = db.reviews(day - NewCardPace.DAYS),
+        )
+    }
 
     /**
      * Records one answer. The first answer to a card on a given day sets its schedule; a card

@@ -237,6 +237,11 @@
     <string name="dur_short">Court</string>
     <string name="dur_normal">Normal</string>
     <string name="dur_long">Long</string>
+    <string name="new_auto_toggle">Nombre de nouvelles cartes automatique</string>
+    <string name="new_auto_toggle_desc">S’adapte chaque jour à vos résultats récents et aux révisions déjà prévues.</string>
+    <string name="new_auto_today">Nouvelles cartes aujourd’hui : %d</string>
+    <string name="new_auto_why">%1$d %% de bonnes réponses sur %2$d jours · les révisions de la semaine occupent %3$d %% de vos séances</string>
+    <string name="new_auto_why_start">Pas encore assez de réponses : rythme modéré pour commencer · les révisions de la semaine occupent %1$d %% de vos séances</string>
     <string name="new_per_day">Nouvelles cartes par jour : %d</string>
     <string name="new_per_day_note">Chaque nouvelle carte demande ensuite des révisions pendant des semaines : plus ce nombre est élevé, plus les séances suivantes seront chargées.</string>
     <string name="recall_toggle">Rappel actif</string>

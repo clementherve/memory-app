@@ -68,6 +68,12 @@ object SessionPlanner {
         else -> 2
     }
 
+    /** Time left for cards in a session of [minutes], once the exercises are taken out. */
+    fun reviewSeconds(minutes: Int, warmup: Boolean, wordRecall: Boolean): Int =
+        minutes * 60 -
+            (if (wordRecall) wordCount(minutes) * SECONDS_PER_WORD * 2 else 0) -
+            (if (warmup) warmupCount(minutes) * SECONDS_PER_WARMUP else 0)
+
     fun plan(req: PlanRequest): SessionPlan {
         var budget = req.minutes * 60
         val words = if (req.wordRecallEnabled) {

@@ -250,6 +250,11 @@
     <string name="dur_short">Short</string>
     <string name="dur_normal">Normal</string>
     <string name="dur_long">Long</string>
+    <string name="new_auto_toggle">Automatic number of new cards</string>
+    <string name="new_auto_toggle_desc">Adapts each day to your recent results and to the reviews already due.</string>
+    <string name="new_auto_today">New cards today: %d</string>
+    <string name="new_auto_why">%1$d%% right answers over %2$d days · reviews this week fill %3$d%% of your sessions</string>
+    <string name="new_auto_why_start">Not enough answers yet: starting at a moderate pace · reviews this week fill %1$d%% of your sessions</string>
     <string name="new_per_day">New cards per day: %d</string>
     <string name="new_per_day_note">Each new card then needs reviews for weeks: the higher this number, the heavier the following sessions.</string>
     <string name="recall_toggle">Active recall</string>

@@ -12,6 +12,8 @@ data class Settings(
     val sessionMinutes: Int = 10,
     /** New cards introduced per day, across all packs. */
     val newCardsPerDay: Int = 10,
+    /** Computes the number of new cards from recent results, instead of [newCardsPerDay]. */
+    val autoNewCards: Boolean = false,
     /** Active recall: multiple-choice options are hidden until the user asks to see them. */
     val activeRecall: Boolean = false,
     /** Working-memory warm-up exercise at the start of sessions of 10 minutes or more. */
