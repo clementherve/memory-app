@@ -32,6 +32,7 @@ transforment chaque élément en questions. `{champ}` est remplacé par la valeu
 | `description`, `category` | non | affichés dans l'onglet Paquets |
 | `enabledByDefault` | non | activé à la première installation (paquets intégrés) |
 | `ignorePrefixes` | non | débuts ignorés à la saisie, typiquement les articles |
+| `timeline` | non | pour des événements datés : affiche le paquet en chronologie (voir plus bas) |
 | `templates`, `items` | oui | voir ci-dessous |
 
 ## Modèles (`templates`)
@@ -41,13 +42,25 @@ transforment chaque élément en questions. `{champ}` est remplacé par la valeu
 | `id` | unique dans le paquet ; ne le changez plus ensuite |
 | `prompt` | la question |
 | `answer` | la réponse attendue |
-| `info` | texte affiché après la réponse (contexte, moyen mnémotechnique) |
+| `info` | texte affiché après la réponse (contexte) |
+| `hook` | repère mnémotechnique, affiché à la découverte de la carte puis après chaque réponse |
 | `mode` | `auto` (défaut) : QCM tant que la carte est jeune, saisie ensuite ; `choice` : toujours QCM (réponses longues) ; `input` : toujours saisie |
 | `keyboard` | `text` (défaut) ou `number` |
 | `label` | nom du modèle |
 | `largePrompt` | `true` : question affichée en très grand (un drapeau emoji, un symbole) |
 | `largeAnswer` | `true` : réponses du QCM affichées en très grand |
 | `distractorsFrom` | nom d'un champ (continent, région, siècle…) : les mauvaises réponses du QCM sont tirées d'abord parmi les éléments ayant la même valeur, pour qu'on ne devine pas par élimination |
+
+## Chronologie (`timeline`)
+
+```json
+"timeline": { "year": "annee", "yearLabel": "annee_txt", "title": "evenement", "detail": "contexte" }
+```
+
+Chaque valeur est le nom d'un champ des éléments. `year` (obligatoire) contient l'année en nombre
+entier, négatif avant J.-C. ; `yearLabel` est affiché à sa place s'il existe ; `title` (obligatoire)
+est l'événement ; `detail` le complète. Un élément sans année valide n'apparaît pas dans la
+chronologie.
 
 ## Éléments (`items`)
 

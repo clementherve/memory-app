@@ -296,4 +296,22 @@
     <string name="update_download_failed">Error en la descarga: %s</string>
     <string name="update_install_failed">Error en la instalación: %s</string>
     <string name="update_debug_note">Versión de desarrollo: las versiones publicadas están firmadas con otra clave y no pueden sustituirla.</string>
+
+    <!-- Study cards, scores and timeline -->
+    <string name="grade_a">Muy fácil para ti</string>
+    <string name="grade_b">Fácil para ti</string>
+    <string name="grade_c">Intermedio para ti</string>
+    <string name="grade_d">Difícil para ti</string>
+    <string name="grade_e">Muy difícil para ti</string>
+    <string name="grade_line">%1$s · %2$d %% de respuestas correctas</string>
+    <string name="grade_pending">Aún sin nota: %1$d de las %2$d respuestas necesarias</string>
+    <string name="grade_note">Cuenta la primera respuesta de cada tarjeta en el día, salvo el día en que es nueva.</string>
+    <string name="item_score">%1$d %% · %2$d/%3$d</string>
+    <string name="item_unscored">Aún sin puntuación</string>
+    <string name="pack_timeline">Cronología y puntuaciones</string>
+    <string name="pack_items">Tarjetas y puntuaciones</string>
+    <string name="step_study">Nueva tarjeta que aprender</string>
+    <string name="study_hint">Lee, imagina la escena y crea tu propio vínculo con algo que ya sabes. La pregunta llegará unas tarjetas después.</string>
+    <string name="study_done">Lo tengo</string>
+    <string name="hook_label">Pista para recordar</string>
 </resources>

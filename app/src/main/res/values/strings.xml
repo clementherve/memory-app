@@ -311,4 +311,22 @@
     <string name="update_download_failed">Download failed: %s</string>
     <string name="update_install_failed">Installation failed: %s</string>
     <string name="update_debug_note">Development build: releases are signed with another key and cannot replace it.</string>
+
+    <!-- Study cards, scores and timeline -->
+    <string name="grade_a">Very easy for you</string>
+    <string name="grade_b">Easy for you</string>
+    <string name="grade_c">Medium for you</string>
+    <string name="grade_d">Hard for you</string>
+    <string name="grade_e">Very hard for you</string>
+    <string name="grade_line">%1$s · %2$d%% right answers</string>
+    <string name="grade_pending">No grade yet: %1$d of %2$d answers needed</string>
+    <string name="grade_note">Counts the first answer of each card on a day, not the day it is new.</string>
+    <string name="item_score">%1$d%% · %2$d/%3$d</string>
+    <string name="item_unscored">No score yet</string>
+    <string name="pack_timeline">Timeline and scores</string>
+    <string name="pack_items">Cards and scores</string>
+    <string name="step_study">New card to learn</string>
+    <string name="study_hint">Read it, picture it, and make your own link with something you already know. It will be asked in a few cards.</string>
+    <string name="study_done">Got it</string>
+    <string name="hook_label">Memory hook</string>
 </resources>

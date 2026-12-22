@@ -50,7 +50,7 @@ data class PlanRequest(
  */
 object SessionPlanner {
     const val SECONDS_PER_REVIEW = 10
-    const val SECONDS_PER_NEW = 15
+    const val SECONDS_PER_NEW = 20
     const val SECONDS_PER_WARMUP = 150
     const val SECONDS_PER_WORD = 6
 

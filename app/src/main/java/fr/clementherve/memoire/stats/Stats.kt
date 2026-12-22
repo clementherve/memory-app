@@ -50,9 +50,7 @@ object StatsCalculator {
         val activeDays = (sessions.map { it.day } + reviews.map { it.day }).toSortedSet()
         val (current, best) = streaks(activeDays, today)
 
-        // Only the first answer of a card on a day measures memory; later ones are relearning.
-        val firstOfDay = reviews.distinctBy { it.cardId to it.day }
-        val recent = firstOfDay.filter { it.day > today - 30 && !it.isNew }
+        val recent = Scores.measured(reviews).filter { it.day > today - 30 }
         val retention = if (recent.isEmpty()) null else recent.count { it.correct }.toDouble() / recent.size
 
         val perDay = reviews.filter { it.day > today - 30 }.groupingBy { it.day }.eachCount()

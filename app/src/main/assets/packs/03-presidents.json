@@ -4,6 +4,10 @@
  "category": "Histoire",
  "description": "Qui, et depuis quand.",
  "enabledByDefault": false,
+ "timeline": {
+  "year": "debut",
+  "title": "nom"
+ },
  "templates": [
   {
    "id": "qui",

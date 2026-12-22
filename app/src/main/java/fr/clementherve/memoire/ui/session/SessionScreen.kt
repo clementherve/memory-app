@@ -30,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -70,10 +71,14 @@ fun SessionScreen(app: MemoireApp, minutes: Int, onExit: () -> Unit) {
             IconButton(onClick = leave) { Icon(Icons.Default.Close, contentDescription = stringResource(R.string.session_quit)) }
             Text(stepTitle(ui), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
         }
-        val review = ui as? SessionUi.Review
-        if (review != null && review.progress.total > 0) {
+        val progress = when (val s = ui) {
+            is SessionUi.Review -> s.progress
+            is SessionUi.Study -> s.progress
+            else -> null
+        }
+        if (progress != null && progress.total > 0) {
             LinearProgressIndicator(
-                progress = { review.progress.done.toFloat() / review.progress.total },
+                progress = { progress.done.toFloat() / progress.total },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             )
         }
@@ -95,6 +100,7 @@ fun SessionScreen(app: MemoireApp, minutes: Int, onExit: () -> Unit) {
                         onDone = { span, trials -> vm.warmupDone(s.warmup, span, trials) },
                     )
                 }
+                is SessionUi.Study -> key(s.card.id) { StudyCard(s.card, onDone = vm::studyDone) }
                 is SessionUi.Review -> ReviewCard(
                     question = s.question,
                     onSubmit = vm::submit,
@@ -132,6 +138,7 @@ private fun stepTitle(ui: SessionUi) = when (ui) {
     SessionUi.Loading, SessionUi.Empty -> ""
     is SessionUi.Encode -> stringResource(R.string.step_words)
     is SessionUi.DoWarmup -> stringResource(ui.warmup.title)
+    is SessionUi.Study -> stringResource(R.string.step_study)
     is SessionUi.Review -> stringResource(R.string.step_reviews, ui.progress.done + 1, ui.progress.total)
     is SessionUi.Recall -> stringResource(R.string.step_recall)
     is SessionUi.Done -> stringResource(R.string.step_done)

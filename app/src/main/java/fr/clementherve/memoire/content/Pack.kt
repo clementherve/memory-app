@@ -21,8 +21,21 @@ data class Pack(
     val enabledByDefault: Boolean = false,
     /** Prefixes ignored when checking typed answers, e.g. articles ("le ", "la ", "el "…). */
     val ignorePrefixes: List<String> = emptyList(),
+    /** Set when the items are dated events: the pack is then shown as a timeline. */
+    val timeline: TimelineFields? = null,
     val templates: List<CardTemplate>,
     val items: List<Map<String, String>>,
+)
+
+/** Names of the item fields a timeline is built from. */
+@Serializable
+data class TimelineFields(
+    /** Field holding the year, a whole number (negative before Christ). */
+    val year: String,
+    /** Field shown instead of the year, e.g. "52 av. J.-C.". */
+    val yearLabel: String? = null,
+    val title: String,
+    val detail: String? = null,
 )
 
 @Serializable
@@ -34,6 +47,8 @@ data class CardTemplate(
     val answer: String,
     /** Optional extra text shown after answering (context, mnemonic…). */
     val info: String? = null,
+    /** Optional memory hook, shown when the card is introduced and after answering. */
+    val hook: String? = null,
     val mode: AnswerMode = AnswerMode.AUTO,
     val keyboard: Keyboard = Keyboard.TEXT,
     /** Label shown in the pack screen. Defaults to the id. */
@@ -83,8 +98,12 @@ data class Card(
     val largeAnswer: Boolean = false,
     /** Value of the template's [CardTemplate.distractorsFrom] field for this item. */
     val group: String? = null,
+    val hook: String? = null,
 ) {
     val displayAnswer: String get() = answers.first()
+
+    /** Identifies the item across packs: the cards made from one item share it. */
+    val itemKey: String get() = "$packId/$itemId"
 }
 
 object CardFactory {
@@ -115,6 +134,7 @@ object CardFactory {
                     largePrompt = template.largePrompt,
                     largeAnswer = template.largeAnswer,
                     group = template.distractorsFrom?.let { item[it] }?.takeIf { it.isNotBlank() },
+                    hook = template.hook?.let { render(it, item) },
                 )
             }
         }

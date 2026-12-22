@@ -22,9 +22,11 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.FileOpen
 import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -53,6 +55,8 @@ import androidx.compose.ui.unit.dp
 import fr.clementherve.memoire.R
 import fr.clementherve.memoire.data.Repository
 import fr.clementherve.memoire.stats.PackProgress
+import fr.clementherve.memoire.stats.Score
+import fr.clementherve.memoire.stats.Scores
 import fr.clementherve.memoire.stats.StatsCalculator
 import fr.clementherve.memoire.ui.rememberLoaded
 import fr.clementherve.memoire.ui.stats.ProgressLegend
@@ -70,11 +74,13 @@ private data class PackRow(
     val enabled: Boolean,
     val builtIn: Boolean,
     val progress: PackProgress,
+    val score: Score?,
+    val hasTimeline: Boolean,
 )
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PacksScreen(repository: Repository) {
+fun PacksScreen(repository: Repository, onOpen: (String) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val rows by rememberLoaded(repository) {
@@ -82,10 +88,12 @@ fun PacksScreen(repository: Repository) {
         val packs = repository.packs.all()
         val progress = StatsCalculator.compute(repository.today(), packs, states, emptyList(), emptyList(), emptyList())
             .packs.associateBy { it.packId }
+        val scores = Scores.byPack(repository.reviews())
         packs.map {
             PackRow(
                 it.pack.id, it.pack.title, it.pack.description, it.pack.category,
                 repository.isEnabled(it), it.builtIn, progress.getValue(it.pack.id),
+                scores[it.pack.id], it.pack.timeline != null,
             )
         }
     }
@@ -125,6 +133,7 @@ fun PacksScreen(repository: Repository) {
             val deleteMessage = stringResource(R.string.delete_confirm, row.title)
             PackCard(
                 row,
+                onOpen = { onOpen(row.id) },
                 onToggle = { enabled -> scope.launch(Dispatchers.IO) { repository.setPackEnabled(row.id, enabled) } },
                 onReset = {
                     confirm = resetMessage to { scope.launch(Dispatchers.IO) { repository.resetPack(row.id) } }
@@ -203,7 +212,13 @@ fun PacksScreen(repository: Repository) {
 }
 
 @Composable
-private fun PackCard(row: PackRow, onToggle: (Boolean) -> Unit, onReset: () -> Unit, onDelete: (() -> Unit)?) {
+private fun PackCard(
+    row: PackRow,
+    onOpen: () -> Unit,
+    onToggle: (Boolean) -> Unit,
+    onReset: () -> Unit,
+    onDelete: (() -> Unit)?,
+) {
     var menu by remember { mutableStateOf(false) }
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -243,6 +258,11 @@ private fun PackCard(row: PackRow, onToggle: (Boolean) -> Unit, onReset: () -> U
             val p = row.progress
             StackedProgress(p.mastered, p.learning, p.total)
             ProgressLegend(p.mastered, p.learning, p.unseen)
+            GradeLine(row.score)
+            TextButton(onClick = onOpen) {
+                Icon(if (row.hasTimeline) Icons.Outlined.Timeline else Icons.AutoMirrored.Outlined.ViewList, contentDescription = null)
+                Text("  " + stringResource(if (row.hasTimeline) R.string.pack_timeline else R.string.pack_items))
+            }
         }
     }
 }

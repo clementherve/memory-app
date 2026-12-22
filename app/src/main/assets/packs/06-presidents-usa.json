@@ -4,6 +4,11 @@
  "category": "Histoire",
  "description": "Les 47 présidences, de Washington à Trump.",
  "enabledByDefault": false,
+ "timeline": {
+  "year": "debut",
+  "title": "nom",
+  "detail": "fiche"
+ },
  "templates": [
   {
    "id": "qui",

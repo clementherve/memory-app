@@ -4,6 +4,12 @@
  "category": "Histoire",
  "description": "65 dates clés, de la Gaule à l'euro.",
  "enabledByDefault": true,
+ "timeline": {
+  "year": "annee",
+  "yearLabel": "annee_txt",
+  "title": "evenement",
+  "detail": "contexte"
+ },
  "templates": [
   {
    "id": "annee",
@@ -11,7 +17,8 @@
    "prompt": "En quelle année ?\n{evenement}",
    "answer": "{reponse}",
    "keyboard": "number",
-   "info": "{contexte}"
+   "info": "{contexte}",
+   "hook": "{repere}"
   },
   {
    "id": "evenement",
@@ -19,7 +26,8 @@
    "prompt": "Que s'est-il passé en {annee_txt} ?",
    "answer": "{evenement}",
    "mode": "choice",
-   "info": "{contexte}"
+   "info": "{contexte}",
+   "hook": "{repere}"
   }
  ],
  "items": [
@@ -29,7 +37,8 @@
    "reponse": "-52|52 av. J.-C.",
    "annee_txt": "52 av. J.-C.",
    "evenement": "Défaite de Vercingétorix à Alésia",
-   "contexte": "César achève la conquête de la Gaule."
+   "contexte": "César achève la conquête de la Gaule.",
+   "repere": "52, comme les 52 semaines d'une année, mais avant J.-C."
   },
   {
    "id": "476",
@@ -37,7 +46,8 @@
    "reponse": "476",
    "annee_txt": "476",
    "evenement": "Chute de l'Empire romain d'Occident",
-   "contexte": "Date conventionnelle de la fin de l'Antiquité."
+   "contexte": "Date conventionnelle de la fin de l'Antiquité.",
+   "repere": "7-6 : le compte à rebours de la fin. Vingt ans plus tard, Clovis est baptisé (496)."
   },
   {
    "id": "496",
@@ -45,14 +55,16 @@
    "reponse": "496",
    "annee_txt": "496",
    "evenement": "Baptême de Clovis",
-   "contexte": "Date traditionnelle (entre 496 et 511), à Reims."
+   "contexte": "Date traditionnelle (entre 496 et 511), à Reims.",
+   "repere": "Vingt ans pile après la chute de Rome (476 + 20)."
   },
   {
    "id": "732",
    "annee": "732",
    "reponse": "732",
    "annee_txt": "732",
-   "evenement": "Charles Martel arrête une armée omeyyade près de Poitiers"
+   "evenement": "Charles Martel arrête une armée omeyyade près de Poitiers",
+   "repere": "7-3-2 : les chiffres descendent, l'armée recule."
   },
   {
    "id": "800",
@@ -60,7 +72,8 @@
    "reponse": "800",
    "annee_txt": "800",
    "evenement": "Charlemagne couronné empereur à Rome",
-   "contexte": "Le jour de Noël, par le pape Léon III."
+   "contexte": "Le jour de Noël, par le pape Léon III.",
+   "repere": "Un compte tout rond pour un empereur : 800, à Noël."
   },
   {
    "id": "843",
@@ -68,7 +81,8 @@
    "reponse": "843",
    "annee_txt": "843",
    "evenement": "Traité de Verdun : partage de l'empire carolingien",
-   "contexte": "Entre les trois petits-fils de Charlemagne."
+   "contexte": "Entre les trois petits-fils de Charlemagne.",
+   "repere": "8 coupé en deux donne 4, puis 3 comme les trois petits-fils : 8-4-3."
   },
   {
    "id": "987",
@@ -76,7 +90,8 @@
    "reponse": "987",
    "annee_txt": "987",
    "evenement": "Hugues Capet élu roi des Francs",
-   "contexte": "Début de la dynastie capétienne."
+   "contexte": "Début de la dynastie capétienne.",
+   "repere": "9-8-7 : compte à rebours avant le décollage des Capétiens."
   },
   {
    "id": "1066",
@@ -84,7 +99,8 @@
    "reponse": "1066",
    "annee_txt": "1066",
    "evenement": "Guillaume le Conquérant remporte la bataille d'Hastings",
-   "contexte": "Le duc de Normandie devient roi d'Angleterre."
+   "contexte": "Le duc de Normandie devient roi d'Angleterre.",
+   "repere": "66 : deux 6 côte à côte, comme deux casques normands."
   },
   {
    "id": "1095",
@@ -92,7 +108,8 @@
    "reponse": "1095",
    "annee_txt": "1095",
    "evenement": "Urbain II appelle à la première croisade",
-   "contexte": "Concile de Clermont."
+   "contexte": "Concile de Clermont.",
+   "repere": "Cinq ans avant 1100 : la croisade part avec le siècle qui finit."
   },
   {
    "id": "1214",
@@ -100,7 +117,8 @@
    "reponse": "1214",
    "annee_txt": "1214",
    "evenement": "Bataille de Bouvines",
-   "contexte": "Victoire de Philippe Auguste."
+   "contexte": "Victoire de Philippe Auguste.",
+   "repere": "Sept siècles pile avant une autre guerre : 1214, 1914."
   },
   {
    "id": "1270",
@@ -108,7 +126,8 @@
    "reponse": "1270",
    "annee_txt": "1270",
    "evenement": "Mort de Saint Louis devant Tunis",
-   "contexte": "Pendant la huitième croisade."
+   "contexte": "Pendant la huitième croisade.",
+   "repere": "Saint Louis tombe en 1270, Napoléon III en 1870 : six siècles pile d'écart."
   },
   {
    "id": "1307",
@@ -116,21 +135,24 @@
    "reponse": "1307",
    "annee_txt": "1307",
    "evenement": "Arrestation des Templiers",
-   "contexte": "Sur ordre de Philippe le Bel, le vendredi 13 octobre."
+   "contexte": "Sur ordre de Philippe le Bel, le vendredi 13 octobre.",
+   "repere": "Un vendredi 13, dans les années 1300 : 13, puis 07."
   },
   {
    "id": "1337",
    "annee": "1337",
    "reponse": "1337",
    "annee_txt": "1337",
-   "evenement": "Début de la guerre de Cent Ans"
+   "evenement": "Début de la guerre de Cent Ans",
+   "repere": "1-3-3-7 : le double 3 au milieu, deux royaumes face à face."
   },
   {
    "id": "1347",
    "annee": "1347",
    "reponse": "1347",
    "annee_txt": "1347",
-   "evenement": "La peste noire atteint la France par Marseille"
+   "evenement": "La peste noire atteint la France par Marseille",
+   "repere": "Dix ans pile après le début de la guerre de Cent Ans (1337 + 10)."
   },
   {
    "id": "1415",
@@ -138,7 +160,8 @@
    "reponse": "1415",
    "annee_txt": "1415",
    "evenement": "Bataille d'Azincourt",
-   "contexte": "Défaite de la chevalerie française face aux archers anglais."
+   "contexte": "Défaite de la chevalerie française face aux archers anglais.",
+   "repere": "14-15 : deux nombres qui se suivent. Un siècle pile avant Marignan (1515)."
   },
   {
    "id": "1429",
@@ -146,14 +169,16 @@
    "reponse": "1429",
    "annee_txt": "1429",
    "evenement": "Jeanne d'Arc délivre Orléans",
-   "contexte": "Charles VII est sacré à Reims la même année."
+   "contexte": "Charles VII est sacré à Reims la même année.",
+   "repere": "14 ans après Azincourt (1415 + 14), et deux ans avant le bûcher (1431)."
   },
   {
    "id": "1431",
    "annee": "1431",
    "reponse": "1431",
    "annee_txt": "1431",
-   "evenement": "Jeanne d'Arc brûlée à Rouen"
+   "evenement": "Jeanne d'Arc brûlée à Rouen",
+   "repere": "Deux ans après Orléans (1429 + 2). 31, c'est 13 à l'envers : le malheur."
   },
   {
    "id": "1453",
@@ -161,14 +186,16 @@
    "reponse": "1453",
    "annee_txt": "1453",
    "evenement": "Bataille de Castillon : fin de la guerre de Cent Ans",
-   "contexte": "Constantinople tombe la même année."
+   "contexte": "Constantinople tombe la même année.",
+   "repere": "1 + 4 = 5, puis 3. Vingt-deux ans après le bûcher de Jeanne (1431)."
   },
   {
    "id": "1492",
    "annee": "1492",
    "reponse": "1492",
    "annee_txt": "1492",
-   "evenement": "Christophe Colomb atteint l'Amérique"
+   "evenement": "Christophe Colomb atteint l'Amérique",
+   "repere": "Trois siècles pile avant la Première République : 1492, 1792."
   },
   {
    "id": "1515",
@@ -176,7 +203,8 @@
    "reponse": "1515",
    "annee_txt": "1515",
    "evenement": "Bataille de Marignan",
-   "contexte": "Victoire de François Ier."
+   "contexte": "Victoire de François Ier.",
+   "repere": "15-15 : le même nombre deux fois. Départ de la série 1515, 1715, 1815."
   },
   {
    "id": "1539",
@@ -184,7 +212,8 @@
    "reponse": "1539",
    "annee_txt": "1539",
    "evenement": "Ordonnance de Villers-Cotterêts",
-   "contexte": "Le français devient la langue des actes officiels."
+   "contexte": "Le français devient la langue des actes officiels.",
+   "repere": "Toujours François Ier, 24 ans après Marignan. Quatre siècles pile avant 1939."
   },
   {
    "id": "1572",
@@ -192,7 +221,8 @@
    "reponse": "1572",
    "annee_txt": "1572",
    "evenement": "Massacre de la Saint-Barthélemy",
-   "contexte": "Nuit du 23 au 24 août, à Paris."
+   "contexte": "Nuit du 23 au 24 août, à Paris.",
+   "repere": "5 + 2 = 7, et le 7 est au milieu : 5-7-2."
   },
   {
    "id": "1598",
@@ -200,28 +230,32 @@
    "reponse": "1598",
    "annee_txt": "1598",
    "evenement": "Édit de Nantes",
-   "contexte": "Henri IV accorde la liberté de culte aux protestants."
+   "contexte": "Henri IV accorde la liberté de culte aux protestants.",
+   "repere": "Deux ans avant 1600 : le siècle des guerres de Religion s'achève dans la paix."
   },
   {
    "id": "1610",
    "annee": "1610",
    "reponse": "1610",
    "annee_txt": "1610",
-   "evenement": "Assassinat d'Henri IV par Ravaillac"
+   "evenement": "Assassinat d'Henri IV par Ravaillac",
+   "repere": "Douze ans après son édit de Nantes (1598 + 12), Henri IV est tué."
   },
   {
    "id": "1643",
    "annee": "1643",
    "reponse": "1643",
    "annee_txt": "1643",
-   "evenement": "Louis XIV devient roi, à quatre ans"
+   "evenement": "Louis XIV devient roi, à quatre ans",
+   "repere": "Règne de 72 ans : 1643 + 72 = 1715. Et un 4 dans 43, comme ses quatre ans."
   },
   {
    "id": "1682",
    "annee": "1682",
    "reponse": "1682",
    "annee_txt": "1682",
-   "evenement": "La cour s'installe à Versailles"
+   "evenement": "La cour s'installe à Versailles",
+   "repere": "Deux siècles pile avant l'école de Jules Ferry : 1682, 1882."
   },
   {
    "id": "1685",
@@ -229,7 +263,8 @@
    "reponse": "1685",
    "annee_txt": "1685",
    "evenement": "Révocation de l'édit de Nantes",
-   "contexte": "Par l'édit de Fontainebleau de Louis XIV."
+   "contexte": "Par l'édit de Fontainebleau de Louis XIV.",
+   "repere": "Trois ans après l'installation à Versailles (1682 + 3)."
   },
   {
    "id": "1715",
@@ -237,7 +272,8 @@
    "reponse": "1715",
    "annee_txt": "1715",
    "evenement": "Mort de Louis XIV",
-   "contexte": "Après 72 ans de règne, le plus long de l'histoire de France."
+   "contexte": "Après 72 ans de règne, le plus long de l'histoire de France.",
+   "repere": "Marignan 1515, mort de Louis XIV 1715, Waterloo 1815."
   },
   {
    "id": "1751",
@@ -245,7 +281,8 @@
    "reponse": "1751",
    "annee_txt": "1751",
    "evenement": "Parution du premier tome de l'Encyclopédie",
-   "contexte": "Dirigée par Diderot et d'Alembert."
+   "contexte": "Dirigée par Diderot et d'Alembert.",
+   "repere": "3 × 17 = 51 : 17-51. Un siècle pile avant le coup d'État de 1851."
   },
   {
    "id": "1763",
@@ -253,7 +290,8 @@
    "reponse": "1763",
    "annee_txt": "1763",
    "evenement": "Traité de Paris : la France perd la Nouvelle-France",
-   "contexte": "Fin de la guerre de Sept Ans."
+   "contexte": "Fin de la guerre de Sept Ans.",
+   "repere": "La guerre de Sept Ans commence en 1756 : 1756 + 7 = 1763."
   },
   {
    "id": "1789",
@@ -261,7 +299,8 @@
    "reponse": "1789",
    "annee_txt": "1789",
    "evenement": "Prise de la Bastille",
-   "contexte": "14 juillet ; la Déclaration des droits de l'homme suit en août."
+   "contexte": "14 juillet ; la Déclaration des droits de l'homme suit en août.",
+   "repere": "7-8-9 : les chiffres se suivent, la Révolution est en marche."
   },
   {
    "id": "1792",
@@ -269,7 +308,8 @@
    "reponse": "1792",
    "annee_txt": "1792",
    "evenement": "Proclamation de la Première République",
-   "contexte": "Septembre 1792, après la chute de la monarchie le 10 août."
+   "contexte": "Septembre 1792, après la chute de la monarchie le 10 août.",
+   "repere": "Une chute par an : 1792 la monarchie, 1793 le roi, 1794 Robespierre."
   },
   {
    "id": "1793",
@@ -277,7 +317,8 @@
    "reponse": "1793",
    "annee_txt": "1793",
    "evenement": "Exécution de Louis XVI",
-   "contexte": "21 janvier, place de la Révolution (Concorde)."
+   "contexte": "21 janvier, place de la Révolution (Concorde).",
+   "repere": "Une chute par an : 1792 la monarchie, 1793 le roi, 1794 Robespierre."
   },
   {
    "id": "1794",
@@ -285,7 +326,8 @@
    "reponse": "1794",
    "annee_txt": "1794",
    "evenement": "Chute de Robespierre",
-   "contexte": "9 thermidor an II : fin de la Terreur."
+   "contexte": "9 thermidor an II : fin de la Terreur.",
+   "repere": "Une chute par an : 1792 la monarchie, 1793 le roi, 1794 Robespierre."
   },
   {
    "id": "1799",
@@ -293,7 +335,8 @@
    "reponse": "1799",
    "annee_txt": "1799",
    "evenement": "Coup d'État du 18 Brumaire",
-   "contexte": "Bonaparte prend le pouvoir : le Consulat."
+   "contexte": "Bonaparte prend le pouvoir : le Consulat.",
+   "repere": "Dix ans après la Bastille, la Révolution finit avec les années 1700."
   },
   {
    "id": "1804",
@@ -301,7 +344,8 @@
    "reponse": "1804",
    "annee_txt": "1804",
    "evenement": "Sacre de Napoléon Ier",
-   "contexte": "Le Code civil est promulgué la même année."
+   "contexte": "Le Code civil est promulgué la même année.",
+   "repere": "Cinq ans après Brumaire (1799 + 5). Un 2 décembre, comme Austerlitz et le coup d'État de 1851."
   },
   {
    "id": "1805",
@@ -309,7 +353,8 @@
    "reponse": "1805",
    "annee_txt": "1805",
    "evenement": "Bataille d'Austerlitz",
-   "contexte": "Le 2 décembre, « bataille des Trois Empereurs »."
+   "contexte": "Le 2 décembre, « bataille des Trois Empereurs ».",
+   "repere": "Un an jour pour jour après le sacre : 2 décembre 1804, 2 décembre 1805."
   },
   {
    "id": "1815",
@@ -317,7 +362,8 @@
    "reponse": "1815",
    "annee_txt": "1815",
    "evenement": "Bataille de Waterloo",
-   "contexte": "Fin des Cent-Jours et exil de Napoléon à Sainte-Hélène."
+   "contexte": "Fin des Cent-Jours et exil de Napoléon à Sainte-Hélène.",
+   "repere": "Marignan 1515, mort de Louis XIV 1715, Waterloo 1815. Dix ans après Austerlitz."
   },
   {
    "id": "1830",
@@ -325,7 +371,8 @@
    "reponse": "1830",
    "annee_txt": "1830",
    "evenement": "Révolution de Juillet (les Trois Glorieuses)",
-   "contexte": "Charles X est remplacé par Louis-Philippe."
+   "contexte": "Charles X est remplacé par Louis-Philippe.",
+   "repere": "Les Trois Glorieuses sont les 27, 28 et 29 juillet : le nombre suivant est 30."
   },
   {
    "id": "1848",
@@ -333,7 +380,8 @@
    "reponse": "1848",
    "annee_txt": "1848",
    "evenement": "Révolution de février et Deuxième République",
-   "contexte": "Suffrage universel masculin, abolition de l'esclavage."
+   "contexte": "Suffrage universel masculin, abolition de l'esclavage.",
+   "repere": "Louis-Philippe règne 18 ans : 1830 + 18 = 1848."
   },
   {
    "id": "1851",
@@ -341,7 +389,8 @@
    "reponse": "1851",
    "annee_txt": "1851",
    "evenement": "Coup d'État de Louis-Napoléon Bonaparte",
-   "contexte": "Le 2 décembre ; il devient Napoléon III l'année suivante."
+   "contexte": "Le 2 décembre ; il devient Napoléon III l'année suivante.",
+   "repere": "Un 2 décembre, comme le sacre (1804) et Austerlitz (1805) de son oncle."
   },
   {
    "id": "1870",
@@ -349,7 +398,8 @@
    "reponse": "1870",
    "annee_txt": "1870",
    "evenement": "Chute du Second Empire et proclamation de la Troisième République",
-   "contexte": "Après la défaite de Sedan, le 4 septembre."
+   "contexte": "Après la défaite de Sedan, le 4 septembre.",
+   "repere": "Le Second Empire dure 18 ans : 1852 + 18 = 1870."
   },
   {
    "id": "1871",
@@ -357,7 +407,8 @@
    "reponse": "1871",
    "annee_txt": "1871",
    "evenement": "Commune de Paris",
-   "contexte": "Réprimée lors de la « Semaine sanglante » en mai."
+   "contexte": "Réprimée lors de la « Semaine sanglante » en mai.",
+   "repere": "L'Empire tombe en 1870, Paris se soulève l'année suivante."
   },
   {
    "id": "1882",
@@ -365,7 +416,8 @@
    "reponse": "1882",
    "annee_txt": "1882",
    "evenement": "Lois Jules Ferry : école primaire obligatoire et laïque",
-   "contexte": "La gratuité date de 1881."
+   "contexte": "La gratuité date de 1881.",
+   "repere": "Deux siècles pile après l'installation à Versailles : 1682, 1882."
   },
   {
    "id": "1889",
@@ -373,7 +425,8 @@
    "reponse": "1889",
    "annee_txt": "1889",
    "evenement": "Inauguration de la tour Eiffel",
-   "contexte": "Pour l'Exposition universelle, centenaire de la Révolution."
+   "contexte": "Pour l'Exposition universelle, centenaire de la Révolution.",
+   "repere": "1789 + 100 : le centenaire de la Révolution."
   },
   {
    "id": "1894",
@@ -381,56 +434,64 @@
    "reponse": "1894",
    "annee_txt": "1894",
    "evenement": "Début de l'affaire Dreyfus",
-   "contexte": "« J'accuse… ! » de Zola paraît en 1898."
+   "contexte": "« J'accuse… ! » de Zola paraît en 1898.",
+   "repere": "Cinq ans après la tour Eiffel (1889 + 5), un siècle pile après Robespierre (1794)."
   },
   {
    "id": "1905",
    "annee": "1905",
    "reponse": "1905",
    "annee_txt": "1905",
-   "evenement": "Loi de séparation des Églises et de l'État"
+   "evenement": "Loi de séparation des Églises et de l'État",
+   "repere": "Un siècle pile après Austerlitz : 1805, 1905."
   },
   {
    "id": "1914",
    "annee": "1914",
    "reponse": "1914",
    "annee_txt": "1914",
-   "evenement": "Début de la Première Guerre mondiale"
+   "evenement": "Début de la Première Guerre mondiale",
+   "repere": "« 14-18 » : la guerre porte ses dates dans son nom."
   },
   {
    "id": "1916",
    "annee": "1916",
    "reponse": "1916",
    "annee_txt": "1916",
-   "evenement": "Bataille de Verdun"
+   "evenement": "Bataille de Verdun",
+   "repere": "16 : pile au milieu de 14-18."
   },
   {
    "id": "1918",
    "annee": "1918",
    "reponse": "1918",
    "annee_txt": "1918",
-   "evenement": "Armistice du 11 novembre"
+   "evenement": "Armistice du 11 novembre",
+   "repere": "« 14-18 » : le second nombre est la fin."
   },
   {
    "id": "1919",
    "annee": "1919",
    "reponse": "1919",
    "annee_txt": "1919",
-   "evenement": "Traité de Versailles"
+   "evenement": "Traité de Versailles",
+   "repere": "19-19 : le même nombre deux fois, comme 15-15."
   },
   {
    "id": "1936",
    "annee": "1936",
    "reponse": "1936",
    "annee_txt": "1936",
-   "evenement": "Front populaire : congés payés et semaine de 40 heures"
+   "evenement": "Front populaire : congés payés et semaine de 40 heures",
+   "repere": "36 = 6 × 6, et les accords Matignon sont signés en juin, le 6e mois."
   },
   {
    "id": "1939",
    "annee": "1939",
    "reponse": "1939",
    "annee_txt": "1939",
-   "evenement": "Début de la Seconde Guerre mondiale"
+   "evenement": "Début de la Seconde Guerre mondiale",
+   "repere": "« 39-45 » : la guerre porte ses dates dans son nom."
   },
   {
    "id": "1940",
@@ -438,7 +499,8 @@
    "reponse": "1940",
    "annee_txt": "1940",
    "evenement": "Appel du 18 juin du général de Gaulle",
-   "contexte": "Après la défaite ; Pétain obtient les pleins pouvoirs en juillet."
+   "contexte": "Après la défaite ; Pétain obtient les pleins pouvoirs en juillet.",
+   "repere": "Le 18 juin 40, dans la première année de guerre : 1939 + 1."
   },
   {
    "id": "1944",
@@ -446,56 +508,64 @@
    "reponse": "1944",
    "annee_txt": "1944",
    "evenement": "Débarquement en Normandie et libération de Paris",
-   "contexte": "6 juin et 25 août ; le droit de vote des femmes est accordé la même année."
+   "contexte": "6 juin et 25 août ; le droit de vote des femmes est accordé la même année.",
+   "repere": "6/6/44 : deux 6, puis deux 4."
   },
   {
    "id": "1945",
    "annee": "1945",
    "reponse": "1945",
    "annee_txt": "1945",
-   "evenement": "Capitulation de l'Allemagne le 8 mai"
+   "evenement": "Capitulation de l'Allemagne le 8 mai",
+   "repere": "« 39-45 » : le second nombre est la fin."
   },
   {
    "id": "1954",
    "annee": "1954",
    "reponse": "1954",
    "annee_txt": "1954",
-   "evenement": "Diên Biên Phu et début de la guerre d'Algérie"
+   "evenement": "Diên Biên Phu et début de la guerre d'Algérie",
+   "repere": "54, c'est 45 à l'envers : une guerre finie en 45, une autre commence en 54."
   },
   {
    "id": "1957",
    "annee": "1957",
    "reponse": "1957",
    "annee_txt": "1957",
-   "evenement": "Traité de Rome : naissance de la CEE"
+   "evenement": "Traité de Rome : naissance de la CEE",
+   "repere": "L'Europe des Six naît un an avant la Cinquième République (1958 − 1)."
   },
   {
    "id": "1958",
    "annee": "1958",
    "reponse": "1958",
    "annee_txt": "1958",
-   "evenement": "Naissance de la Cinquième République"
+   "evenement": "Naissance de la Cinquième République",
+   "repere": "Cinquième République : le 5 est dans 58."
   },
   {
    "id": "1962",
    "annee": "1962",
    "reponse": "1962",
    "annee_txt": "1962",
-   "evenement": "Accords d'Évian : indépendance de l'Algérie"
+   "evenement": "Accords d'Évian : indépendance de l'Algérie",
+   "repere": "De 1954 à 1962 : 54 + 8 = 62."
   },
   {
    "id": "1968",
    "annee": "1968",
    "reponse": "1968",
    "annee_txt": "1968",
-   "evenement": "Mai 68"
+   "evenement": "Mai 68",
+   "repere": "L'année est dans le nom. Dix ans pile après la Cinquième République (1958)."
   },
   {
    "id": "1975",
    "annee": "1975",
    "reponse": "1975",
    "annee_txt": "1975",
-   "evenement": "Loi Veil sur l'IVG"
+   "evenement": "Loi Veil sur l'IVG",
+   "repere": "Trois quarts de siècle : 75."
   },
   {
    "id": "1981",
@@ -503,21 +573,24 @@
    "reponse": "1981",
    "annee_txt": "1981",
    "evenement": "Abolition de la peine de mort",
-   "contexte": "Défendue par Robert Badinter ; Mitterrand est élu la même année."
+   "contexte": "Défendue par Robert Badinter ; Mitterrand est élu la même année.",
+   "repere": "81 = 9 × 9, et la loi est du 9 octobre."
   },
   {
    "id": "1992",
    "annee": "1992",
    "reponse": "1992",
    "annee_txt": "1992",
-   "evenement": "Traité de Maastricht"
+   "evenement": "Traité de Maastricht",
+   "repere": "Deux siècles pile après la Première République : 1792, 1992."
   },
   {
    "id": "2002",
    "annee": "2002",
    "reponse": "2002",
    "annee_txt": "2002",
-   "evenement": "Mise en circulation des pièces et billets en euros"
+   "evenement": "Mise en circulation des pièces et billets en euros",
+   "repere": "2002 se lit dans les deux sens, comme une pièce a deux faces."
   }
  ]
 }

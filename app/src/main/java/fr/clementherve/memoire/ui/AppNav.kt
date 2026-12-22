@@ -33,6 +33,7 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 import fr.clementherve.memoire.data.Repository
 import fr.clementherve.memoire.ui.home.HomeScreen
+import fr.clementherve.memoire.ui.packs.PackDetailScreen
 import fr.clementherve.memoire.ui.packs.PacksScreen
 import fr.clementherve.memoire.ui.session.SessionScreen
 import fr.clementherve.memoire.ui.settings.AboutScreen
@@ -83,7 +84,14 @@ fun AppNav(app: MemoireApp) {
             composable("home") {
                 HomeScreen(app.repository, app.updater, onStart = { minutes -> nav.navigate("session/$minutes") })
             }
-            composable("packs") { PacksScreen(app.repository) }
+            composable("packs") { PacksScreen(app.repository, onOpen = { id -> nav.navigate("pack/$id") }) }
+            composable("pack/{packId}") { backStack ->
+                PackDetailScreen(
+                    app.repository,
+                    packId = backStack.arguments?.getString("packId").orEmpty(),
+                    onBack = { nav.popBackStack() },
+                )
+            }
             composable("stats") { StatsScreen(app.repository) }
             composable("settings") { SettingsScreen(app.repository, app.updater, onAbout = { nav.navigate("about") }) }
             composable("about") { AboutScreen(onBack = { nav.popBackStack() }) }

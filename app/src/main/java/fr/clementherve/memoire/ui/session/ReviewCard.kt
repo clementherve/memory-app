@@ -46,6 +46,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.clementherve.memoire.content.AnswerChecker
+import fr.clementherve.memoire.content.Card as PackCard
 import fr.clementherve.memoire.content.Keyboard
 import fr.clementherve.memoire.content.Verdict
 import fr.clementherve.memoire.ui.theme.Brick
@@ -222,6 +223,7 @@ private fun Feedback(question: Question, onOverride: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            card.hook?.let { MemoryHook(it) }
             card.info?.let {
                 Spacer(Modifier.height(4.dp))
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -230,6 +232,64 @@ private fun Feedback(question: Question, onOverride: () -> Unit) {
                 TextButton(onClick = onOverride) { Text(stringResource(R.string.fb_override)) }
             }
         }
+    }
+}
+
+/** A new card, shown with its answer so that it is learned before being asked. */
+@Composable
+fun StudyCard(card: PackCard, onDone: () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        SuggestionChip(onClick = {}, label = { Text(stringResource(R.string.new_card)) })
+        Card(
+            Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        ) {
+            Column(
+                Modifier.fillMaxWidth().padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Text(
+                    card.prompt,
+                    style = if (card.largePrompt) LargeStyle else MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Text(
+                    card.displayAnswer,
+                    style = if (card.largeAnswer) LargeStyle else MaterialTheme.typography.headlineLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                card.hook?.let { MemoryHook(it) }
+                card.info?.let {
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        Text(
+            stringResource(R.string.study_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Button(onClick = onDone, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+            Text(stringResource(R.string.study_done))
+        }
+    }
+}
+
+@Composable
+fun MemoryHook(text: String) {
+    Column {
+        Text(
+            stringResource(R.string.hook_label),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.tertiary,
+        )
+        Text(text, style = MaterialTheme.typography.bodyLarge)
     }
 }
 

@@ -3,6 +3,18 @@
 Les versions suivent les tags `vX.Y.Z` ; chaque tag publie l'APK signé dans les Releases GitHub,
 avec la section correspondante de ce fichier comme notes.
 
+## [0.0.6] - 2026-12-22
+
+### Ajouté
+- **Repères** : chacune des 65 dates de l'histoire de France a un moyen mnémotechnique, affiché à la
+  découverte de la carte et après chaque réponse. Champ `hook` du format des paquets.
+- **Découverte des nouvelles cartes** : une nouvelle carte est montrée avec sa réponse, puis
+  demandée quelques cartes plus tard, au lieu d'être devinée d'emblée.
+- **Scores** : pourcentage de bonnes réponses pour chaque élément, et note de A (très facile) à E
+  (très difficile) pour chaque paquet à partir de 10 réponses.
+- **Chronologie** des paquets datés (histoire de France, présidents français et américains). Champ
+  `timeline` du format des paquets.
+
 ## [0.0.5] - 2026-12-06
 
 ### Ajouté

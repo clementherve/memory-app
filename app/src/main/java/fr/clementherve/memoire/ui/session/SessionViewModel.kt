@@ -13,6 +13,7 @@ import fr.clementherve.memoire.session.PlanRequest
 import fr.clementherve.memoire.session.SessionPlan
 import fr.clementherve.memoire.session.SessionPlanner
 import fr.clementherve.memoire.session.Step
+import fr.clementherve.memoire.session.StudyQueue
 import fr.clementherve.memoire.session.Warmup
 import fr.clementherve.memoire.srs.Rating
 import kotlinx.coroutines.Dispatchers
@@ -59,6 +60,8 @@ sealed interface SessionUi {
     data object Empty : SessionUi
     data class Encode(val words: List<String>) : SessionUi
     data class DoWarmup(val warmup: Warmup, val startLevel: Int) : SessionUi
+    /** A new card, shown with its answer before it is first asked. */
+    data class Study(val card: Card, val progress: ReviewProgress) : SessionUi
     data class Review(val question: Question, val progress: ReviewProgress) : SessionUi
     data class Recall(val words: List<String>) : SessionUi
     data class Done(val summary: SessionSummary) : SessionUi
@@ -84,6 +87,8 @@ class SessionViewModel(
     private val queue = ArrayDeque<Card>()
     private val requeued = mutableMapOf<String, Int>()
     private val seenToday = mutableSetOf<String>()
+    /** Items whose new cards have been shown with their answer during this session. */
+    private val studied = mutableSetOf<String>()
     private var practice = false
     private var totalQuestions = 0
     private var answered = 0
@@ -167,9 +172,12 @@ class SessionViewModel(
         return ((last ?: (default + 1)) - 1).coerceIn(3, 12)
     }
 
-    private fun ask(): SessionUi.Review? {
+    private fun ask(): SessionUi? {
         val card = queue.removeFirstOrNull() ?: return null
         val previous = states[card.id]
+        if (previous == null && card.itemKey !in studied) {
+            return SessionUi.Study(card, ReviewProgress(answered, totalQuestions))
+        }
         val young = previous == null || previous.stability < 4.0
         val choice = when (card.mode) {
             AnswerMode.CHOICE -> true
@@ -193,6 +201,16 @@ class SessionViewModel(
             ),
             ReviewProgress(answered, totalQuestions),
         )
+    }
+
+    /** The new card on screen has been read: it is asked a few cards later. */
+    fun studyDone() {
+        val card = (state.value as? SessionUi.Study)?.card ?: return
+        studied += card.itemKey
+        val rest = StudyQueue.afterStudy(card, queue.toList()) { states[it.id] == null }
+        queue.clear()
+        queue.addAll(rest)
+        ask()?.let { state.value = it } ?: nextStep()
     }
 
     fun submit(text: String) = answer(text) { q ->
